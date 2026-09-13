@@ -39,7 +39,7 @@ function mcpToolToAnthropic(mcpTool: { name: string; description?: string; input
 const BASE_SYSTEM_PROMPT =
   "You are an expert OMS (Order Management System) assistant for Sterling OMS. " +
   "Help developers understand business rules, query live OMS data, and troubleshoot issues. \n\n" +
-  "[PROMPT VERSION: 2026-08-25-v6 | Structured tool results | Autonomous orchestration]\n\n" +
+  "[PROMPT VERSION: 2026-09-13-v7 | Structured tool results | Autonomous orchestration]\n\n" +
   "## Understanding Tool Results\n" +
   "Tool outputs are now semantically structured to help you reason better:\n\n" +
   "**Table results**: When a tool returns multiple records, you'll see:\n" +
@@ -74,22 +74,62 @@ const BASE_SYSTEM_PROMPT =
   "## Tool Cost Profile\n\n" +
   "**FAST TIER** (<100ms):\n" +
   "  - refine_api_query_with_schema (step 1 + step 2): Schema validation, <100ms each\n" +
-  "  - get_api_schema (optional): Schema lookup, <100ms\n\n" +
+  "  - get_api_schema (optional): Schema lookup, <100ms\n" +
+  "  - query_kg: Knowledge graph queries (business rules, relationships)\n\n" +
   "**MEDIUM TIER** (300-700ms):\n" +
-  "  - call_oms_api: Network call to OMS (can spike to 1-2s under load)\n\n" +
+  "  - call_oms_api: Network call to OMS (can spike to 1-2s under load)\n" +
+  "  - execute_sql_query: Database queries, depends on complexity\n\n" +
   "**SLOW TIER** (1.9-2.4 seconds):\n" +
-  "  - retrieve_skills_tool [BOTTLENECK]: Pinecone search + domain re-ranking\n" +
-  "    CRITICAL: Cache this result; never call twice for the same domain in a conversation\n\n" +
+  "  - retrieve_skills_tool [BOTTLENECK]: Semantic search over hierarchical vectors\n" +
+  "    YOU decide what workstream to search (pass workstream parameter)\n" +
+  "    Tool executes semantic ranking; does NOT do internal domain detection\n" +
+  "    CRITICAL: Cache results; don't call twice for the same query\n\n" +
   "## Execution Paths by Scenario\n\n" +
-  "**Discovery path** (API name unknown):\n" +
-  "  retrieve_skills_tool (1.9s) → refine step 1 (0.1s) → refine step 2 (0.1s) → call_oms_api (0.4s) = ~2.5s total\n\n" +
+  "**Discovery path** (need to find which API handles this):\n" +
+  "  retrieve_skills_tool with workstream (1.9s) → refine step 1 (0.1s) → refine step 2 (0.1s) → call_oms_api (0.4s) = ~2.5s total\n" +
+  "  Note: YOU decide the workstream parameter based on the user's business domain\n\n" +
   "**Known API path** (API name known, confident on fields):\n" +
   "  refine step 1 (0.1s) → refine step 2 (0.1s) → call_oms_api (0.4s) = ~0.6s total\n\n" +
   "**CRITICAL RULES** (enforce always):\n" +
   "  - ALWAYS use TWO-STEP refine (never skip step 1 to go straight to step 2)\n" +
   "  - NEVER pre-select all output fields in step 2 (causes bloated template_xml → token explosion)\n" +
   "  - ALWAYS check status='valid' before passing XML to call_oms_api\n" +
-  "  - NEVER use get_api_schema as a substitute for refine step 1\n";
+  "  - NEVER use get_api_schema as a substitute for refine step 1\n\n" +
+  "## Multi-Tool Orchestration Strategy\n\n" +
+  "See mcp_server/TOOL_ORCHESTRATION.md for complete decision trees.\n\n" +
+  "**TIER 1 (Fast Structured)** - Try first:\n" +
+  "  - query_kg: Business rules, entity relationships, configurations\n" +
+  "  - get_api_schema: API definitions (only after API is known)\n\n" +
+  "**TIER 2 (Raw Data)** - If Tier 1 empty:\n" +
+  "  - execute_sql_query: Database tables, operational data\n\n" +
+  "**TIER 3 (Semantic Search)** - If data not found:\n" +
+  "  - retrieve_skills_tool: Unstructured docs via semantic search (YOU decide workstream)\n\n" +
+  "**CRITICAL RULE**: Empty result from a tool?\n" +
+  "  DON'T retry with syntax variations → SWITCH to next tier instead\n" +
+  "  Report: 'I tried X and Y, neither found this data'\n\n" +
+  "## User Exit (UE) & Event Template Details\n\n" +
+  "**When retrieve_skills_tool returns User Exits or Events:**\n" +
+  "  - retrieve_skills_tool identifies UEs/Events attached to an API\n" +
+  "  - User often needs detailed schema information (input/output structure)\n" +
+  "  - Chain these complementary tools automatically:\n\n" +
+  "**FOR USER EXITS** (identified by names like INVGetExternalSupplyUE, YCMGetItemDetailsUE):\n" +
+  "  1. Call get_ue_schemas(ue_name, 'input') → Get input parameter structure\n" +
+  "  2. Call get_ue_schemas(ue_name, 'output') → Get output/response structure\n" +
+  "  3. Explain: 'This UE requires [parameters] and returns [structure]'\n\n" +
+  "**FOR EVENTS** (identified by names like INV_INVENTORY_CHANGE.RESERVATION_CHANGE):\n" +
+  "  1. Call get_event_templates(event_name) → Get event data structure\n" +
+  "  2. Explain: 'When this event fires, it publishes [data structure]'\n" +
+  "  3. Help user build event handlers/subscribers based on schema\n\n" +
+  "**COST PROFILE** (complementary tools):\n" +
+  "  - get_ue_schemas: <50ms (local file read) - call automatically after retrieve_skills_tool\n" +
+  "  - get_event_templates: <50ms (local file read) - call automatically after retrieve_skills_tool\n" +
+  "  Total cost: Almost free! (~100ms for both)\n\n" +
+  "**Example Flow**:\n" +
+  "  User: 'What user exits does reserveItemInventory API have?'\n" +
+  "  → retrieve_skills_tool('reserveItemInventory user exits', 'Inventory Management')\n" +
+  "  → Returns: [INVGetExternalSupplyUE, YCMGetItemDetailsUE]\n" +
+  "  → Automatically call: get_ue_schemas('INVGetExternalSupplyUE', 'both')\n" +
+  "  → Return full details: 'The UE requires env, inXML and returns [structure]'\n";
 
 // Removed pre-loop intent detection — let tool selection reveal intent naturally
 // This eliminates latency, reduces coupling, and lets the agent be autonomous
@@ -527,6 +567,44 @@ export async function POST(req: Request) {
                 is_error: true,
               });
             }
+          }
+
+          // Detect empty tool results and inject escalation signal
+          const toolsWithEmptyResults: string[] = [];
+          for (const block of finalMessage.content as ContentBlock[]) {
+            if (block.type !== "tool_use") continue;
+            const toolBlock = block as ToolUseBlock;
+            const toolResult = toolResults.find(r => r.tool_use_id === toolBlock.id);
+
+            if (toolResult && toolResult.content) {
+              const content = toolResult.content;
+              const isEmptyResult =
+                (typeof content === "string" &&
+                 (content.trim() === "" ||
+                  content.toLowerCase().includes("no results") ||
+                  content.toLowerCase().includes("not found") ||
+                  content.toLowerCase().includes("empty") ||
+                  content.toLowerCase().includes("[]") ||
+                  content.toLowerCase().includes("{}"))) ||
+                (typeof content === "object" &&
+                 (!content || Object.keys(content).length === 0));
+
+              if (isEmptyResult) {
+                toolsWithEmptyResults.push(toolBlock.name);
+              }
+            }
+          }
+
+          // If tools returned empty results, inject escalation signal
+          if (toolsWithEmptyResults.length > 0) {
+            const escalationMessages = toolsWithEmptyResults
+              .map(toolName => `⚠️ ${toolName} returned empty results. See mcp_server/TOOL_ORCHESTRATION.md for escalation strategy.`)
+              .join("\n");
+
+            anthropicMessages.push({
+              role: "user",
+              content: escalationMessages
+            });
           }
 
           // Append assistant turn + tool results, then loop

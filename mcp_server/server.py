@@ -66,6 +66,8 @@ from tools.exceptions import register_exception_tools
 from tools.status_code_lookup import register_status_code_lookup_tool
 from tools.execute_sql_query import register_execute_sql_query_tool
 from tools.api_schema_tools import register_api_schema_tools
+from tools.ue_schemas import register_ue_schemas_tool
+from tools.event_templates import register_event_templates_tool
 
 # Prompts
 from prompts.sterling_sf_prompts import register_sterling_sf_prompts
@@ -90,6 +92,8 @@ register_exception_tools(mcp)
 register_status_code_lookup_tool(mcp)
 register_execute_sql_query_tool(mcp)
 register_api_schema_tools(mcp)
+register_ue_schemas_tool(mcp)
+register_event_templates_tool(mcp)
 
 # Register prompts
 register_sterling_sf_prompts(mcp)
