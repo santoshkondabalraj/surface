@@ -203,41 +203,53 @@ class PineconeSkillsManager:
     async def hybrid_search(
         self,
         user_query: str,
-        explicit_workstream: Optional[str] = None,
+        workstream: Optional[str] = None,
         conversation_history: Optional[List[str]] = None,
         top_k: int = 5
     ) -> SkillRetrievalResult:
-        """Perform hybrid search: workstream detection + semantic + confidence re-ranking."""
+        """
+        Perform semantic search with optional workstream filtering.
 
-        # For Inventory Management: don't filter by workstream, let semantic search find best Product Sourcing chunks
+        The model decides which workstream to use - this tool executes the search.
+        No internal domain detection happens; workstream parameter is passed by caller.
+
+        Args:
+            user_query: The search query
+            workstream: Optional - "Inventory Management" to filter, None for all APIs
+            conversation_history: Optional context
+            top_k: Number of results to return
+        """
+
+        # For Inventory Management: don't filter by workstream, let semantic search rank naturally
         # For other workstreams: use workstream filter for high-confidence matches
-        skip_workstream_filter = explicit_workstream == "Inventory Management"
+        skip_workstream_filter = workstream == "Inventory Management"
 
-        # FIX 1: Use explicit workstream parameter if provided (high confidence)
-        if explicit_workstream and not skip_workstream_filter:
-            print(f"[SEARCH] Received explicit_workstream: {explicit_workstream}")
-            workstream = explicit_workstream
-            print(f"[SEARCH] Using workstream: {workstream}")
+        # Use workstream if provided (model decides what to search)
+        if workstream and not skip_workstream_filter:
+            print(f"[SEARCH] Received workstream: {workstream}")
+            print(f"[SEARCH] Using workstream filter: {workstream}")
             ws_confidence = 1.0
         else:
-            # DISABLED: Don't detect workstream here - let domain_intent_detector handle it
-            # Pinecone will search all workstreams broadly via semantic search
+            # No workstream filter - pure semantic search
+            # (Domain detection is disabled; model decides via workstream parameter)
             workstream = ""
             ws_confidence = 0.0
 
-        # FIX 3: Build Pinecone filter with improved threshold logic
+        # Build Pinecone filter based on workstream
+        # Model decides what to pass - we just execute the search
         pinecone_filter = None
         if workstream and not skip_workstream_filter:
             if ws_confidence >= 0.7:
-                # High confidence: search only this workstream
+                # Model specified workstream: apply filter to narrow search space
                 pinecone_filter = {"workstreams": {"$in": [workstream]}}
+                print(f"[SEARCH] Applying workstream filter: {workstream}")
             elif ws_confidence >= 0.5:
                 # Medium confidence: search related workstreams
                 related_ws = self._get_related_workstreams(workstream)
                 pinecone_filter = {"workstreams": {"$in": related_ws}}
-            # else: low confidence (< 0.5), search all workstreams (pinecone_filter = None)
+            # else: no filter, search all workstreams
         elif skip_workstream_filter:
-            print(f"[SEARCH] Inventory Management query - no workstream filter (using semantic search only)")
+            print(f"[SEARCH] Inventory Management: no workstream filter (pure semantic search)")
 
         # 1. Try Pinecone semantic search
         semantic_results = None
@@ -323,12 +335,41 @@ class PineconeSkillsManager:
 
                 # Apply confidence boost
                 confidence = metadata.get("confidence", 0.5)
+                if isinstance(confidence, str):
+                    try:
+                        confidence = float(confidence)
+                    except (ValueError, TypeError):
+                        confidence = 0.5
                 score *= (0.5 + confidence)  # 0.5-1.5x multiplier
 
                 # Apply chunk type boost for business rules
                 chunk_type = metadata.get("chunk_type", "")
                 if chunk_type == "business_rules":
                     score *= 1.3
+
+                # ASPECT-SPECIFIC BOOST: Boost child vectors matching query keywords
+                aspect = metadata.get("aspect", "")
+                if is_hierarchical and aspect and aspect != "":
+                    query_lower = user_query.lower()
+                    # Map query keywords to aspects
+                    if "user exit" in query_lower and aspect == "user_exits":
+                        score *= 2.0
+                    elif "precondition" in query_lower and aspect == "pre_conditions":
+                        score *= 2.0
+                    elif "postcondition" in query_lower and aspect == "post_conditions":
+                        score *= 2.0
+                    elif "event" in query_lower and aspect == "events_raised":
+                        score *= 2.0
+                    elif "signature" in query_lower and aspect == "method_signature":
+                        score *= 2.0
+
+                # EXPLICIT API NAME BOOST: Boost vectors for explicitly requested API
+                api_name_from_meta = metadata.get("api_name", "")
+                if is_hierarchical and api_name_from_meta and aspect:
+                    # Check if this API was explicitly mentioned in query
+                    query_lower = user_query.lower()
+                    if api_name_from_meta.lower() in query_lower:
+                        score *= 1.15  # Additional boost for explicitly requested API + aspect combination
 
                 # Store hierarchical metadata if present
                 hierarchical_meta = None
@@ -343,6 +384,9 @@ class PineconeSkillsManager:
                         "aspect_count": metadata.get("aspect_count", 0),
                     }
 
+                # For hierarchical vectors, use enriched_content; for old flat vectors, use content
+                content = metadata.get("enriched_content", "") if is_hierarchical else metadata.get("content", "")
+
                 skills_dict[skill_id] = {
                     "id": skill_id,
                     "skill_name": metadata.get("skill_name", ""),
@@ -350,7 +394,7 @@ class PineconeSkillsManager:
                     "workstreams": workstreams,
                     "relevance_score": score,
                     "confidence": confidence,
-                    "content": metadata.get("content", ""),
+                    "content": content,
                     "api_names": api_names,
                     "ue_patterns": ue_patterns,
                     "db_tables": db_tables,
@@ -423,6 +467,123 @@ class PineconeSkillsManager:
             except Exception as e:
                 print(f"[WARN] Failed to fetch parent vectors: {e}")
 
+        # COMPLEMENTARY CHILD VECTOR ENHANCEMENT: Fetch related aspect-specific vectors
+        # If query mentions specific aspects (user_exits, preconditions, etc.), fetch those child vectors
+        child_ids_to_fetch = set()
+        api_names_in_results = set()
+        for skill in skills_dict.values():
+            if skill.get("hierarchical_meta") and skill["hierarchical_meta"].get("api_name"):
+                api_names_in_results.add(skill["hierarchical_meta"]["api_name"])
+
+        # Determine which aspect vectors to fetch based on query
+        aspect_matches = []
+        query_lower = user_query.lower()
+        if "user exit" in query_lower or "extensibility" in query_lower or "ue " in query_lower:
+            aspect_matches.append("user_exits")
+        if "precondition" in query_lower or "prerequisite" in query_lower or "before" in query_lower:
+            aspect_matches.append("pre_conditions")
+        if "postcondition" in query_lower or "outcome" in query_lower or "after" in query_lower or "result" in query_lower:
+            aspect_matches.append("post_conditions")
+        if "event" in query_lower or "published" in query_lower or "raise" in query_lower or "notification" in query_lower:
+            aspect_matches.append("events_raised")
+        if "method" in query_lower or "signature" in query_lower or "interface" in query_lower:
+            aspect_matches.append("method_signature")
+
+        # Build child vector IDs for APIs already found
+        for api_name in api_names_in_results:
+            for aspect in aspect_matches:
+                child_id = f"inv-{api_name}-{aspect}"
+                if child_id not in skills_dict:
+                    child_ids_to_fetch.add(child_id)
+
+        # EXPLICIT API NAME DETECTION: If query mentions specific API name, prioritize it
+        explicit_api_names = []
+        all_inventory_apis = [
+            "reserveItemInventory", "reserveItemInventoryList", "checkAvailability", "getATP",
+            "adjustInventory", "getShipNodeInventory", "getSupplyDetails", "getDistributionSetup",
+            "syncInventoryDemand", "postPendingAdjustments", "getInventoryMismatch", "getInventorySupply",
+            "processAvailabilitySnapShot", "updateFutureInventory", "updateInventoryCost",
+            "transferInventoryOwnership", "syncLoadedInventory"
+        ]
+        query_lower = user_query.lower()
+        for api_name in all_inventory_apis:
+            if api_name.lower() in query_lower:
+                explicit_api_names.append(api_name)
+
+        # If explicit API found, fetch its aspect vectors with HIGHEST priority
+        if explicit_api_names and aspect_matches:
+            for api_name in explicit_api_names:
+                for aspect in aspect_matches:
+                    child_id = f"inv-{api_name}-{aspect}"
+                    if child_id not in skills_dict:
+                        child_ids_to_fetch.add(child_id)
+        # FALLBACK: If no explicit API found but aspect requested, try common APIs
+        elif aspect_matches and not api_names_in_results and workstream == "Inventory Management":
+            common_apis = ["reserveItemInventory", "checkAvailability", "getATP", "adjustInventory"]
+            for api_name in common_apis:
+                for aspect in aspect_matches:
+                    child_id = f"inv-{api_name}-{aspect}"
+                    if child_id not in skills_dict:
+                        child_ids_to_fetch.add(child_id)
+
+        # Fetch complementary child vectors
+        if child_ids_to_fetch:
+            try:
+                child_results = self.index.fetch(
+                    ids=list(child_ids_to_fetch),
+                    namespace=self.pinecone_namespace
+                )
+                for child_id, child_vec in child_results.get('vectors', {}).items():
+                    if child_id not in skills_dict:
+                        child_metadata = child_vec.get('metadata', {})
+
+                        # Parse child metadata
+                        keywords_str = child_metadata.get("impact_keywords", "") or child_metadata.get("keywords", "")
+                        if keywords_str:
+                            if "," in keywords_str:
+                                keywords = [kw.strip() for kw in keywords_str.split(",")]
+                            else:
+                                keywords = [kw.strip() for kw in keywords_str.split()]
+                        else:
+                            keywords = []
+
+                        child_workstream = child_metadata.get("workstream", "")
+                        child_workstreams = [child_workstream] if child_workstream else []
+
+                        aspect = child_metadata.get("aspect", "")
+                        hierarchical_meta = {
+                            "api_name": child_metadata.get("api_name", ""),
+                            "is_parent": False,
+                            "parent_id": child_metadata.get("parent_id", ""),
+                            "aspect": aspect,
+                            "canonical_description": child_metadata.get("canonical_description", ""),
+                            "aspects_available": child_metadata.get("aspects_available", ""),
+                            "aspect_count": child_metadata.get("aspect_count", 0),
+                        }
+
+                        # Boost score if this is an explicitly requested API
+                        child_api = child_metadata.get("api_name", "")
+                        base_score = 1.8  # High score for exact aspect match
+                        if child_api in explicit_api_names:
+                            base_score = 2.5  # HIGHEST priority for explicitly requested APIs
+
+                        skills_dict[child_id] = {
+                            "id": child_id,
+                            "skill_name": "",
+                            "chunk_type": "",
+                            "workstreams": child_workstreams,
+                            "relevance_score": base_score,
+                            "confidence": 0.95,
+                            "content": child_metadata.get("enriched_content", ""),
+                            "api_names": [child_api],
+                            "ue_patterns": [],
+                            "db_tables": [],
+                            "keywords": keywords,
+                            "hierarchical_meta": hierarchical_meta,
+                        }
+            except Exception as e:
+                print(f"[WARN] Failed to fetch complementary child vectors: {e}")
+
         # Sort by relevance score
         sorted_skills = sorted(
             skills_dict.values(),
@@ -477,7 +638,7 @@ class PineconeSkillsManager:
             })
 
         # FIX 4: Better context guide message
-        if explicit_workstream:
+        if workstream:  # Explicit workstream provided
             context_msg = f"Explicit workstream: {workstream}"
         elif ws_confidence >= 0.7:
             context_msg = f"High confidence detection: {workstream}"

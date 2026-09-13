@@ -153,6 +153,18 @@ The MCP server provides 9 active tools. **See [`mcp_server/TOOL_REGISTRY.md`](mc
 - `refine_api_query_with_schema` - Schema-based query refinement
 - `lookup_status_code` - Status code reference
 
+### Tool Orchestration Strategy
+When searching for information, Claude uses an intelligent multi-tool fallback chain:
+
+1. **Tier 1 (Fast Structured)**: `query_kg`, `get_api_schema` — for business rules and entity relationships
+2. **Tier 2 (Raw Data)**: `execute_sql_query` — for database metadata
+3. **Tier 3 (Semantic)**: `retrieve_skills_tool` — for documentation and examples
+
+**Key Rule**: If a tool returns empty results, switch to the next tier instead of retrying. See [`mcp_server/TOOL_ORCHESTRATION.md`](mcp_server/TOOL_ORCHESTRATION.md) for:
+- Complete decision tree
+- Multi-tool orchestration patterns
+- Escalation strategies
+
 ### Knowledge Graph (Optional)
 The system includes a Neo4j-based Knowledge Graph that enhances tool capabilities. **The KG is optional; system degrades gracefully if unavailable.**
 
