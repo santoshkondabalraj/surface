@@ -4,7 +4,7 @@ import { useState, useRef, useCallback, useEffect } from "react";
 import { createParser } from "eventsource-parser";
 import { useChatStore } from "@/store/chat-store";
 import type { StreamEvent, Message, ToolCall, FileAttachment } from "@/lib/types";
-import MessageList from "./MessageList";
+import VirtualizedMessageList from "./VirtualizedMessageList";
 import MessageInput from "./MessageInput";
 
 function buildContentWithAttachments(text: string, atts: FileAttachment[]): string {
@@ -230,7 +230,7 @@ export default function ChatInterface() {
 
   return (
     <div className="flex flex-col h-full">
-      <MessageList
+      <VirtualizedMessageList
         messages={conv.messages}
         onSuggestion={setInput}
       />

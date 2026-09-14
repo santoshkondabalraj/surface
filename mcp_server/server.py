@@ -52,7 +52,7 @@ except Exception as e:
 sys.stdout.flush()
 
 # ============================================================================
-# CORE Q&A TOOLS (9 active tools registered below)
+# CORE Q&A TOOLS (10 active tools registered below)
 # See mcp_server/TOOL_REGISTRY.md for full registry
 # Deprecated tools have been moved to tools/deprecated/ (see tools/deprecated/README.md)
 # ============================================================================
@@ -68,6 +68,7 @@ from tools.execute_sql_query import register_execute_sql_query_tool
 from tools.api_schema_tools import register_api_schema_tools
 from tools.ue_schemas import register_ue_schemas_tool
 from tools.event_templates import register_event_templates_tool
+from tools.sterling_framework_guide import register_sterling_framework_guide
 
 # Prompts
 from prompts.sterling_sf_prompts import register_sterling_sf_prompts
@@ -80,7 +81,7 @@ from resources.schemas import register_schema_resources
 mcp = MCPServer("Orbiter")
 
 # ============================================================================
-# TOOL REGISTRATION (9 active tools - see TOOL_REGISTRY.md)
+# TOOL REGISTRATION (10 active tools - see TOOL_REGISTRY.md)
 # ============================================================================
 
 register_skill_retrieval_tool(mcp)
@@ -94,6 +95,7 @@ register_execute_sql_query_tool(mcp)
 register_api_schema_tools(mcp)
 register_ue_schemas_tool(mcp)
 register_event_templates_tool(mcp)
+register_sterling_framework_guide(mcp)
 
 # Register prompts
 register_sterling_sf_prompts(mcp)
