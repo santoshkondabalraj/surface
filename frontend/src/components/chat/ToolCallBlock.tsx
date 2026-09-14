@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, memo } from "react";
 import type { ToolCall } from "@/lib/types";
 
 interface Props {
@@ -17,7 +17,7 @@ function useElapsed(active: boolean): number {
   return seconds;
 }
 
-export default function ToolCallBlock({ toolCall }: Props) {
+function ToolCallBlockComponent({ toolCall }: Props) {
   const isPending = toolCall.status === "pending";
   const isRunning = toolCall.status === "running";
   const isActive = isPending || isRunning;
@@ -120,3 +120,5 @@ export default function ToolCallBlock({ toolCall }: Props) {
     </div>
   );
 }
+
+export default memo(ToolCallBlockComponent);

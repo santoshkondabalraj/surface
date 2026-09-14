@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Message } from "@/lib/types";
 import ToolCallBlock from "./ToolCallBlock";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, memo } from "react";
 import type { Components } from "react-markdown";
 
 interface Props {
@@ -27,7 +27,7 @@ function useThinkingSeconds(active: boolean): number {
   return seconds;
 }
 
-export default function MessageItem({ message }: Props) {
+function MessageItemComponent({ message }: Props) {
   const isUser = message.role === "user";
 
   if (isUser) {
@@ -239,3 +239,5 @@ function ShikiBlock({ code, lang }: { code: string; lang: string }) {
     </div>
   );
 }
+
+export default memo(MessageItemComponent);

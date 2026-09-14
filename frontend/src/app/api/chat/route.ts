@@ -129,7 +129,25 @@ const BASE_SYSTEM_PROMPT =
   "  → retrieve_skills_tool('reserveItemInventory user exits', 'Inventory Management')\n" +
   "  → Returns: [INVGetExternalSupplyUE, YCMGetItemDetailsUE]\n" +
   "  → Automatically call: get_ue_schemas('INVGetExternalSupplyUE', 'both')\n" +
-  "  → Return full details: 'The UE requires env, inXML and returns [structure]'\n";
+  "  → Return full details: 'The UE requires env, inXML and returns [structure]'\n\n" +
+
+  "## Sterling Technical Framework Guidance\n\n" +
+  "You have access to a RAG tool over Sterling's 800-page technical documentation.\n\n" +
+  "**Tool: sterling_framework_guide**\n\n" +
+  "Use this AFTER retrieve_skills_tool to get implementation patterns and 'how-to' guidance.\n\n" +
+  "### When to Use\n" +
+  "  - Learning how to implement a feature with Sterling\n" +
+  "  - Understanding recommended configuration approaches\n" +
+  "  - Retrieving UI screenshots or workflow diagrams\n" +
+  "  - Troubleshooting common setup mistakes\n\n" +
+  "### Example Flow\n" +
+  "  1. retrieve_skills_tool('reserveItemInventory') → API docs\n" +
+  "  2. sterling_framework_guide('How do I handle multi-node inventory reservation?') → Patterns + examples\n" +
+  "  3. execute_sql_query('SELECT * FROM YFS_INVENTORY...') → Actual data\n\n" +
+  "### Cost Profile\n" +
+  "  - Latency: 600-800ms (slower than retrieve_skills due to cross-encoder reranking)\n" +
+  "  - Tokens: 1000-2000 per response (comprehensive context-heavy results)\n" +
+  "  - Use when: Implementation guidance is more important than speed\n";
 
 // Removed pre-loop intent detection — let tool selection reveal intent naturally
 // This eliminates latency, reduces coupling, and lets the agent be autonomous

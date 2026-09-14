@@ -1,7 +1,7 @@
 # MCP Tool Registry
 
-**Last Updated**: 2026-08-25  
-**Total Active Tools**: 9  
+**Last Updated**: 2026-09-13  
+**Total Active Tools**: 10  
 **Status**: Production
 
 This document is the authoritative registry of all MCP tools exposed by the Tastemaker server.
@@ -21,6 +21,7 @@ This document is the authoritative registry of all MCP tools exposed by the Tast
 | `lookup_status_code` | `status_code_lookup.py` | Map status codes to human-readable descriptions | Yes | ACTIVE | 2026-08-25 |
 | `execute_sql_query` | `execute_sql_query.py` | Execute arbitrary SQL queries with parameter binding | No | ACTIVE | 2026-08-25 |
 | `refine_api_query_with_schema` | `api_schema_tools.py` | Validate and refine API query parameters against XSD schemas (two-step refinement) | No | ACTIVE | 2026-08-25 |
+| `sterling_framework_guide` | `sterling_framework_guide.py` | RAG retrieval over Sterling technical framework docs (implementation patterns, best practices, UI guidance) | No | ACTIVE | 2026-09-13 |
 
 ---
 
@@ -40,6 +41,7 @@ This document is the authoritative registry of all MCP tools exposed by the Tast
 - `query_sterling_database` — Direct OMS API calls
 - `execute_sql_query` — Direct SQL to Sterling database
 - `refine_api_query_with_schema` — Schema validation only, no KG queries
+- `sterling_framework_guide` — Framework docs stored in Pinecone, not Neo4j
 
 **Recommendation**: KG is optional for core functionality. System degrades gracefully if Neo4j unavailable.
 

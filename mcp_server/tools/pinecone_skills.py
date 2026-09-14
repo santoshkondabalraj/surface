@@ -6,11 +6,12 @@ import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional, List, Dict, Any
-import google.generativeai as genai
+import google.genai as genai
+from google.genai import types
 from pinecone import Pinecone
 from .intent_action_validator import IntentActionValidator
 
-# Suppress google-generativeai deprecation warning
+# Suppress deprecation warnings
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 @dataclass
@@ -99,8 +100,10 @@ class PineconeSkillsManager:
         # Google API is optional (use fallback if not available)
         if not self.google_api_key:
             print("[WARN] GOOGLE_API_KEY not set - semantic search will use placeholder embeddings")
+            self.genai_client = None
         else:
-            genai.configure(api_key=self.google_api_key)
+            # Use new google.genai Client API
+            self.genai_client = genai.Client(api_key=self.google_api_key)
 
         # Initialize Pinecone
         self.pc = Pinecone(api_key=self.pinecone_api_key)
