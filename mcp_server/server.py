@@ -8,9 +8,15 @@ from dotenv import load_dotenv
 env_path = Path(__file__).parent.parent / 'frontend' / '.env'
 load_dotenv(dotenv_path=env_path)
 
+# Also load from root .env if it exists
+root_env = Path(__file__).parent.parent / '.env'
+load_dotenv(dotenv_path=root_env)
+
 import sys
 import io
 from mcp.server.mcpserver import MCPServer
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 # Flush stdout to ensure KG message prints immediately
 sys.stdout.flush()
@@ -105,8 +111,44 @@ register_general_query_prompts(mcp)
 # Register resources
 register_schema_resources(mcp)
 
-# ASGI app with /sse (GET) and /messages (POST) endpoints
-app = mcp.sse_app()
+# ============================================================================
+# DATABASE INITIALIZATION
+# ============================================================================
+
+try:
+    from db import Base, engine
+    print("\n[DB] Initializing database schema...")
+    Base.metadata.create_all(bind=engine)
+    print("[DB] Schema created successfully")
+except Exception as e:
+    print(f"[DB] Warning: Could not initialize database: {e}")
+
+# ============================================================================
+# ASGI APP WITH HTTP ROUTES
+# ============================================================================
+
+# Get MCP ASGI app (has /sse and /messages endpoints)
+mcp_app = mcp.sse_app()
+
+# Create FastAPI wrapper to include HTTP API routes
+from api.routes import router
+
+app = FastAPI(title="Orbiter MCP Server")
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Add HTTP API routes first
+app.include_router(router)
+
+# Mount MCP routes at /mcp subpath
+app.mount("/mcp", mcp_app)
 
 # Debug: list all registered tools
 print("\n[MCP] All registered tools:")
@@ -120,6 +162,9 @@ if __name__ == "__main__":
     host = os.getenv("MCP_HOST", "0.0.0.0")
     port = int(os.getenv("MCP_PORT", "8001"))
     print(f"\nStarting Orbiter MCP server on http://{host}:{port}")
-    print("  SSE endpoint:      GET  /sse")
-    print("  Messages endpoint: POST /messages")
+    print("  MCP SSE endpoint:      GET  /mcp/sse")
+    print("  MCP Messages endpoint: POST /mcp/messages")
+    print("  HTTP API routes:")
+    print("    Checkpoints: POST /api/checkpoints/list, /api/checkpoints/latest, /api/checkpoints/get")
+    print("    Notifications: POST /api/notifications/list, /api/notifications/mark_read, /api/notifications/dismiss, /api/notifications/unread_count")
     uvicorn.run(app, host=host, port=port, log_level="info")

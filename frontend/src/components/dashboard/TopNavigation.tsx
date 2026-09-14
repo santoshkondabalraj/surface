@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTheme } from "@/context/ThemeContext";
+import NotificationCenter from "@/components/NotificationCenter";
 
 interface TopNavigationProps {
   onMenuClick: () => void;
@@ -41,8 +42,11 @@ export default function TopNavigation({ onMenuClick }: TopNavigationProps) {
         </div>
       </div>
 
-      {/* Right: Theme & User */}
+      {/* Right: Notifications, Theme & User */}
       <div className="flex items-center gap-1">
+        {/* Notifications */}
+        <NotificationCenter />
+
         {/* Theme Toggle */}
         <button
           onClick={toggleTheme}
