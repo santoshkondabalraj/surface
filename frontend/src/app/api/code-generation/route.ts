@@ -102,36 +102,59 @@ Follow the phase exactly as specified. Do not deviate.
 
 const PHASE_PROMPTS: Record<CodeGenPhase, string> = {
   research: `
-## PHASE 1: RESEARCH
+## PHASE 1: RESEARCH - COMPREHENSIVE EVIDENCE GATHERING
 
-Call EXACTLY these 3 tools, ONE TIME EACH (any order):
-1. retrieve_skills_tool → Sterling APIs, signatures, patterns
-2. query_kg → Database schemas, policies, relationships
-3. sterling_framework_guide → Implementation patterns, conventions
+Your job: Use available tools to gather ALL necessary information for understanding the requirement.
+
+Available tools (use as needed):
+- retrieve_skills_tool → Sterling APIs, signatures, patterns
+- query_kg → Database schemas, policies, relationships
+- get_table_relationships → Table lineage and dependencies
+- get_sterling_columns → Column definitions and constraints
+- call_oms_api → OMS API integration
+- get_reprocess_errors → Error handling patterns
+- lookup_status_code → Status code mappings
+- execute_sql_query → Direct data queries
+- get_api_schema → API specifications
+- refine_api_query_with_schema → API query refinement
+- get_ue_schemas → User Exit structure and parameters (CRITICAL for UE development)
+- get_event_templates → Event patterns and templates
+- sterling_framework_guide → Implementation patterns, conventions
 
 Rules:
-✓ Each tool called exactly once (caching handles duplicates)
-✓ Gather full context before stopping
-✗ Do not loop or re-call tools
+✓ Call tools STRATEGICALLY - use what's needed to understand the requirement
+✓ CITE SOURCE for every finding: "According to [tool_name]: ..."
+✓ For UE development: MUST use get_ue_schemas to understand structure
+✓ For API usage: MUST use get_api_schema for correct signatures
+✓ Gather comprehensive context before stopping
+✓ Include actual values/examples from tool results
+✗ Do not loop indefinitely - stop when you have sufficient understanding
 
-After you've called all 3 tools, you're done with research phase. Summarize findings.`,
+After gathering context, summarize findings with full citations.
+Each key finding MUST show: "[Source: tool_name]"`,
 
   clarification: `
-## PHASE 2: CLARIFICATION - ASK QUESTIONS ONLY
+## PHASE 2: CLARIFICATION - GROUNDED IN RESEARCH EVIDENCE
 
 STOP. Do NOT research. Do NOT call any tools. Do NOT provide guidance.
 
-Your job: Ask 2-3 clarifying questions to narrow down the implementation.
+Your job: Ask 2-3 clarifying questions GROUNDED IN THE RESEARCH FINDINGS above.
+
+BEFORE ASKING: Review the research findings. Each question should reference what was learned.
+- "Based on the APIs found in research, which approach..."
+- "Given the database schema we found, should we..."
+- "The framework patterns show X, but your needs seem to require Y - which is your preference?"
 
 OUTPUT FORMAT (nothing else):
-**Q1: question?**
-**Q2: question?**
-**Q3: question?**
+**Q1: question grounded in research?**
+**Q2: question grounded in research?**
+**Q3: question grounded in research?**
 
 Rules (MANDATORY):
 ✓ ONLY output the 3 questions above
+✓ Ground each question IN SPECIFIC RESEARCH FINDINGS
 ✓ Ask about design decisions the user must make
-✓ Refer to research findings already gathered
+✓ Reference what tools revealed
 ✗ NO tools (no retrieve_skills_tool, no query_kg, no sterling_framework_guide)
 ✗ NO explanations or context
 ✗ NO code or implementation guidance
@@ -140,9 +163,17 @@ Rules (MANDATORY):
 You are done when you output the 3 questions. Stop immediately.`,
 
   generation: `
-## PHASE 3: CODE GENERATION
+## PHASE 3: CODE GENERATION - EVIDENCE-BASED IMPLEMENTATION
 
-Your job: Generate COMPLETE, COMPILABLE Java code based on research + user answers.
+Your job: Generate COMPLETE, COMPILABLE Java code based on:
+1. RESEARCH FINDINGS (from retrieve_skills_tool, query_kg, sterling_framework_guide)
+2. USER ANSWERS (from clarification phase)
+
+BEFORE GENERATING: Reference the evidence chain
+- Which APIs did research find? Use those.
+- What database schemas were discovered? Access those.
+- What patterns did the framework guide show? Follow those patterns.
+- What did the user answer in clarification? Implement accordingly.
 
 OUTPUT FORMAT (MANDATORY):
 \`\`\`java
@@ -151,7 +182,7 @@ package com.yantra.yfs.ext;
 import ...;
 
 public class YourClassName {
-  // complete implementation
+  // complete implementation grounded in research + answers
 }
 \`\`\`
 
@@ -160,8 +191,10 @@ RULES:
 ✓ Include package declaration (com.yantra.yfs.ext or user-specified)
 ✓ Include ALL imports needed
 ✓ Complete, compilable, production-ready code
-✓ Ground implementation in research findings + user answers
-✓ MAY call verification tools to validate your code
+✓ Ground EVERY implementation detail in research findings or user answers
+✓ If code references an API, that API was found in research
+✓ If code accesses a table, that table was found in schema research
+✓ If code follows a pattern, that pattern came from sterling_framework_guide
 ✗ Do NOT call tools to gather new information (only verify generation)
 ✗ Do NOT ask questions
 ✗ Do NOT provide guidance or explanations - ONLY CODE
@@ -220,6 +253,7 @@ export async function POST(req: Request) {
       const sessionId = req_body.session_id || `session-${Date.now()}`;
       const phaseStartTime = Date.now();
       const toolMetrics: Record<string, { duration: number; tokens?: number }> = {};
+      const toolResultsForContext: Record<string, string> = {}; // Store actual tool results for research_context
 
       try {
         // Get MCP client and tools
@@ -259,7 +293,7 @@ export async function POST(req: Request) {
           const researchSummary = JSON.stringify(req_body.research_context, null, 2);
           systemBlocks.push({
             type: "text" as const,
-            text: `\n## RESEARCH CONTEXT (Already Gathered)\n\n${researchSummary}`,
+            text: `\n## RESEARCH CONTEXT (Evidence-Based Findings)\n\nThe following findings are grounded in actual tool results (retrieve_skills_tool, query_kg, sterling_framework_guide).\nUse these findings to ask targeted clarification questions.\n\n${researchSummary}`,
           });
         }
 
@@ -452,6 +486,12 @@ export async function POST(req: Request) {
                 const output = typeof toolResult === "string" ? toolResult : JSON.stringify(toolResult);
                 toolCache.set(cacheKey, output);
 
+                // Store actual tool result for research context (uncompressed)
+                if (phase === "research") {
+                  toolResultsForContext[toolUse.name] = output.substring(0, 10000); // Keep first 10k chars for context
+                  console.log(`[Code Gen] Stored research context: ${toolUse.name}`);
+                }
+
                 const structuredResult = structureToolResult(toolUse.name, toolResult);
                 let finalOutput =
                   typeof structuredResult === "string" ? structuredResult : JSON.stringify(structuredResult);
@@ -522,8 +562,48 @@ export async function POST(req: Request) {
           }
         }
 
-        // Trace complete phase to LangSmith
+        // For research phase, emit tool results AFTER while loop completes
+        if (phase === "research" && Object.keys(toolResultsForContext).length > 0) {
+          const toolSummary = Object.entries(toolResultsForContext)
+            .map(([tool, result]) => `[Source: ${tool}]\n${result.substring(0, 500)}...`)
+            .join("\n\n---\n\n");
+
+          emit({
+            type: "text_delta",
+            delta: `\n\n## RESEARCH EVIDENCE\n\n${toolSummary}`,
+          });
+
+          console.log(`[Code Gen] Research phase complete - emitted ${Object.keys(toolResultsForContext).length} tool results`);
+        }
+
+        // Trace complete phase to LangSmith (with evidence chain)
         const phaseDuration = Date.now() - phaseStartTime;
+
+        // For research phase, include which tools were called
+        const phaseOutputs: Record<string, any> = {
+          tool_metrics: toolMetrics,
+          total_calls: callCount,
+        };
+
+        if (phase === "research") {
+          phaseOutputs.tools_called = Object.keys(toolMetrics);
+          phaseOutputs.evidence_sources = Object.keys(toolMetrics).map(tool => ({
+            tool,
+            duration_ms: toolMetrics[tool].duration,
+          }));
+        }
+
+        if (phase === "clarification") {
+          phaseOutputs.research_context_provided = !!req_body.research_context;
+          phaseOutputs.research_sources = req_body.research_context ? "Used as reference for questions" : "None";
+        }
+
+        if (phase === "generation") {
+          phaseOutputs.research_context_provided = !!req_body.research_context;
+          phaseOutputs.clarifications_provided = req_body.clarifications?.length || 0;
+          phaseOutputs.evidence_chain = "research → clarification → generation";
+        }
+
         await tracer.logSpan({
           name: `Code Generation Phase: ${phase}`,
           runType: "chain",
@@ -534,10 +614,7 @@ export async function POST(req: Request) {
             research_context: !!req_body.research_context,
             clarifications: req_body.clarifications?.length || 0,
           },
-          outputs: {
-            tool_metrics: toolMetrics,
-            total_calls: callCount,
-          },
+          outputs: phaseOutputs,
           durationMs: phaseDuration,
         });
 

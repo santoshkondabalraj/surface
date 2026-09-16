@@ -2,396 +2,250 @@ package com.yantra.yfs.ext;
 
 import com.yantra.yfs.japi.YFSEnvironment;
 import com.yantra.yfs.japi.YFSException;
-import com.yantra.yfs.japi.xml.YFSXmlParser;
-import com.yantra.yfs.japi.xml.YFSXmlParseException;
+import com.yantra.yfs.japi.xml.XmlApi;
+import com.yantra.yfs.japi.YCPBase;
+import com.yantra.yfs.core.inventory.demand.YDPGetDemandCorrectionsUE;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
-
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import java.io.File;
+import java.io.StringWriter;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.net.URLConnection;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
+import java.util.HashMap;
+import java.util.Map;
 
-public class INVGetDemandCorrectionsUE {
-
-    private static final String JWT_TOKEN_PROPERTY = "ecommerce.jwt.token";
-    private static final String API_ENDPOINT_PROPERTY = "ecommerce.reservations.api.endpoint";
-    private static final String DEMAND_CORRECTION_ELEMENT = "DemandCorrection";
-    private static final String RESERVATION_ELEMENT = "Reservation";
-    private static final int CONNECTION_TIMEOUT = 30000;
-    private static final int READ_TIMEOUT = 30000;
-
-    /**
-     * User Exit to fetch demand corrections from e-Commerce system based on reservations
-     * from the last 7 days across all SKUs
-     */
-    public void getReservationsFromECommerce(YFSEnvironment env, Document inXML, Document outXML)
-            throws YFSException {
-        try {
-            // Get JWT token and API endpoint from properties
-            String jwtToken = env.getProperty(JWT_TOKEN_PROPERTY);
-            String apiEndpoint = env.getProperty(API_ENDPOINT_PROPERTY);
-
-            if (jwtToken == null || jwtToken.isEmpty()) {
-                throw new YFSException("JWT token not configured in property: " + JWT_TOKEN_PROPERTY);
-            }
-            if (apiEndpoint == null || apiEndpoint.isEmpty()) {
-                throw new YFSException("API endpoint not configured in property: " + API_ENDPOINT_PROPERTY);
-            }
-
-            // Calculate date range (last 7 days)
-            String fromDate = getDateFromSevenDaysAgo();
-            String toDate = getCurrentDate();
-
-            // Build request payload
-            String requestPayload = buildReservationRequestPayload(fromDate, toDate);
-
-            // Fetch reservations from e-Commerce API
-            String apiResponse = callECommerceReservationAPI(apiEndpoint, jwtToken, requestPayload);
-
-            // Parse response and build demand corrections
-            List<ReservationData> reservations = parseReservationResponse(apiResponse);
-
-            // Build output XML with demand corrections
-            buildDemandCorrectionOutput(outXML, reservations);
-
-            env.getLogger().debug("Successfully fetched " + reservations.size() + 
-                    " reservations from e-Commerce system");
-
-        } catch (YFSException yfsEx) {
-            env.getLogger().error("YFS Exception in INVGetDemandCorrectionsUE: " + yfsEx.getMessage(), yfsEx);
-            throw yfsEx;
-        } catch (Exception ex) {
-            env.getLogger().error("Exception in INVGetDemandCorrectionsUE: " + ex.getMessage(), ex);
-            throw new YFSException("Failed to fetch demand corrections: " + ex.getMessage(), ex);
-        }
+public class INVGetDemandCorrectionsUE implements YDPGetDemandCorrectionsUE {
+    
+    private static final String ENV_ENDPOINT_KEY = "ECOMMERCE_RESERVATIONS_ENDPOINT";
+    private static final String ENV_SCHEMA_PATH_KEY = "DEMAND_SCHEMA_PATH";
+    private static final String DAYS_LOOKBACK = "7";
+    
+    @Override
+    public void preProcess(YFSEnvironment env, Document inXml) throws YFSException {
+        // Not used in this implementation
     }
-
-    /**
-     * Call e-Commerce REST API with JWT authentication to fetch reservations
-     */
-    private String callECommerceReservationAPI(String apiEndpoint, String jwtToken, String requestPayload)
-            throws Exception {
-        HttpURLConnection connection = null;
-        try {
-            URL url = new URL(apiEndpoint);
-            connection = (HttpURLConnection) url.openConnection();
-            
-            // Set connection properties
-            connection.setRequestMethod("POST");
-            connection.setConnectTimeout(CONNECTION_TIMEOUT);
-            connection.setReadTimeout(READ_TIMEOUT);
-            
-            // Set headers with JWT authentication
-            connection.setRequestProperty("Content-Type", "application/json");
-            connection.setRequestProperty("Authorization", "Bearer " + jwtToken);
-            connection.setRequestProperty("Accept", "application/json");
-            connection.setDoOutput(true);
-            
-            // Send request payload
-            try (OutputStream os = connection.getOutputStream()) {
-                byte[] input = requestPayload.getBytes(StandardCharsets.UTF_8);
-                os.write(input, 0, input.length);
-            }
-            
-            // Read response
-            int responseCode = connection.getResponseCode();
-            if (responseCode < 200 || responseCode >= 300) {
-                String errorMessage = readErrorStream(connection);
-                throw new Exception("API call failed with response code: " + responseCode + 
-                        ". Error: " + errorMessage);
-            }
-            
-            StringBuilder response = new StringBuilder();
-            try (BufferedReader br = new BufferedReader(
-                    new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = br.readLine()) != null) {
-                    response.append(line);
-                }
-            }
-            
-            return response.toString();
-            
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
-        }
+    
+    @Override
+    public void postProcess(YFSEnvironment env, Document inXml) throws YFSException {
+        // Not used in this implementation
     }
-
-    /**
-     * Read error stream from failed API response
-     */
-    private String readErrorStream(HttpURLConnection connection) {
-        try (BufferedReader br = new BufferedReader(
-                new InputStreamReader(connection.getErrorStream(), StandardCharsets.UTF_8))) {
-            StringBuilder errorResponse = new StringBuilder();
-            String line;
-            while ((line = br.readLine()) != null) {
-                errorResponse.append(line);
+    
+    @Override
+    public Document intercept(YFSEnvironment env, Document inXml) throws YFSException {
+        try {
+            env.getLog("INVGetDemandCorrectionsUE").debug("Starting demand data interception and transformation");
+            
+            // Step 1: Retrieve configuration from .env file
+            String ecommerceEndpoint = getEnvironmentVariable(ENV_ENDPOINT_KEY);
+            String schemaPath = getEnvironmentVariable(ENV_SCHEMA_PATH_KEY);
+            
+            if (ecommerceEndpoint == null || ecommerceEndpoint.isEmpty()) {
+                throw new YFSException("Missing configuration: " + ENV_ENDPOINT_KEY);
             }
-            return errorResponse.toString();
+            if (schemaPath == null || schemaPath.isEmpty()) {
+                throw new YFSException("Missing configuration: " + ENV_SCHEMA_PATH_KEY);
+            }
+            
+            env.getLog("INVGetDemandCorrectionsUE").debug("Endpoint: " + ecommerceEndpoint);
+            env.getLog("INVGetDemandCorrectionsUE").debug("Schema Path: " + schemaPath);
+            
+            // Step 2: Fetch reservations from e-Commerce REST API (last 7 days)
+            String reservationsData = fetchReservationsFromAPI(ecommerceEndpoint, DAYS_LOOKBACK);
+            env.getLog("INVGetDemandCorrectionsUE").debug("Retrieved reservations data from API");
+            
+            // Step 3: Parse reservations response
+            Document reservationsDoc = parseXmlString(reservationsData);
+            
+            // Step 4: Load schema for validation
+            Document schemaDoc = loadSchema(schemaPath);
+            
+            // Step 5: Transform demand data during initial retrieval phase
+            Document transformedDemand = transformDemandData(inXml, reservationsDoc, schemaDoc, env);
+            
+            env.getLog("INVGetDemandCorrectionsUE").debug("Demand data transformation completed successfully");
+            
+            return transformedDemand;
+            
         } catch (Exception e) {
-            return "Unable to read error stream: " + e.getMessage();
+            env.getLog("INVGetDemandCorrectionsUE").error("Error in demand interception: " + e.getMessage(), e);
+            throw new YFSException(e.getMessage(), e);
         }
     }
-
+    
     /**
-     * Build JSON request payload for reservation API call
+     * Fetches reservations from e-Commerce API for the specified number of days
      */
-    private String buildReservationRequestPayload(String fromDate, String toDate) {
-        StringBuilder payload = new StringBuilder();
-        payload.append("{");
-        payload.append("\"fromDate\":\"").append(fromDate).append("\",");
-        payload.append("\"toDate\":\"").append(toDate).append("\",");
-        payload.append("\"fetchAllSkus\":true,");
-        payload.append("\"pageSize\":1000");
-        payload.append("}");
-        return payload.toString();
+    private String fetchReservationsFromAPI(String endpoint, String daysLookback) throws Exception {
+        URL url = new URL(endpoint);
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setRequestProperty("Accept", "application/xml");
+        conn.setConnectTimeout(15000);
+        conn.setReadTimeout(15000);
+        
+        // Add query parameter for lookback period
+        if (!endpoint.contains("?")) {
+            url = new URL(endpoint + "?days=" + daysLookback);
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.setRequestProperty("Accept", "application/xml");
+        }
+        
+        int responseCode = conn.getResponseCode();
+        if (responseCode != HttpURLConnection.HTTP_OK) {
+            throw new Exception("API returned status code: " + responseCode);
+        }
+        
+        Scanner scanner = new Scanner(conn.getInputStream()).useDelimiter("\\A");
+        String result = scanner.hasNext() ? scanner.next() : "";
+        scanner.close();
+        conn.disconnect();
+        
+        return result;
     }
-
+    
     /**
-     * Parse e-Commerce API JSON response and extract reservation data
+     * Parses an XML string into a Document
      */
-    private List<ReservationData> parseReservationResponse(String jsonResponse) throws Exception {
-        List<ReservationData> reservations = new ArrayList<>();
+    private Document parseXmlString(String xmlString) throws Exception {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
         
-        // Simple JSON parsing for standard e-Commerce response format
-        // Expected format: {"reservations":[{"id":"...", "sku":"...", "quantity":N, "date":"..."}]}
+        // Parse from string
+        org.xml.sax.InputSource is = new org.xml.sax.InputSource(new java.io.StringReader(xmlString));
+        return builder.parse(is);
+    }
+    
+    /**
+     * Loads schema from file path on the server
+     */
+    private Document loadSchema(String schemaPath) throws Exception {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
         
-        try {
-            // Remove outer braces and get reservations array
-            String reservationsArray = extractJsonArray(jsonResponse, "reservations");
+        File schemaFile = new File(schemaPath);
+        if (!schemaFile.exists()) {
+            throw new Exception("Schema file not found at: " + schemaPath);
+        }
+        
+        return builder.parse(schemaFile);
+    }
+    
+    /**
+     * Transforms demand data by intercepting during initial retrieval phase
+     * Merges reservation data from e-Commerce API with demand data
+     */
+    private Document transformDemandData(Document demandDoc, Document reservationsDoc, 
+                                        Document schemaDoc, YFSEnvironment env) throws Exception {
+        
+        // Create a new document for transformed demand
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        Document transformedDoc = builder.newDocument();
+        
+        // Clone the root element from original demand
+        Element originalRoot = demandDoc.getDocumentElement();
+        Element newRoot = (Element) transformedDoc.importNode(originalRoot.cloneNode(true), true);
+        transformedDoc.appendChild(newRoot);
+        
+        // Extract reservation data from API response
+        Map<String, Integer> reservationMap = extractReservationCorrections(reservationsDoc);
+        
+        env.getLog("INVGetDemandCorrectionsUE").debug("Extracted " + reservationMap.size() + " reservation records");
+        
+        // Apply corrections to demand data
+        NodeList demandItems = newRoot.getElementsByTagName("DemandLine");
+        for (int i = 0; i < demandItems.getLength(); i++) {
+            Element demandLine = (Element) demandItems.item(i);
+            String itemId = demandLine.getAttribute("ItemID");
             
-            if (reservationsArray != null && !reservationsArray.isEmpty()) {
-                String[] reservationObjects = splitJsonObjects(reservationsArray);
+            if (reservationMap.containsKey(itemId)) {
+                Integer correctedQuantity = reservationMap.get(itemId);
+                demandLine.setAttribute("CorrectedQuantity", correctedQuantity.toString());
+                demandLine.setAttribute("CorrectionSource", "ECOMMERCE_RESERVATIONS");
+                demandLine.setAttribute("CorrectionTimestamp", LocalDateTime.now().toString());
                 
-                for (String reservationObj : reservationObjects) {
-                    ReservationData reservation = new ReservationData();
-                    reservation.setId(extractJsonValue(reservationObj, "id"));
-                    reservation.setSku(extractJsonValue(reservationObj, "sku"));
-                    reservation.setQuantity(Integer.parseInt(
-                            extractJsonValue(reservationObj, "quantity")));
-                    reservation.setDate(extractJsonValue(reservationObj, "date"));
-                    reservation.setCustomerId(extractJsonValue(reservationObj, "customerId"));
+                env.getLog("INVGetDemandCorrectionsUE").debug(
+                    "Applied correction for ItemID: " + itemId + ", Quantity: " + correctedQuantity);
+            }
+        }
+        
+        return transformedDoc;
+    }
+    
+    /**
+     * Extracts reservation corrections from API response document
+     * Creates a map of ItemID to corrected quantity
+     */
+    private Map<String, Integer> extractReservationCorrections(Document reservationsDoc) throws Exception {
+        Map<String, Integer> correctionMap = new HashMap<>();
+        
+        // Parse reservation records from API response
+        NodeList reservations = reservationsDoc.getElementsByTagName("Reservation");
+        
+        for (int i = 0; i < reservations.getLength(); i++) {
+            Element reservation = (Element) reservations.item(i);
+            
+            String itemId = reservation.getAttribute("ItemID");
+            String quantityStr = reservation.getAttribute("Quantity");
+            
+            if (itemId != null && !itemId.isEmpty() && quantityStr != null && !quantityStr.isEmpty()) {
+                try {
+                    Integer quantity = Integer.parseInt(quantityStr);
                     
-                    reservations.add(reservation);
-                }
-            }
-        } catch (Exception e) {
-            throw new Exception("Failed to parse reservation response: " + e.getMessage(), e);
-        }
-        
-        return reservations;
-    }
-
-    /**
-     * Extract JSON array from response
-     */
-    private String extractJsonArray(String json, String arrayName) {
-        String searchString = "\"" + arrayName + "\":[";
-        int startIndex = json.indexOf(searchString);
-        if (startIndex == -1) return null;
-        
-        startIndex += searchString.length();
-        int bracketCount = 1;
-        int endIndex = startIndex;
-        
-        while (endIndex < json.length() && bracketCount > 0) {
-            char c = json.charAt(endIndex);
-            if (c == '[') bracketCount++;
-            else if (c == ']') bracketCount--;
-            endIndex++;
-        }
-        
-        return json.substring(startIndex, endIndex - 1);
-    }
-
-    /**
-     * Split JSON objects from array
-     */
-    private String[] splitJsonObjects(String arrayContent) {
-        List<String> objects = new ArrayList<>();
-        int braceCount = 0;
-        int startIndex = 0;
-        
-        for (int i = 0; i < arrayContent.length(); i++) {
-            char c = arrayContent.charAt(i);
-            if (c == '{') {
-                if (braceCount == 0) startIndex = i;
-                braceCount++;
-            } else if (c == '}') {
-                braceCount--;
-                if (braceCount == 0) {
-                    objects.add(arrayContent.substring(startIndex, i + 1));
+                    // Aggregate quantities if multiple reservations for same item
+                    if (correctionMap.containsKey(itemId)) {
+                        correctionMap.put(itemId, correctionMap.get(itemId) + quantity);
+                    } else {
+                        correctionMap.put(itemId, quantity);
+                    }
+                } catch (NumberFormatException e) {
+                    // Skip invalid quantity values
+                    continue;
                 }
             }
         }
         
-        return objects.toArray(new String[0]);
+        return correctionMap;
     }
-
+    
     /**
-     * Extract value from JSON object
+     * Retrieves environment variable from system properties or .env
      */
-    private String extractJsonValue(String json, String key) {
-        String searchString = "\"" + key + "\":";
-        int startIndex = json.indexOf(searchString);
-        if (startIndex == -1) return null;
+    private String getEnvironmentVariable(String key) {
+        // First try system environment variables
+        String value = System.getenv(key);
         
-        startIndex += searchString.length();
-        while (startIndex < json.length() && 
-               (json.charAt(startIndex) == ' ' || json.charAt(startIndex) == '\t')) {
-            startIndex++;
+        // Then try system properties
+        if (value == null || value.isEmpty()) {
+            value = System.getProperty(key);
         }
         
-        if (startIndex >= json.length()) return null;
-        
-        char firstChar = json.charAt(startIndex);
-        
-        if (firstChar == '"') {
-            // String value
-            startIndex++;
-            int endIndex = json.indexOf('"', startIndex);
-            if (endIndex == -1) return null;
-            return json.substring(startIndex, endIndex);
-        } else if (firstChar == '{' || firstChar == '[') {
-            // Object or array - return as is
-            int braceCount = 1;
-            int endIndex = startIndex + 1;
-            char openChar = firstChar;
-            char closeChar = (firstChar == '{') ? '}' : ']';
-            
-            while (endIndex < json.length() && braceCount > 0) {
-                if (json.charAt(endIndex) == openChar) braceCount++;
-                else if (json.charAt(endIndex) == closeChar) braceCount--;
-                endIndex++;
-            }
-            return json.substring(startIndex, endIndex);
-        } else {
-            // Number or boolean
-            int endIndex = startIndex;
-            while (endIndex < json.length() && 
-                   !Character.isWhitespace(json.charAt(endIndex)) &&
-                   json.charAt(endIndex) != ',' &&
-                   json.charAt(endIndex) != '}' &&
-                   json.charAt(endIndex) != ']') {
-                endIndex++;
-            }
-            return json.substring(startIndex, endIndex);
-        }
+        return value;
     }
-
+    
     /**
-     * Build demand correction output XML
+     * Converts Document to XML String for logging/debugging
      */
-    private void buildDemandCorrectionOutput(Document outXML, List<ReservationData> reservations) 
-            throws YFSXmlParseException {
-        Element rootElement = outXML.getDocumentElement();
-        if (rootElement == null) {
-            rootElement = outXML.createElement("DemandCorrections");
-            outXML.appendChild(rootElement);
-        }
-        
-        for (ReservationData reservation : reservations) {
-            Element demandCorrectionElement = outXML.createElement(DEMAND_CORRECTION_ELEMENT);
-            
-            addElement(outXML, demandCorrectionElement, "ReservationId", reservation.getId());
-            addElement(outXML, demandCorrectionElement, "SKU", reservation.getSku());
-            addElement(outXML, demandCorrectionElement, "Quantity", 
-                    String.valueOf(reservation.getQuantity()));
-            addElement(outXML, demandCorrectionElement, "CustomerId", reservation.getCustomerId());
-            addElement(outXML, demandCorrectionElement, "ReservationDate", reservation.getDate());
-            addElement(outXML, demandCorrectionElement, "CorrectionType", "RESERVATION");
-            
-            rootElement.appendChild(demandCorrectionElement);
-        }
-    }
-
-    /**
-     * Add child element to parent element
-     */
-    private void addElement(Document doc, Element parent, String elementName, String value) {
-        if (value != null && !value.isEmpty()) {
-            Element element = doc.createElement(elementName);
-            element.setTextContent(value);
-            parent.appendChild(element);
-        }
-    }
-
-    /**
-     * Get current date in ISO format
-     */
-    private String getCurrentDate() {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
-        return sdf.format(new Date());
-    }
-
-    /**
-     * Get date from 7 days ago in ISO format
-     */
-    private String getDateFromSevenDaysAgo() {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'");
-        Date sevenDaysAgo = new Date(System.currentTimeMillis() - (7 * 24 * 60 * 60 * 1000));
-        return sdf.format(sevenDaysAgo);
-    }
-
-    /**
-     * Data class to hold reservation information
-     */
-    private static class ReservationData {
-        private String id;
-        private String sku;
-        private int quantity;
-        private String date;
-        private String customerId;
-
-        public String getId() {
-            return id;
-        }
-
-        public void setId(String id) {
-            this.id = id;
-        }
-
-        public String getSku() {
-            return sku;
-        }
-
-        public void setSku(String sku) {
-            this.sku = sku;
-        }
-
-        public int getQuantity() {
-            return quantity;
-        }
-
-        public void setQuantity(int quantity) {
-            this.quantity = quantity;
-        }
-
-        public String getDate() {
-            return date;
-        }
-
-        public void setDate(String date) {
-            this.date = date;
-        }
-
-        public String getCustomerId() {
-            return customerId;
-        }
-
-        public void setCustomerId(String customerId) {
-            this.customerId = customerId;
-        }
+    private String documentToString(Document doc) throws Exception {
+        TransformerFactory tf = TransformerFactory.newInstance();
+        Transformer transformer = tf.newTransformer();
+        StringWriter writer = new StringWriter();
+        transformer.transform(new DOMSource(doc), new StreamResult(writer));
+        return writer.getBuffer().toString();
     }
 }
