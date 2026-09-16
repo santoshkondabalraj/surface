@@ -18,6 +18,7 @@ import AvailabilityCheckPanel from "./AvailabilityCheckPanel";
 import PlaygroundPanel from "./PlaygroundPanel";
 import OrderEnquiryPanel from "./OrderEnquiryPanel";
 import RootCauseAnalysisPanel from "./RootCauseAnalysisPanel";
+import CodeGenerationInterface from "@/components/CodeGenerationInterface";
 
 interface MainContentProps {
   selectedSection: string;
@@ -39,6 +40,11 @@ const BRAND_COLOR = {
 };
 
 const sectionConfig = {
+  "code-generation": {
+    title: "Code Generation",
+    icon: "💻",
+    description: "Generate Java code for Sterling framework projects",
+  },
   "query-generator": {
     title: "Query Generator",
     icon: "✨",
@@ -366,6 +372,7 @@ export default function MainContent({ selectedSection }: MainContentProps) {
   };
 
   // Check if current section is a special panel or health dashboard subsection
+  const isCodeGenerationSection = selectedSection === "code-generation";
   const isRbacSection = selectedSection === "rbac";
   const isSystemConfigSection = selectedSection === "system-config";
   const isObservabilitySection = selectedSection === "observability";
@@ -464,7 +471,9 @@ export default function MainContent({ selectedSection }: MainContentProps) {
       </div>
 
       {/* Messages Area, RBAC Panel, or System Config Panel */}
-      {isRbacSection ? (
+      {isCodeGenerationSection ? (
+        <CodeGenerationInterface />
+      ) : isRbacSection ? (
         <RbacPanel />
       ) : isSystemConfigSection ? (
         <SystemConfigPanel />
@@ -569,7 +578,7 @@ export default function MainContent({ selectedSection }: MainContentProps) {
       )}
 
       {/* Input Area - Minimal Style (Hide for special panel sections) */}
-      {!isRbacSection && !isSystemConfigSection && !isObservabilitySection && !isHealthDashboardSection && !isHealthDashboardSubsection && !isInventoryRcaSection && !isAvailabilitySection && !isPlaygroundSection && !isOrderEnquirySection && !isRootCauseSection && (
+      {!isCodeGenerationSection && !isRbacSection && !isSystemConfigSection && !isObservabilitySection && !isHealthDashboardSection && !isHealthDashboardSubsection && !isInventoryRcaSection && !isAvailabilitySection && !isPlaygroundSection && !isOrderEnquirySection && !isRootCauseSection && (
         <div className={`border-t ${BRAND_COLOR.border} dark:border-slate-700 bg-white dark:bg-slate-900 p-4 transition-colors`}>
         {/* Input with Controls */}
         <div className="flex gap-2 items-end max-w-4xl mx-auto">
