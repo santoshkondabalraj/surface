@@ -237,6 +237,11 @@ export async function POST(req: Request) {
         if (phase === "clarification") {
           // Clarification phase: NO tools. Claude must ask questions, not research.
           phaseTools = [];
+        } else if (phase === "generation") {
+          // Generation phase: NO tools. Claude has research context + user answers.
+          // Must generate code, not call more tools.
+          phaseTools = [];
+          console.log(`[Code Gen] Generation phase - tools disabled (no tools available)`);
         }
 
         // Build system prompt with phase-specific instructions
@@ -355,6 +360,30 @@ export async function POST(req: Request) {
           // If no tool calls, we're done
           if (toolUseBlocks.length === 0) {
             console.log(`[Code Gen] No tool calls - phase complete`);
+
+            // Debug: Log what Claude returned for generation phase
+            if (phase === "generation") {
+              const textBlocks = contentBlocks.filter((b: any) => b.type === "text");
+              if (textBlocks.length > 0) {
+                const firstText = (textBlocks[0] as any).text || "";
+                const msg = `Generation response (first 500 chars): ${firstText.substring(0, 500)}`;
+                console.log(`[Code Gen] ${msg}`);
+                emit({
+                  type: "text_delta",
+                  delta: `\n[DEBUG] ${msg}\n`,
+                });
+                emit({
+                  type: "text_delta",
+                  delta: `[DEBUG] Full response length: ${firstText.length}\n`,
+                });
+              } else {
+                emit({
+                  type: "text_delta",
+                  delta: `\n[DEBUG] ERROR: No text blocks in generation response. Content blocks: ${JSON.stringify(contentBlocks)}\n`,
+                });
+              }
+            }
+
             emit({ type: "message_stop" });
             break;
           }
