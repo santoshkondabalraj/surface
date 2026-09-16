@@ -25,6 +25,13 @@ interface Section {
 
 const sections: Section[] = [
   {
+    id: "code-generation",
+    label: "Code Generation",
+    icon: "💻",
+    color: "purple",
+    subsections: [],
+  },
+  {
     id: "functional-health",
     label: "Fulfillment Health",
     icon: "💚",
