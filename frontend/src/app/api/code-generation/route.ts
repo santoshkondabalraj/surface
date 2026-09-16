@@ -3,6 +3,7 @@ import { anthropic, MODEL } from "@/lib/anthropic";
 import { getMCPClient, resetMCPClient } from "@/lib/mcp-client";
 import type { StreamEvent } from "@/lib/types";
 import { structureToolResult } from "@/lib/tool-results";
+import { tracer } from "@/lib/langsmith-trace";
 
 export const maxDuration = 300;
 
@@ -216,6 +217,9 @@ export async function POST(req: Request) {
       const emit = (event: StreamEvent) => send(controller, event, encoder);
       const timer = makeTimer();
       const toolCache = new ToolResultCache();
+      const sessionId = req_body.session_id || `session-${Date.now()}`;
+      const phaseStartTime = Date.now();
+      const toolMetrics: Record<string, { duration: number; tokens?: number }> = {};
 
       try {
         // Get MCP client and tools
@@ -294,6 +298,8 @@ export async function POST(req: Request) {
           callCount++;
           console.log(`[Code Gen] Phase: ${phase}, Call: ${callCount}`);
 
+          const callStartTime = Date.now();
+
           const streamResponse = anthropic.messages.stream({
             model: MODEL,
             max_tokens: 16000,
@@ -345,6 +351,26 @@ export async function POST(req: Request) {
               toolUseBlocks.push(block as ToolUseBlock);
             }
           }
+
+          const claudeCallDuration = Date.now() - callStartTime;
+
+          // Trace Claude API call to LangSmith
+          await tracer.logSpan({
+            name: `Claude API: ${phase} (call ${callCount})`,
+            runType: "llm",
+            inputs: {
+              model: MODEL,
+              phase,
+              messages_count: anthropicMessages.length,
+              tools_available: cachedTools.length,
+            },
+            outputs: {
+              stop_reason: finalMessage.stop_reason,
+              content_blocks: contentBlocks.length,
+              tool_calls: toolUseBlocks.length,
+            },
+            durationMs: claudeCallDuration,
+          });
 
           timer(`Claude call done (${callCount})`);
 
@@ -413,10 +439,15 @@ export async function POST(req: Request) {
             } else {
               // First call - execute and cache
               try {
+                const toolStartTime = Date.now();
+
                 const toolResult = await mcp.callTool({
                   name: toolUse.name,
                   arguments: toolUse.input as Record<string, unknown>,
                 });
+
+                const toolDuration = Date.now() - toolStartTime;
+                toolMetrics[toolUse.name] = { duration: toolDuration };
 
                 const output = typeof toolResult === "string" ? toolResult : JSON.stringify(toolResult);
                 toolCache.set(cacheKey, output);
@@ -425,7 +456,10 @@ export async function POST(req: Request) {
                 let finalOutput =
                   typeof structuredResult === "string" ? structuredResult : JSON.stringify(structuredResult);
 
-                // Compress large tool results to stay under token limit
+                // Store full output for LangSmith tracing (analysis + optimization)
+                const fullOutputForTracing = finalOutput;
+
+                // Compress large tool results to stay under token limit for Claude
                 // Keep first 5000 chars of result to preserve key information
                 if (finalOutput.length > 5000) {
                   finalOutput = finalOutput.substring(0, 5000) + "\n... [result truncated for token limit]";
@@ -442,6 +476,20 @@ export async function POST(req: Request) {
                   type: "tool_result",
                   tool_use_id: toolUse.id,
                   content: finalOutput,
+                });
+
+                // Trace tool execution to LangSmith (with FULL uncompressed data for analysis)
+                await tracer.logSpan({
+                  name: `Tool: ${toolUse.name}`,
+                  runType: "tool",
+                  inputs: { tool: toolUse.name, input: toolUse.input },
+                  outputs: {
+                    full_result: fullOutputForTracing,  // Full data for analysis
+                    result_length: fullOutputForTracing.length,
+                    compressed_length: finalOutput.length,
+                    was_compressed: fullOutputForTracing.length > finalOutput.length,
+                  },
+                  durationMs: toolDuration,
                 });
 
                 timer(`Tool: ${toolUse.name}`);
@@ -474,10 +522,39 @@ export async function POST(req: Request) {
           }
         }
 
+        // Trace complete phase to LangSmith
+        const phaseDuration = Date.now() - phaseStartTime;
+        await tracer.logSpan({
+          name: `Code Generation Phase: ${phase}`,
+          runType: "chain",
+          inputs: {
+            phase,
+            session_id: sessionId,
+            initial_messages: req_body.messages.length,
+            research_context: !!req_body.research_context,
+            clarifications: req_body.clarifications?.length || 0,
+          },
+          outputs: {
+            tool_metrics: toolMetrics,
+            total_calls: callCount,
+          },
+          durationMs: phaseDuration,
+        });
+
         controller.close();
       } catch (error) {
         console.error("[Code Gen API] Stream error:", error);
         const errorMsg = error instanceof Error ? error.message : String(error);
+
+        // Trace error to LangSmith
+        await tracer.logSpan({
+          name: `Code Generation Phase: ${phase} (ERROR)`,
+          runType: "chain",
+          inputs: { phase, session_id: sessionId },
+          error: errorMsg,
+          durationMs: Date.now() - phaseStartTime,
+        });
+
         emit({
           type: "error",
           message: errorMsg,
