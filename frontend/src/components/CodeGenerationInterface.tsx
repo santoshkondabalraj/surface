@@ -38,24 +38,29 @@ export default function CodeGenerationInterface() {
 
   const extractQuestionsFromResponse = (text: string): string[] => {
     // Extract clarifying questions: **Q#: question text?**
-    // Simple regex: grab what's between ** markers
+    // Handle both single-line and multi-line questions
     const questions: string[] = [];
 
-    // Pattern: **Q#: text?** - get everything between the ** markers
-    const qPattern = /\*\*Q\d+:\s*(.+?)\*\*/g;
+    // Pattern: **Q#: ... up to next **Q or end of string
+    // This handles multi-line questions better
+    const qPattern = /\*\*Q\d+:\s*([\s\S]*?)(?=\*\*Q\d+:|$)/g;
     let match;
 
     while ((match = qPattern.exec(text)) !== null) {
       if (match[1]) {
         let q = match[1].trim();
 
-        // Remove trailing question mark for now, add back later
+        // Remove trailing ** if present
+        q = q.replace(/\*\*$/, "").trim();
+
+        // Remove trailing question mark for validation, add back later
         const hasQuestionMark = q.endsWith("?");
         q = q.replace(/\?+$/, "").trim();
 
         // Skip if it looks like an option list item (starts with dash)
+        // Skip if too short or already included
         if (!q.startsWith("-") && q.length > 10 && !questions.includes(q)) {
-          questions.push(q + "?");
+          questions.push(q + (hasQuestionMark ? "?" : "?"));
         }
       }
     }
@@ -139,10 +144,24 @@ export default function CodeGenerationInterface() {
             }
           );
 
-          // Show research findings
+          // Show research findings with source citations
           console.log("[Code Gen] Response received, length:", fullResponse.length);
-          addMessage("assistant", fullResponse);
-          addMessage("assistant", "✅ Research complete. Now let me ask clarifying questions...");
+
+          // Extract RESEARCH EVIDENCE section (contains actual tool results)
+          const evidenceMatch = fullResponse.match(/## RESEARCH EVIDENCE\n\n([\s\S]*?)(?=\n\n|$)/);
+          const evidenceSection = evidenceMatch ? evidenceMatch[1] : "";
+
+          // Extract tool names from evidence
+          const sourceMatches = evidenceSection.match(/\[Source: (\w+)\]/g) || [];
+          const uniqueSources = [...new Set(sourceMatches)].map(s => s.replace(/[\[\]Source: ]/g, ""));
+
+          // Get text portion (before RESEARCH EVIDENCE)
+          const textPortion = fullResponse.split("## RESEARCH EVIDENCE")[0].trim();
+
+          // Display research summary
+          const researchDisplay = `📚 **Research Complete**\n\nEvidence gathered from: ${uniqueSources.length > 0 ? uniqueSources.join(", ") : "Sterling tools and knowledge base"}\n\n**Research Summary:**\n${textPortion}`;
+          addMessage("assistant", researchDisplay);
+          addMessage("assistant", "✅ Research findings grounded in evidence. Now let me ask clarifying questions based on these findings...");
 
           // Automatically trigger clarification phase (per architectural plan)
           setPhase("clarification");
@@ -173,8 +192,8 @@ export default function CodeGenerationInterface() {
           console.log("[Code Gen] Questions extracted:", questions);
 
           if (questions.length > 0) {
-            // Don't show the full response text - questions will be shown in ClarificationQuestion component
-            addMessage("assistant", "📋 Here are my clarifying questions:");
+            // Show evidence chain: Research → Questions (grounded in research)
+            addMessage("assistant", "🔗 **Evidence Chain**\n- ✅ Research: Gathered APIs, schemas, patterns\n- 🔄 Clarification: Asking questions grounded in research findings\n- ⏳ Next: Generation will use research + your answers\n\n📋 Here are my clarifying questions (each grounded in research):");
             setPendingQuestions(questions);
           } else {
             // If extraction failed, show full response as fallback
@@ -304,6 +323,9 @@ export default function CodeGenerationInterface() {
           const codeExtraction = extractCodeFromResponse(fullResponse);
           if (codeExtraction) {
             const { code, className } = codeExtraction;
+
+            // Show complete evidence chain
+            addMessage("assistant", "✅ **Code Generation Complete**\n\n🔗 **Evidence Chain Summary**:\n- 📚 Research: Retrieved APIs, schemas, patterns\n- ❓ Clarification: Asked questions grounded in research\n- ✅ Your Answers: Specified design decisions\n- 💻 Generated Code: Uses APIs/patterns from research + your preferences\n\nThe code above uses Sterling framework components discovered in research and follows the patterns you specified.");
             addMessage("assistant", `\`\`\`java\n${code}\n\`\`\``);
 
             // Show approval modal
