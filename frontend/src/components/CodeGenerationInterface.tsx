@@ -110,8 +110,9 @@ export default function CodeGenerationInterface() {
       try {
         if (!session) {
           // Initialize session first (get session_id before making requests)
-          const newSession = initializeSession(userInput);
-          const sessionId = newSession?.session_id || `session-${Date.now()}`;
+          initializeSession(userInput);
+          // Session will be available after initialization, use a generated one for this request
+          const sessionId = `session-${Date.now()}`;
 
           let fullResponse = "";
 
@@ -287,7 +288,7 @@ export default function CodeGenerationInterface() {
               endpoint: "/api/code-generation",
               phase: "generation",  // Explicit phase for code generation
               session_id: session.session_id,
-              research_context: session.research_context,
+              research_context: { findings: session.research_context },
               clarifications: session.clarifications,
               onText: (delta: string) => {
                 fullResponse += delta;

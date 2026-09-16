@@ -6,12 +6,11 @@ import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional, List, Dict, Any
-import google.genai as genai
-from google.genai import types
+import google.generativeai as genai
 from pinecone import Pinecone
 from .intent_action_validator import IntentActionValidator
 
-# Suppress deprecation warnings
+# Suppress google-generativeai deprecation warning
 warnings.filterwarnings("ignore", category=FutureWarning)
 
 @dataclass
@@ -100,10 +99,8 @@ class PineconeSkillsManager:
         # Google API is optional (use fallback if not available)
         if not self.google_api_key:
             print("[WARN] GOOGLE_API_KEY not set - semantic search will use placeholder embeddings")
-            self.genai_client = None
         else:
-            # Use new google.genai Client API
-            self.genai_client = genai.Client(api_key=self.google_api_key)
+            genai.configure(api_key=self.google_api_key)
 
         # Initialize Pinecone
         self.pc = Pinecone(api_key=self.pinecone_api_key)
@@ -337,12 +334,11 @@ class PineconeSkillsManager:
                     score *= 1.5
 
                 # Apply confidence boost
-                confidence = metadata.get("confidence", 0.5)
-                if isinstance(confidence, str):
-                    try:
-                        confidence = float(confidence)
-                    except (ValueError, TypeError):
-                        confidence = 0.5
+                confidence_str = metadata.get("confidence", "0.5")
+                try:
+                    confidence = float(confidence_str) if isinstance(confidence_str, str) else float(confidence_str)
+                except (ValueError, TypeError):
+                    confidence = 0.5
                 score *= (0.5 + confidence)  # 0.5-1.5x multiplier
 
                 # Apply chunk type boost for business rules
@@ -366,13 +362,23 @@ class PineconeSkillsManager:
                     elif "signature" in query_lower and aspect == "method_signature":
                         score *= 2.0
 
-                # EXPLICIT API NAME BOOST: Boost vectors for explicitly requested API
-                api_name_from_meta = metadata.get("api_name", "")
-                if is_hierarchical and api_name_from_meta and aspect:
-                    # Check if this API was explicitly mentioned in query
-                    query_lower = user_query.lower()
-                    if api_name_from_meta.lower() in query_lower:
-                        score *= 1.15  # Additional boost for explicitly requested API + aspect combination
+                # HYBRID ENTITY-SEMANTIC BOOST: If query mentions specific UE name, boost/demote by metadata match
+                ue_names = [
+                    "INVGetDemandCorrectionsUE", "INVGetExternalSupplyUE", "INVGetSupplyCorrectionsUE",
+                    "YCMGetItemDetailsUE", "YFSGetAdjustmentDetailsUE", "YFSGetTagNoUE"
+                ]
+                query_lower = user_query.lower()
+                for ue_name in ue_names:
+                    if ue_name.lower() in query_lower:
+                        # Query mentions a specific user exit
+                        user_exits_str = metadata.get("user_exits", "")
+                        if ue_name in user_exits_str:
+                            # API actually HAS this UE → boost
+                            score *= 2.0
+                        else:
+                            # API does NOT have this UE → demote
+                            score *= 0.1
+                        break  # Only apply once per query
 
                 # Store hierarchical metadata if present
                 hierarchical_meta = None
@@ -387,9 +393,6 @@ class PineconeSkillsManager:
                         "aspect_count": metadata.get("aspect_count", 0),
                     }
 
-                # For hierarchical vectors, use enriched_content; for old flat vectors, use content
-                content = metadata.get("enriched_content", "") if is_hierarchical else metadata.get("content", "")
-
                 skills_dict[skill_id] = {
                     "id": skill_id,
                     "skill_name": metadata.get("skill_name", ""),
@@ -397,7 +400,7 @@ class PineconeSkillsManager:
                     "workstreams": workstreams,
                     "relevance_score": score,
                     "confidence": confidence,
-                    "content": content,
+                    "content": metadata.get("enriched_content", ""),
                     "api_names": api_names,
                     "ue_patterns": ue_patterns,
                     "db_tables": db_tables,
@@ -641,7 +644,7 @@ class PineconeSkillsManager:
             })
 
         # FIX 4: Better context guide message
-        if workstream:  # Explicit workstream provided
+        if workstream:
             context_msg = f"Explicit workstream: {workstream}"
         elif ws_confidence >= 0.7:
             context_msg = f"High confidence detection: {workstream}"
