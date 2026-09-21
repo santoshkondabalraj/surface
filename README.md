@@ -1,6 +1,11 @@
-# Surface
+# Tastemaker
 
-Surface is an order management and inventory intelligence platform powered by Plantrix. It provides real-time fulfillment health monitoring, order tracking, and inventory diagnostics through a modern web interface backed by a Model Context Protocol (MCP) server.
+Tastemaker is a Sterling OMS customization agent powered by Plantrix. It provides:
+- **Real-time fulfillment & inventory intelligence** through a modern web interface
+- **Agentic code generation** for Sterling user exits and customizations
+- **Query intelligence** for database diagnostics and root cause analysis
+- **Knowledge Graph** semantic understanding of OMS tables, APIs, and workflows
+- **MCP Server** integration with Claude for advanced AI capabilities
 
 ## Project Structure
 
@@ -30,13 +35,24 @@ Tastemaker/
 
 ## Features
 
+### Intelligence & Diagnostics
 - **Dashboard**: Real-time fulfillment health metrics and KPIs
 - **Order Management**: Track and manage orders with status updates
 - **Inventory Diagnostics**: Monitor stock levels, safety stock, and availability
 - **Query Generator**: Transform natural language into SQL queries
 - **Root Cause Analysis**: Investigate stuck orders and fulfillment issues
-- **API Integration**: Connect with OMS (Order Management System)
-- **Knowledge Graph**: Semantic understanding of tables, columns, and relationships
+
+### Agentic Code Generation (NEW)
+- **User Exit Generator**: AI-powered Java code generation for Sterling user exits
+- **Clarifying Questions**: Multi-turn conversation to refine requirements
+- **Code Validation**: Syntax checking and compilation validation before deployment
+- **Async Approval**: Request-based approval workflow with async notifications
+- **Checkpointing**: Recover from network failures and long approval waits
+
+### Platform
+- **API Integration**: Connect with OMS (Order Management System) and external APIs
+- **Knowledge Graph**: Semantic understanding of tables, columns, workflows, and conventions
+- **MCP Server**: Model Context Protocol backend for agentic AI capabilities
 
 ## Prerequisites
 
@@ -109,6 +125,11 @@ Create a `.env` file in the `frontend/` directory:
 NEXT_PUBLIC_API_URL=http://localhost:8001
 MCP_HOST=0.0.0.0
 MCP_PORT=8001
+
+# Code generation
+CODE_GEN_SANDBOX_DIRS=D:/Tastemaker,C:/Users/HomePC/Desktop
+LANGSMITH_API_KEY=your_key_here
+LANGSMITH_PROJECT=tastemaker-dev
 ```
 
 ### MCP Server Configuration
@@ -120,10 +141,24 @@ Edit `mcp_server/.env` for database and service credentials:
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=tastemaker
+DATABASE_URL=sqlite:///./app.db
 
 # API credentials
 OMS_API_KEY=your_key_here
+SPS_COMMERCE_BASE_URL=http://localhost:8001/sps-commerce
+
+# Observability
+LANGSMITH_API_KEY=your_key_here
+LANGSMITH_PROJECT=tastemaker-dev
 ```
+
+### Code Generation Sandbox
+
+For security, code generation is restricted to whitelisted directories:
+```env
+CODE_GEN_SANDBOX_DIRS=D:/Tastemaker/src,C:/Users/HomePC/Desktop
+```
+Only paths in this list can be written to by the code generation tool.
 
 ## Key Endpoints
 
@@ -131,18 +166,32 @@ OMS_API_KEY=your_key_here
 
 - `/` - Home page
 - `/dashboard` - Main dashboard with fulfillment metrics
-- `/chat` - Chat interface for queries
+- `/chat` - Chat interface for diagnostics and queries
+- `/code` - Agentic code generation interface (NEW)
 
 ### MCP Server Endpoints
 
-- `GET /sse` - Server-Sent Events stream
-- `POST /messages` - Process tool calls and prompts
+**Core**:
+- `GET /mcp/sse` - Server-Sent Events stream
+- `POST /mcp/messages` - Process tool calls and prompts
+
+**Code Generation** (NEW):
+- `POST /api/code-generation` - Generate Java code with research + clarification phases
+- `POST /api/code-approval` - Approve/deny generated code for deployment
+- `POST /api/checkpoints/list` - List session checkpoints
+- `POST /api/checkpoints/latest` - Get most recent checkpoint
+- `GET /api/notifications/list` - List code approval notifications
+
+**External APIs**:
+- `POST /sps-commerce/purchase-orders/shipped` - Mock SPS Commerce API (testing)
 
 ## Available Tools
 
-The MCP server provides 9 active tools. **See [`mcp_server/TOOL_REGISTRY.md`](mcp_server/TOOL_REGISTRY.md) for the authoritative registry.**
+The MCP server provides 10+ active tools. **See [`mcp_server/TOOL_REGISTRY.md`](mcp_server/TOOL_REGISTRY.md) for the authoritative registry.**
 
 ### Quick Reference
+
+**Diagnostic & Query Tools**:
 - `retrieve_skills_tool` - Skill and domain detection
 - `query_kg` - Knowledge Graph queries
 - `get_table_relationships` - Table relationship lookup
@@ -152,6 +201,11 @@ The MCP server provides 9 active tools. **See [`mcp_server/TOOL_REGISTRY.md`](mc
 - `get_api_schema` - API schema lookup
 - `refine_api_query_with_schema` - Schema-based query refinement
 - `lookup_status_code` - Status code reference
+
+**Code Generation Tools** (NEW):
+- `sterling_framework_guide` - Sterling patterns, conventions, best practices
+- `get_ue_implementations` - Existing user exit examples
+- `get_event_templates` - Event-driven customization templates
 
 ### Tool Orchestration Strategy
 When searching for information, Claude uses an intelligent multi-tool fallback chain:
@@ -197,6 +251,28 @@ npm run test
 # MCP Server tests
 cd mcp_server
 pytest
+```
+
+### Code Generation Development
+
+**For testing code generation locally**:
+
+1. Start mock SPS Commerce endpoint (included in MCP server)
+2. Use `/code` page to trigger code generation
+3. Monitor LangSmith dashboard for trace logs: https://smith.langchain.com
+
+**Key files for code generation**:
+- `frontend/src/app/(pages)/code/page.tsx` - UI entry point
+- `frontend/src/app/api/code-generation/route.ts` - Agentic loop
+- `frontend/src/components/CodeGenerationInterface.tsx` - Chat orchestrator
+- `mcp_server/tools/generate_java_code.py` - Java code generation tool
+- `mcp_server/api/sps_commerce_mock.py` - Mock external API for testing
+
+**Database for checkpoints & notifications**:
+```bash
+# Initialize database (SQLite)
+cd mcp_server
+python -c "from db import Base, engine; Base.metadata.create_all(bind=engine)"
 ```
 
 ## Production Deployment
@@ -255,9 +331,17 @@ python -c "from kg_layer import initialize_kg; initialize_kg(force_reset=True)"
 
 ## Documentation
 
-- `frontend/CLAUDE.md` - Claude AI-specific notes
+### Core Documentation
+- `.claude/CLAUDE.md` - Sterling OMS environment & Sterling API reference
 - `frontend/AGENTS.md` - Agent configuration
 - `frontend/SurfaceStylingSystemPrompt.md` - UI styling guidelines
+
+### Code Generation Documentation (NEW)
+- `SPS_COMMERCE_MOCK_SETUP.md` - Mock external API configuration
+- `IMPLEMENTATION_CONFIG_SUMMARY.md` - Code generation architecture summary
+- `mcp_server/TOOL_REGISTRY.md` - Complete tool registry
+- `mcp_server/KG_DEPENDENCY_MAP.md` - Knowledge Graph dependency mapping
+- `mcp_server/TOOL_ORCHESTRATION.md` - Multi-tool orchestration patterns
 
 ## Architecture
 
@@ -265,21 +349,46 @@ python -c "from kg_layer import initialize_kg; initialize_kg(force_reset=True)"
 
 - **Framework**: Next.js 16 with App Router
 - **UI Library**: React 19 with Tailwind CSS
-- **State Management**: Zustand
+- **State Management**: Zustand (chat store, code-generation store)
 - **Markdown**: React Markdown with syntax highlighting (Shiki)
+- **Code Display**: ReactMarkdown with copy/download buttons
 - **Client**: Anthropic SDK for Claude integration
 
 ### Backend (MCP Server)
 
 - **Framework**: FastMCP (MCP 2.x)
 - **Server**: Uvicorn + FastAPI
-- **Database**: Connected to OMS database
-- **Knowledge Graph**: Neo4j-based semantic layer
-- **API Integration**: RESTful APIs for OMS and other services
+- **Database**: SQLite (development) / Postgres (production)
+- **ORM**: SQLAlchemy for DB abstraction
+- **Knowledge Graph**: Neo4j-based semantic layer (optional, gracefully degrades)
+- **API Integration**: RESTful APIs for OMS, SPS Commerce, and external services
+- **Observability**: LangSmith tracing for all agent operations
 
-## API Schema
+### Code Generation Architecture
 
-The system manages 1276+ API schemas and includes XML example sets for common operations. Schemas are cached and validated through the API schema tools.
+**Three-Phase Agentic Loop**:
+1. **Research Phase**: Call `sterling_framework_guide`, `retrieve_skills_tool`, `query_kg`
+2. **Clarification Phase**: Ask 2-4 contextual questions based on research
+3. **Generation Phase**: Generate Java code with research + clarification context
+
+**Resilience**:
+- **Checkpointing**: Save state at each phase to persistent DB (survives crashes)
+- **Async Approval**: Non-blocking approval via notifications
+- **Tool Result Caching**: Cache tool results, avoid redundant calls
+- **Graceful Degradation**: Fall back to input unchanged on external API failure
+
+## API Schema & Knowledge Base
+
+### API Schemas
+The system manages 1276+ API schemas with XML example sets for common operations. Schemas are cached and validated through API schema tools.
+
+### Sterling Knowledge Base (NEW)
+For code generation, the system includes:
+- **Sterling Framework Guide**: User exit patterns, event triggers, conventions
+- **UE Implementation Examples**: Sample user exit code for common scenarios
+- **Event Templates**: Event-driven customization patterns
+- **Table Lineage**: API-to-table mappings for data validation
+- **Business Rules**: Configuration rules that affect API behavior
 
 ## Contributing
 
@@ -287,8 +396,17 @@ When making changes:
 
 1. Update TypeScript/Python code with proper typing
 2. Run tests locally before committing
-3. Update relevant documentation
+3. Update relevant documentation (especially for code generation changes)
 4. Follow the existing code style
+
+### Code Generation Changes
+
+If modifying code generation (research, clarification, generation phases):
+1. Update this README with new endpoints/features
+2. Update `SPS_COMMERCE_MOCK_SETUP.md` if mock API changes
+3. Add checkpoint migration if DB schema changes (use Alembic)
+4. Update `IMPLEMENTATION_CONFIG_SUMMARY.md` with architectural changes
+5. Document new tools in `mcp_server/TOOL_REGISTRY.md`
 
 ## Stopping Servers
 
