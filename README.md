@@ -11,26 +11,65 @@ Tastemaker is a Sterling OMS customization agent powered by Plantrix. It provide
 
 ```
 Tastemaker/
-├── frontend/              # Next.js 16 React application (Port 3000/3001)
+├── frontend/                    # Next.js 16 React application (Port 3000/3001)
 │   ├── src/
-│   │   ├── app/          # Next.js App Router pages
-│   │   ├── components/   # React components
-│   │   ├── context/      # React context (theme, etc.)
-│   │   ├── hooks/        # Custom React hooks
-│   │   └── lib/          # Utilities and helpers
+│   │   ├── app/                # Next.js App Router pages
+│   │   │   ├── page.tsx        # Home page
+│   │   │   ├── (pages)/
+│   │   │   │   ├── dashboard/  # Dashboard page
+│   │   │   │   ├── chat/       # Chat interface for diagnostics
+│   │   │   │   └── code/       # Code generation interface (NEW)
+│   │   │   └── api/            # API routes
+│   │   │       ├── code-generation/      # Code generation endpoint
+│   │   │       ├── code-approval/        # Approval endpoint
+│   │   │       └── ...
+│   │   ├── components/         # React components
+│   │   ├── context/            # React context
+│   │   ├── hooks/              # Custom React hooks
+│   │   └── lib/                # Utilities and helpers
 │   ├── package.json
 │   └── tsconfig.json
 │
-├── mcp_server/            # MCP Server (Port 8001)
-│   ├── server.py         # Main server entry point
-│   ├── tools/            # MCP tool definitions
-│   ├── prompts/          # MCP prompt definitions
-│   ├── resources/        # MCP resource definitions
-│   ├── kg_layer.py       # Knowledge Graph initialization
-│   └── requirements.txt  # Python dependencies
+├── mcp_server/                 # MCP Server (Port 8001)
+│   ├── server.py               # Main server entry point
+│   ├── tools/                  # MCP tool definitions
+│   │   ├── skill_retrieval.py
+│   │   ├── kg_query.py
+│   │   ├── sterling_columns.py
+│   │   ├── execute_sql_query.py
+│   │   ├── get_ue_implementations.py (NEW)
+│   │   └── ...
+│   ├── api/                    # HTTP API routes
+│   │   ├── routes.py
+│   │   └── sps_commerce_mock.py (NEW - Mock external API)
+│   ├── services/               # Business logic
+│   │   ├── ue_implementation_loader.py (NEW)
+│   │   └── ...
+│   ├── db/                     # Database layer (NEW)
+│   │   ├── models.py
+│   │   └── session.py
+│   ├── prompts/                # MCP prompt definitions
+│   ├── resources/              # MCP resource definitions
+│   ├── kg_layer.py             # Knowledge Graph initialization
+│   └── requirements.txt        # Python dependencies
 │
-├── start.ps1             # PowerShell startup script
-└── README.md             # This file
+├── src/                        # Sterling customization code
+│   ├── com/yantra/yfs/japi/ue/
+│   │   └── INVGetSupplyCorrectionsUE.java (UPDATED - UE interface)
+│   ├── com/aurora/oms/ue/
+│   │   ├── INVGetSupplyCorrectionsUEImpl.java (NEW - With ONHAND_SUPPLY attr)
+│   │   └── INVGetDemandCorrectionsUEImpl.java (NEW)
+│   └── ...
+│
+├── .claude/                    # Claude Code configuration (NEW)
+│   └── CLAUDE.md               # Sterling environment setup guide
+│
+├── implementation_config/      # Code generation configuration (NEW)
+├── SPS_COMMERCE_MOCK_SETUP.md # Mock API documentation (NEW)
+├── IMPLEMENTATION_CONFIG_SUMMARY.md # Architecture summary (NEW)
+├── start.ps1                   # PowerShell startup script
+├── README.md                   # This file (UPDATED)
+└── .git/                       # Git repository
 ```
 
 ## Features
