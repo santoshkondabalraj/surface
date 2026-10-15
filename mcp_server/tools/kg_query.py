@@ -276,7 +276,7 @@ LIMIT 100""",
 }
 
 
-def register_kg_query_tool(mcp: FastMCP):
+def register_kg_query_tool(mcp: MCPServer):
     """Register KG query tool for business logic queries."""
 
     @mcp.tool()

@@ -3,9 +3,13 @@
 import os
 from pathlib import Path
 from typing import Optional, List, Dict, Any
+import truststore
 from neo4j import GraphDatabase, Session, Transaction
 from dotenv import load_dotenv
 import logging
+
+# Use the Windows certificate store so corporate-issued root CAs are trusted
+truststore.inject_into_ssl()
 
 logger = logging.getLogger(__name__)
 

@@ -51,7 +51,7 @@ def get_oracle_connection():
         return None
 
 
-def register_execute_sql_query_tool(mcp: FastMCP):
+def register_execute_sql_query_tool(mcp: MCPServer):
     """Register execute_sql_query tool for database queries."""
 
     @mcp.tool()

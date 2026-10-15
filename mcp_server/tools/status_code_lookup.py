@@ -13,7 +13,7 @@ from kg_layer import Neo4JClient
 logger = logging.getLogger(__name__)
 
 
-def register_status_code_lookup_tool(mcp: FastMCP):
+def register_status_code_lookup_tool(mcp: MCPServer):
     """Register status code lookup tool for API queries."""
 
     @mcp.tool()

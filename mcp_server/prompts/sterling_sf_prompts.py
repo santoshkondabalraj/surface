@@ -25,7 +25,7 @@ Before answering any UE implementation question, follow these steps in order. Do
 """
 
 
-def register_sterling_sf_prompts(mcp: FastMCP) -> None:
+def register_sterling_sf_prompts(mcp: MCPServer) -> None:
 
     @mcp.prompt()
     def sterling_agent_prompt(query: str) -> list:

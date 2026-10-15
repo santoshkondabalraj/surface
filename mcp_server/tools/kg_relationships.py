@@ -13,7 +13,7 @@ from kg_layer import Neo4JClient
 logger = logging.getLogger(__name__)
 
 
-def register_kg_relationships_tool(mcp: FastMCP):
+def register_kg_relationships_tool(mcp: MCPServer):
     """Register KG relationships tool for querying table joins."""
 
     @mcp.tool()
