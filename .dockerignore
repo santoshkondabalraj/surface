@@ -22,6 +22,9 @@ mcp_server/data/tastemaker.db
 mcp_server/data/tastemaker.incoming.db
 mcp_server/data/backups/
 
+# Offline indexing input only (xsd_parser / xsd_pinecone_indexer); the server never reads it
+mcp_server/data/xsd_schemas/xsd_catalog.json
+
 # Archives and documentation the image does not need (xapidocs is mounted at run time)
 **/*.zip
 xapidocs/
