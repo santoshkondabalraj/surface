@@ -57,7 +57,9 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# Anchored to the MCP server's venv folders only. A bare "lib/" would also hide frontend/src/lib/.
+mcp_server/lib/
+mcp_server/Lib/
 lib64/
 parts/
 sdist/
@@ -70,9 +72,13 @@ MANIFEST
 pip-log.txt
 pip-delete-this-directory.txt
 
-# Virtual environments
+# Virtual environments (Windows venv created at mcp_server root, plus the standard venv folders)
 mcp_server/venv/
 mcp_server/.venv/
+mcp_server/Scripts/
+mcp_server/Include/
+mcp_server/share/
+mcp_server/pyvenv.cfg
 
 # pytest, coverage
 .pytest_cache/
@@ -187,6 +193,13 @@ ehthumbs.db
 # ============================================================================
 # All data files in mcp_server/data/ (generated embeddings, skill chunks, schemas)
 mcp_server/data/
+
+# Large local-only archives and the IBM documentation (proprietary; read from the Azure share at runtime)
+*.zip
+xapidocs/
+
+# Internal documentation and notes, not for the repository
+docs/
 
 # JSON metadata and mapping files in mcp_server/tools/
 mcp_server/tools/*.json

@@ -1,0 +1,28 @@
+# Build context is the repo root; keep the image small and free of local state.
+.git
+.gitignore
+
+# Frontend is not part of the MCP server image
+frontend/
+
+# Local Python environments (Windows venvs must not be copied into the Linux image)
+mcp_server/.venv/
+mcp_server/venv/
+mcp_server/Scripts/
+mcp_server/Include/
+mcp_server/Lib/
+mcp_server/pyvenv.cfg
+
+# Local secrets and caches
+**/.env
+**/.env.*
+**/__pycache__/
+**/*.pyc
+mcp_server/data/tastemaker.db
+mcp_server/data/tastemaker.incoming.db
+mcp_server/data/backups/
+
+# Archives and documentation the image does not need (xapidocs is mounted at run time)
+**/*.zip
+xapidocs/
+docs/
