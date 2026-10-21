@@ -4,10 +4,12 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 
+from config import XSD_HTML_DIR
+
 logger = logging.getLogger(__name__)
 
 # Base path for XSD schemas
-SCHEMA_BASE_PATH = Path("D:/opt/IBM/xapidocs/api_javadocs/XSD/HTML")
+SCHEMA_BASE_PATH = XSD_HTML_DIR
 
 
 def register_ue_schemas_tool(mcp):
@@ -81,9 +83,13 @@ def register_ue_schemas_tool(mcp):
             # Examples: YCM_getItemDetailsUE_input.html, INV_getExternalSupplyUE_input.html
             file_patterns = _get_ue_file_patterns(ue_name)
 
+            # Defined up front: the not-found and success paths below read both,
+            # even when only one schema type was requested
+            input_file = None
+            output_file = None
+
             # Try to read input schema
             if schema_type in ("input", "both"):
-                input_file = None
                 for pattern in file_patterns:
                     candidate = SCHEMA_BASE_PATH / f"{pattern}_input.html"
                     if candidate.exists():
@@ -136,14 +142,19 @@ def register_ue_schemas_tool(mcp):
             if not result["schema_found"]:
                 result["error"] = f"Schema files not found for {ue_name}"
                 result["checked_paths"] = {
-                    "input": str(input_file),
-                    "output": str(output_file)
+                    "input": [f"{p}_input.html" for p in file_patterns],
+                    "output": [f"{p}_output.html" for p in file_patterns],
                 }
                 result["suggestion"] = "Check User Exit name spelling or verify schemas are available"
                 return result
 
             result["success"] = True
-            result["documentation"] = f"User Exit: {ue_name}\nInput Schema File: {input_file.name}\nOutput Schema File: {output_file.name}"
+            doc_lines = [f"User Exit: {ue_name}"]
+            if input_file:
+                doc_lines.append(f"Input Schema File: {input_file.name}")
+            if output_file:
+                doc_lines.append(f"Output Schema File: {output_file.name}")
+            result["documentation"] = "\n".join(doc_lines)
 
             return result
 

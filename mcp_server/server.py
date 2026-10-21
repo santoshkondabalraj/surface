@@ -147,6 +147,11 @@ app.add_middleware(
 # Add HTTP API routes first
 app.include_router(router)
 
+# Liveness probe for docker-compose / Kubernetes
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+
 # Mount MCP routes at /mcp subpath
 app.mount("/mcp", mcp_app)
 

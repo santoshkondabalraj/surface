@@ -1,0 +1,60 @@
+# ============================================================================
+# PUBLIC INGRESS FOR ORBITER MCP SERVER
+# ============================================================================
+# Prerequisites (run once, in order):
+#   1. helm install ingress-nginx ingress-nginx/ingress-nginx -n ingress-nginx --create-namespace
+#   2. helm install cert-manager jetstack/cert-manager -n cert-manager --create-namespace --set crds.enabled=true
+#   3. Point orbiter-mcp.duckdns.org at the EXTERNAL-IP of ingress-nginx-controller
+#   4. kubectl apply -f aks-ingress.yaml   (the Ingress part only after the allow-list is filled in)
+#
+# The allow-list is currently a deny-all placeholder (127.0.0.1/32). Replace it with the
+# real CIDRs from the cloud team before the endpoint is shared with anyone.
+
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: santosh.kumar@moxiesystems.com
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: nginx
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orbiter-mcp-ingress
+  namespace: orbiter
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    # Only these source ranges may reach the MCP server (comma-separated CIDRs)
+    # TEMPORARY deny-all: 127.0.0.1/32 never matches a public client. Replace with the real CIDRs.
+    nginx.ingress.kubernetes.io/whitelist-source-range: "127.0.0.1/32"
+    # SSE and Streamable HTTP streams must not be buffered or cut short
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - orbiter-mcp.duckdns.org
+      secretName: orbiter-mcp-tls
+  rules:
+    - host: orbiter-mcp.duckdns.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: orbiter-mcp-service
+                port:
+                  number: 8001

@@ -6,10 +6,12 @@ from pathlib import Path
 from typing import Dict, List, Any
 import logging
 
+from config import SKILL_CHUNKS_FILE
+
 logger = logging.getLogger(__name__)
 
 # Path to the skill chunks file
-SKILL_CHUNKS_PATH = "D:/Tastemaker_bot/mcp_server/data/skill_chunks_all.json"
+SKILL_CHUNKS_PATH = str(SKILL_CHUNKS_FILE)
 
 # Cache for table columns (loaded once on first use)
 _COLUMN_CACHE: Dict[str, List[Dict[str, str]]] = {}

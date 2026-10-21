@@ -645,6 +645,21 @@ export async function POST(req: Request) {
           logEvent("request_end", { status: "cancelled", iterationsUsed: loopIteration });
         } else {
           const message = err instanceof Error ? err.message : "An unexpected error occurred";
+          // Diagnostic: the Anthropic SDK hides network failures behind "Connection error.";
+          // log the underlying cause chain (e.g. ECONNRESET, certificate errors) to find the real fault.
+          {
+            const causes: unknown[] = [];
+            for (let c: unknown = err; c && causes.length < 5; c = (c as { cause?: unknown }).cause) causes.push(c);
+            console.error("[OMS Q&A] request error detail:", {
+              name: (err as Error)?.name,
+              status: (err as { status?: number })?.status,
+              causes: causes.map((c) => ({
+                name: (c as Error)?.name,
+                message: (c as Error)?.message,
+                code: (c as { code?: string })?.code,
+              })),
+            });
+          }
           // Only reset MCP for transport/connection faults, not Anthropic API errors (4xx).
           // Resetting on a 400 tears down a healthy MCP connection and forces a slow reconnect.
           const isAnthropicApiError = message.includes("invalid_request_error") ||

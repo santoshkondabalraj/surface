@@ -4,10 +4,12 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 
+from config import XSD_HTML_DIR
+
 logger = logging.getLogger(__name__)
 
 # Base path for XSD schemas
-SCHEMA_BASE_PATH = Path("D:/opt/IBM/xapidocs/api_javadocs/XSD/HTML")
+SCHEMA_BASE_PATH = XSD_HTML_DIR
 
 
 def register_event_templates_tool(mcp):

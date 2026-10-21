@@ -4,6 +4,8 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 
+from config import API_SCHEMAS_FILE, XML_EXAMPLES_FILE
+
 logger = logging.getLogger(__name__)
 
 
@@ -17,10 +19,10 @@ class SchemaCache:
         self.loaded = False
 
         if schema_file is None:
-            schema_file = "D:/Tastemaker_bot/mcp_server/data/xsd_schemas/api_schemas.json"
+            schema_file = str(API_SCHEMAS_FILE)
 
         if xml_examples_file is None:
-            xml_examples_file = "D:/Tastemaker_bot/mcp_server/data/xsd_schemas/xml_examples.json"
+            xml_examples_file = str(XML_EXAMPLES_FILE)
 
         self._load_schemas(schema_file)
         self._load_xml_examples(xml_examples_file)

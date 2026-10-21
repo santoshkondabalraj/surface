@@ -1,0 +1,271 @@
+---
+# ============================================================================
+# AKS DEPLOYMENT FOR ORBITER MCP SERVER
+# ============================================================================
+# This manifest includes:
+# 1. PersistentVolume for IBM XSD documentation (optional - for large clusters)
+# 2. Pod deployment with volume mounts
+# 3. Service exposure
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: orbiter
+
+---
+# ============================================================================
+# PERSISTENT VOLUME: IBM XSD Documentation
+# ============================================================================
+# OPTION 1: Azure File Share (recommended for AKS)
+# Prerequisites: Create Azure Storage Account with File Share named "xapidocs"
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: xapidocs-pv
+  namespace: orbiter
+spec:
+  capacity:
+    storage: 100Gi
+  accessModes:
+    - ReadOnlyMany
+  # Static binding to an existing share (storage account orbitermcpst8375, share xapidocs)
+  csi:
+    driver: file.csi.azure.com
+    readOnly: true
+    volumeHandle: orbitermcpst8375-xapidocs
+    volumeAttributes:
+      resourceGroup: orbiter-rg
+      storageAccount: orbitermcpst8375
+      shareName: xapidocs
+    nodeStageSecretRef:
+      name: azure-storage-secret
+      namespace: orbiter
+  storageClassName: ""
+  persistentVolumeReclaimPolicy: Retain
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: xapidocs-pvc
+  namespace: orbiter
+spec:
+  accessModes:
+    - ReadOnlyMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 100Gi
+  volumeName: xapidocs-pv
+
+---
+# ============================================================================
+# PERSISTENT VOLUME CLAIM: SQLite database and data files (single writer)
+# ============================================================================
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-pvc
+  namespace: orbiter
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: managed-csi
+  resources:
+    requests:
+      storage: 5Gi
+
+---
+# ============================================================================
+# DEPLOYMENT: Orbiter MCP Server
+# ============================================================================
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orbiter-mcp-server
+  namespace: orbiter
+  labels:
+    app: orbiter-mcp
+    component: server
+
+spec:
+  # SQLite is a single-writer file database, so only one replica may run.
+  replicas: 1
+
+  # Recreate (stop old pod, then start new) so two pods never mount the
+  # ReadWriteOnce SQLite volume at the same time during a rollout.
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: orbiter-mcp
+      component: server
+
+  template:
+    metadata:
+      labels:
+        app: orbiter-mcp
+        component: server
+
+    spec:
+      # Security context
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+
+      # Pull credentials for orbitermcpacr8375 (secret created from ACR admin login)
+      imagePullSecrets:
+        - name: acr-pull
+
+      containers:
+        - name: mcp-server
+          image: orbitermcpacr8375.azurecr.io/orbiter-mcp:latest
+          imagePullPolicy: Always
+
+          # Port configuration
+          ports:
+            - name: http
+              containerPort: 8001
+              protocol: TCP
+
+          # All variables from .env, loaded from the orbiter-secrets Secret.
+          # Explicit env entries below take precedence over these.
+          envFrom:
+            - secretRef:
+                name: orbiter-secrets
+
+          # Environment variables
+          env:
+            # Schema files baked into the image. Not under /app/data, because the
+            # data-pvc mount at /app/data would hide them.
+            - name: SCHEMA_DATA_DIR
+              value: /app/mcp_server/data/xsd_schemas
+
+            # Mounted volume path
+            - name: IBM_XAPIDOCS_DIR
+              value: /mnt/xapidocs
+
+            # Server configuration
+            - name: MCP_HOST
+              value: "0.0.0.0"
+            - name: MCP_PORT
+              value: "8001"
+            - name: LOG_LEVEL
+              value: "INFO"
+
+            # SQLite file on the persistent data volume (single replica only)
+            - name: DATABASE_URL
+              value: "sqlite:////app/data/tastemaker.db"
+
+          # Volume mounts
+          volumeMounts:
+            # XSD documentation (read-only mount)
+            - name: xapidocs-volume
+              mountPath: /mnt/xapidocs
+              readOnly: true
+
+            # Persistent storage for database/logs
+            - name: data-volume
+              mountPath: /app/data
+
+          # Resource requests and limits
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1024Mi
+
+          # Health checks
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 2
+
+          # Security context for container
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop:
+                - ALL
+
+      # Volumes
+      volumes:
+        # XSD documentation volume (from PVC)
+        - name: xapidocs-volume
+          persistentVolumeClaim:
+            claimName: xapidocs-pvc
+
+        # Data volume: SQLite database and data files
+        - name: data-volume
+          persistentVolumeClaim:
+            claimName: data-pvc
+
+      # Restart policy
+      restartPolicy: Always
+
+      # Termination grace period
+      terminationGracePeriodSeconds: 30
+
+---
+# ============================================================================
+# SERVICE: Expose MCP Server
+# ============================================================================
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: orbiter-mcp-service
+  namespace: orbiter
+  labels:
+    app: orbiter-mcp
+    component: server
+
+spec:
+  # ClusterIP: reached only through the NGINX ingress (aks-ingress.yaml), not directly
+  type: ClusterIP
+  selector:
+    app: orbiter-mcp
+    component: server
+
+  ports:
+    - name: http
+      port: 8001
+      targetPort: 8001
+      protocol: TCP
+
+  sessionAffinity: None
+
+# ============================================================================
+# SECRET: orbiter-secrets (NOT in this file)
+# ============================================================================
+# Created from the local .env so the secret values never go into this YAML.
+# Run once the namespace exists (after `kubectl apply` of the namespace):
+#
+#   kubectl create secret generic orbiter-secrets --from-env-file=.env -n orbiter
+#
+# To update it after editing .env, delete and recreate it:
+#
+#   kubectl delete secret orbiter-secrets -n orbiter
+#   kubectl create secret generic orbiter-secrets --from-env-file=.env -n orbiter
+#   kubectl rollout restart deployment/orbiter-mcp-server -n orbiter

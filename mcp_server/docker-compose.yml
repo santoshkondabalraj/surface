@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  mcp-server:
+    build:
+      context: ..
+      dockerfile: mcp_server/Dockerfile
+    container_name: orbiter-mcp-server
+    ports:
+      - "8001:8001"
+
+    environment:
+      # Containerized data (in image)
+      SCHEMA_DATA_DIR: /app/data/xsd_schemas
+
+      # Volume mounts (local development path - change for your environment)
+      IBM_XAPIDOCS_DIR: /mnt/xapidocs
+
+      # Server config
+      MCP_HOST: "0.0.0.0"
+      MCP_PORT: "8001"
+      LOG_LEVEL: "INFO"
+
+      # Database (SQLite for local dev)
+      DATABASE_URL: "sqlite:///./data/tastemaker.db"
+
+    volumes:
+      # IBM XSD documentation (read-only), copied under the user profile so the
+      # Podman machine can see it. Long form avoids parsing issues with C: paths.
+      - type: bind
+        source: C:/Users/SKumar01/Plantrix/surface/xapidocs
+        target: /mnt/xapidocs
+        read_only: true
+
+      # Persistent database storage
+      - "./data:/app/data"
+
+    networks:
+      - orbiter-network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+networks:
+  orbiter-network:
+    driver: bridge
