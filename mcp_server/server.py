@@ -127,8 +127,20 @@ except Exception as e:
 # ASGI APP WITH HTTP ROUTES
 # ============================================================================
 
-# Get MCP ASGI app (has /sse and /messages endpoints)
-mcp_app = mcp.sse_app()
+# Get MCP ASGI app (has /sse and /messages endpoints).
+# The MCP SDK rejects any Host header it doesn't list (HTTP 421), so the public
+# hostname behind the NGINX ingress must be allowed here, alongside localhost
+# for port-forward and local testing.
+from mcp.server.transport_security import TransportSecuritySettings
+
+PUBLIC_HOST = "orbiter-mcp.duckdns.org"
+mcp_app = mcp.sse_app(
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[PUBLIC_HOST, f"{PUBLIC_HOST}:*", "127.0.0.1:*", "localhost:*", "[::1]:*"],
+        allowed_origins=[f"https://{PUBLIC_HOST}", "http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"],
+    )
+)
 
 # Create FastAPI wrapper to include HTTP API routes
 from api.routes import router
