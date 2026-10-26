@@ -17,7 +17,7 @@ metadata:
 spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
-    email: santosh.kumar@moxiesystems.com
+    email: REPLACE_WITH_CONTACT_EMAIL
     privateKeySecretRef:
       name: letsencrypt-prod-account-key
     solvers:
@@ -33,9 +33,8 @@ metadata:
   namespace: orbiter
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
-    # Only these source ranges may reach the MCP server (comma-separated CIDRs)
-    # TEMPORARY deny-all: 127.0.0.1/32 never matches a public client. Replace with the real CIDRs.
-    nginx.ingress.kubernetes.io/whitelist-source-range: "127.0.0.1/32"
+    # The source-range allow-list is NOT set here. It is managed by apply-allowlist.ps1
+    # from ingress-allowlist.txt. Run that script after any apply of this file.
     # SSE and Streamable HTTP streams must not be buffered or cut short
     nginx.ingress.kubernetes.io/proxy-buffering: "off"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
