@@ -1,11 +1,19 @@
 """HTTP API routes for checkpoint and notification management."""
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from typing import Optional, List
 from services import CheckpointService, NotificationService
 from db.models import CheckpointPhase
 
 router = APIRouter(prefix="/api")
+
+
+def _caller_id(http_request: Request, body_user_id: Optional[str]) -> Optional[str]:
+    """The logged-in user from the verified token; the body's user_id only counts when auth is off."""
+    claims = getattr(http_request.state, "token_claims", None)
+    if claims:
+        return claims.get("preferred_username") or claims.get("sub")
+    return body_user_id
 
 # ============================================================================
 # Pydantic Models
@@ -76,11 +84,11 @@ async def get_checkpoint(request: CheckpointGetRequest):
 # ============================================================================
 
 @router.post("/notifications/list")
-async def list_notifications(request: NotificationListRequest):
-    """List notifications."""
+async def list_notifications(request: NotificationListRequest, http_request: Request):
+    """List the caller's notifications."""
     try:
         notifications = NotificationService.get_notifications(
-            user_id=request.user_id,
+            user_id=_caller_id(http_request, request.user_id),
             unread_only=request.unread_only
         )
         return {"notifications": notifications}
@@ -88,10 +96,10 @@ async def list_notifications(request: NotificationListRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/notifications/mark_read")
-async def mark_notification_read(request: NotificationActionRequest):
-    """Mark a notification as read."""
+async def mark_notification_read(request: NotificationActionRequest, http_request: Request):
+    """Mark one of the caller's notifications as read."""
     try:
-        success = NotificationService.mark_as_read(request.notification_id)
+        success = NotificationService.mark_as_read(request.notification_id, _caller_id(http_request, request.user_id))
         if not success:
             raise HTTPException(status_code=404, detail="Notification not found")
         return {"success": True}
@@ -101,10 +109,10 @@ async def mark_notification_read(request: NotificationActionRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/notifications/dismiss")
-async def dismiss_notification(request: NotificationActionRequest):
-    """Dismiss a notification."""
+async def dismiss_notification(request: NotificationActionRequest, http_request: Request):
+    """Dismiss one of the caller's notifications."""
     try:
-        success = NotificationService.dismiss_notification(request.notification_id)
+        success = NotificationService.dismiss_notification(request.notification_id, _caller_id(http_request, request.user_id))
         if not success:
             raise HTTPException(status_code=404, detail="Notification not found")
         return {"success": True}
@@ -114,10 +122,10 @@ async def dismiss_notification(request: NotificationActionRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/notifications/unread_count")
-async def get_unread_count(request: UnreadCountRequest):
-    """Get count of unread notifications."""
+async def get_unread_count(request: UnreadCountRequest, http_request: Request):
+    """Get the caller's count of unread notifications."""
     try:
-        count = NotificationService.get_unread_count(user_id=request.user_id)
+        count = NotificationService.get_unread_count(user_id=_caller_id(http_request, request.user_id))
         return {"unread_count": count}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

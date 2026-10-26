@@ -84,7 +84,12 @@ from prompts.general_query_prompt import register_general_query_prompts
 # Resources
 from resources.schemas import register_schema_resources
 
-mcp = MCPServer("Orbiter")
+from security import load_auth_config, add_keycloak_auth, ToolAccessMiddleware, sync_tool_roles
+
+auth_config = load_auth_config()
+
+# ToolAccessMiddleware hides/blocks tools the caller's Keycloak roles don't grant
+mcp = MCPServer("Orbiter", middleware=[ToolAccessMiddleware(auth_config)])
 
 # ============================================================================
 # TOOL REGISTRATION (10 active tools - see TOOL_REGISTRY.md)
@@ -110,6 +115,9 @@ register_general_query_prompts(mcp)
 
 # Register resources
 register_schema_resources(mcp)
+
+# Make sure every registered tool has a "tool:<name>" role in Keycloak
+sync_tool_roles(auth_config, {tool.name: tool.description for tool in mcp._tool_manager.list_tools()})
 
 # ============================================================================
 # DATABASE INITIALIZATION
@@ -143,6 +151,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Keycloak bearer-token check on everything except /health (added last so it runs first)
+add_keycloak_auth(app, auth_config)
 
 # Add HTTP API routes first
 app.include_router(router)

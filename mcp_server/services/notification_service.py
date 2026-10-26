@@ -2,6 +2,8 @@ import uuid
 from datetime import datetime
 from typing import Optional, List, Dict, Any
 
+from sqlalchemy import or_
+
 from db.models import Notification, CodeApprovalRequest, ApprovalStatus
 from db.session import get_db_context
 
@@ -50,7 +52,7 @@ class NotificationService:
         """Get notifications.
 
         Args:
-            user_id: Optional filter by user ID
+            user_id: Optional user ID: their notifications plus shared ones (no user)
             unread_only: Only return unread notifications
 
         Returns:
@@ -62,7 +64,7 @@ class NotificationService:
             )
 
             if user_id:
-                query = query.filter(Notification.user_id == user_id)
+                query = query.filter(_visible_to(user_id))
 
             if unread_only:
                 query = query.filter(Notification.is_read == False)
@@ -86,19 +88,23 @@ class NotificationService:
             ]
 
     @staticmethod
-    def mark_as_read(notification_id: str) -> bool:
+    def mark_as_read(notification_id: str, user_id: Optional[str] = None) -> bool:
         """Mark a notification as read.
 
         Args:
             notification_id: Notification ID
+            user_id: Optional user ID; the notification must be theirs or shared
 
         Returns:
             True if successful
         """
         with get_db_context() as db:
-            notification = db.query(Notification).filter(
+            query = db.query(Notification).filter(
                 Notification.notification_id == notification_id
-            ).first()
+            )
+            if user_id:
+                query = query.filter(_visible_to(user_id))
+            notification = query.first()
 
             if not notification:
                 return False
@@ -108,19 +114,23 @@ class NotificationService:
             return True
 
     @staticmethod
-    def dismiss_notification(notification_id: str) -> bool:
+    def dismiss_notification(notification_id: str, user_id: Optional[str] = None) -> bool:
         """Dismiss a notification.
 
         Args:
             notification_id: Notification ID
+            user_id: Optional user ID; the notification must be theirs or shared
 
         Returns:
             True if successful
         """
         with get_db_context() as db:
-            notification = db.query(Notification).filter(
+            query = db.query(Notification).filter(
                 Notification.notification_id == notification_id
-            ).first()
+            )
+            if user_id:
+                query = query.filter(_visible_to(user_id))
+            notification = query.first()
 
             if not notification:
                 return False
@@ -134,7 +144,7 @@ class NotificationService:
         """Get count of unread notifications.
 
         Args:
-            user_id: Optional filter by user ID
+            user_id: Optional user ID: their notifications plus shared ones (no user)
 
         Returns:
             Count of unread notifications
@@ -146,6 +156,11 @@ class NotificationService:
             )
 
             if user_id:
-                query = query.filter(Notification.user_id == user_id)
+                query = query.filter(_visible_to(user_id))
 
             return query.count()
+
+
+def _visible_to(user_id: str):
+    """A user's own notifications plus shared ones that have no user."""
+    return or_(Notification.user_id == user_id, Notification.user_id.is_(None))

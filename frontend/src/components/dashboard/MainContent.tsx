@@ -14,7 +14,7 @@ import DelayedOrdersPanel from "./DelayedOrdersPanel";
 import AtRiskOrdersPanel from "./AtRiskOrdersPanel";
 import FillRatePanel from "./FillRatePanel";
 import InventoryAlertsPanel from "./InventoryAlertsPanel";
-import AvailabilityCheckPanel from "./AvailabilityCheckPanel";
+import InventoryChatPanel, { INVENTORY_SCREENS } from "./InventoryChatPanel";
 import PlaygroundPanel from "./PlaygroundPanel";
 import OrderEnquiryPanel from "./OrderEnquiryPanel";
 import RootCauseAnalysisPanel from "./RootCauseAnalysisPanel";
@@ -41,9 +41,9 @@ const BRAND_COLOR = {
 
 const sectionConfig = {
   "code-generation": {
-    title: "Code Generation",
+    title: "Code Builder",
     icon: "💻",
-    description: "Generate Java code for Sterling framework projects",
+    description: "Generate user exit and extension code for Sterling projects",
   },
   "query-generator": {
     title: "Query Generator",
@@ -66,9 +66,19 @@ const sectionConfig = {
     description: "Investigate stuck orders, backorders, split shipments, and fulfillment issues",
   },
   "inventory-diagnosis": {
-    title: "Inventory Diagnosis",
+    title: "Inventory",
     icon: "📊",
-    description: "Monitor inventory health and availability metrics",
+    description: "Inventory documentation, stock availability and error investigation",
+  },
+  "inventory-explorer": {
+    title: "Inventory Explorer",
+    icon: "🔎",
+    description: "Ask about inventory APIs, tables, user exits, events and how-to guidance",
+  },
+  "inventory-errors": {
+    title: "Inventory Errors",
+    icon: "🧯",
+    description: "Find out why inventory updates, adjustments or reservations failed",
   },
   "inventory-rca": {
     title: "Inventory Alerts",
@@ -76,7 +86,7 @@ const sectionConfig = {
     description: "Monitor out-of-stock, safety stock breaches, DIO, damaged inventory, slow-turning stock, and ETA breaches",
   },
   "availability": {
-    title: "Availability Check",
+    title: "Stock Availability",
     icon: "✓",
     description: "Real-time stock level and availability analysis",
   },
@@ -381,7 +391,9 @@ export default function MainContent({ selectedSection }: MainContentProps) {
   const isAtRiskSection = selectedSection === "at-risk";
   const isFillRateSection = selectedSection === "fill-rate";
   const isInventoryRcaSection = selectedSection === "inventory-rca";
-  const isAvailabilitySection = selectedSection === "availability";
+  // Inventory chat screens (Inventory Explorer, Stock Availability, Inventory Errors)
+  const inventoryScreen = INVENTORY_SCREENS[selectedSection];
+  const isAvailabilitySection = inventoryScreen !== undefined;
   const isPlaygroundSection = selectedSection === "playground";
   const isOrderEnquirySection = selectedSection === "order-enquiry";
   const isRootCauseSection = selectedSection === "root-cause";
@@ -489,8 +501,8 @@ export default function MainContent({ selectedSection }: MainContentProps) {
         <FillRatePanel />
       ) : isInventoryRcaSection ? (
         <InventoryAlertsPanel />
-      ) : isAvailabilitySection ? (
-        <AvailabilityCheckPanel />
+      ) : inventoryScreen ? (
+        <InventoryChatPanel key={inventoryScreen.id} screen={inventoryScreen} />
       ) : isPlaygroundSection ? (
         <PlaygroundPanel />
       ) : isOrderEnquirySection ? (

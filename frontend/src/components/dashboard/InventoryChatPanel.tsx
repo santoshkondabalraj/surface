@@ -12,107 +12,79 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   timestamp: Date;
-  templateType?: string;
-  chartData?: TrendData[];
 }
 
-interface TrendData {
-  date: string;
-  availability: number;
-  cumulativeSupply: number;
-  cumulativeDemand: number;
-}
-
-type TemplateType = "sku-location" | "sku-enterprise" | "sku-cluster" | "7day-trend";
-
-interface Template {
-  id: TemplateType;
+interface QuestionCard {
   label: string;
   emoji: string;
   description: string;
-  query: (sku: string, param?: string) => string;
+  query: string;
 }
 
-export default function AvailabilityCheckPanel() {
+export interface InventoryScreen {
+  // Agent service screen id; also the Keycloak permission screen:<id>
+  id: string;
+  inputLabel: string;
+  placeholder: string;
+  cards: QuestionCard[];
+}
+
+// Inventory chat screens, keyed by sidebar section id
+export const INVENTORY_SCREENS: Record<string, InventoryScreen> = {
+  "inventory-explorer": {
+    id: "inventory_explorer",
+    inputLabel: "Ask about inventory",
+    placeholder: "Ask about inventory APIs, tables, user exits, events, how-to...",
+    cards: [
+      { label: "Find an API", emoji: "🔎", description: "Which API answers my question", query: "Which API should I use to check available inventory (ATP) for an item?" },
+      { label: "Table Columns", emoji: "🗂️", description: "Columns of an inventory table", query: "What columns are in the YFS_INVENTORY_SUPPLY table?" },
+      { label: "User Exits", emoji: "🧩", description: "User exits called by an API", query: "What user exits are called by reserveItemInventory?" },
+      { label: "Events", emoji: "📣", description: "Events published by an API", query: "What events are published when inventory is adjusted with adjustInventory?" },
+    ],
+  },
+  availability: {
+    id: "stock_availability",
+    inputLabel: "Availability Search",
+    placeholder: "Ask about stock levels, availability across locations, supply chain status...",
+    cards: [
+      { label: "SKU-Location", emoji: "📍", description: "Check availability at specific location", query: "What is the available stock for SKU [e.g., SKU-EL-4521] at location [e.g., Hub-Central]?" },
+      { label: "SKU-Enterprise", emoji: "🏢", description: "Total availability across enterprise", query: "What is the total available stock for SKU [e.g., SKU-EL-4521] across enterprise [e.g., North America]?" },
+      { label: "SKU-Cluster", emoji: "🔗", description: "Availability across cluster", query: "What is the available stock for SKU [e.g., SKU-EL-4521] across cluster [e.g., Metro-East]?" },
+      { label: "Supply vs Demand", emoji: "📊", description: "Supply and demand for an item", query: "Show the supply and demand quantities for SKU [e.g., SKU-EL-4521] across all nodes." },
+    ],
+  },
+  "inventory-errors": {
+    id: "inventory_errors",
+    inputLabel: "Investigate an inventory error",
+    placeholder: "Ask why an inventory update, adjustment or reservation failed...",
+    cards: [
+      { label: "Recent Errors", emoji: "🧯", description: "Latest inventory-related reprocess errors", query: "Show the last 10 reprocess errors related to inventory." },
+      { label: "Failed Reservation", emoji: "🔒", description: "Why a reservation failed", query: "Why did the inventory reservation for item [e.g., ITEM001] fail?" },
+      { label: "Failed Adjustment", emoji: "⚖️", description: "Why an adjustment failed", query: "Why did the inventory adjustment for item [e.g., ITEM001] at node [e.g., NODE1] fail?" },
+      { label: "Error Code", emoji: "🏷️", description: "What an error code means", query: "What does inventory error code [e.g., YFS10003] mean and how do I fix it?" },
+    ],
+  },
+};
+
+export default function InventoryChatPanel({ screen }: { screen: InventoryScreen }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const { history, addQuery, clearHistory } = useQueryHistory({
-    storageKey: "availability-check-history",
+    storageKey: `${screen.id}-history`,
     maxItems: 10,
   });
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
   useEffect(() => {
-    scrollToBottom();
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const templates: Template[] = [
-    {
-      id: "sku-location",
-      label: "SKU-Location",
-      emoji: "📍",
-      description: "Check availability at specific location",
-      query: (sku, location) => `What is the available stock for SKU ${sku} at location ${location || "[Location]"}?`,
-    },
-    {
-      id: "sku-enterprise",
-      label: "SKU-Enterprise",
-      emoji: "🏢",
-      description: "Total availability across enterprise",
-      query: (sku, enterprise) => `What is the total available stock for SKU ${sku} across enterprise ${enterprise || "[Enterprise]"}?`,
-    },
-    {
-      id: "sku-cluster",
-      label: "SKU-Cluster",
-      emoji: "🔗",
-      description: "Availability across cluster",
-      query: (sku, cluster) => `What is the available stock for SKU ${sku} across cluster ${cluster || "[Cluster]"}?`,
-    },
-    {
-      id: "7day-trend",
-      label: "7-Day Trend",
-      emoji: "📊",
-      description: "Availability trend with supply/demand",
-      query: (sku) => `Show me the 7-day availability trend for SKU ${sku} at network level with cumulative supply and demand.`,
-    },
-  ];
-
-  // Mock 7-day trend data
-  const generateTrendData = (sku: string): TrendData[] => [
-    { date: "7d ago", availability: 145, cumulativeSupply: 500, cumulativeDemand: 355 },
-    { date: "6d ago", availability: 142, cumulativeSupply: 520, cumulativeDemand: 378 },
-    { date: "5d ago", availability: 138, cumulativeSupply: 540, cumulativeDemand: 402 },
-    { date: "4d ago", availability: 135, cumulativeSupply: 560, cumulativeDemand: 425 },
-    { date: "3d ago", availability: 128, cumulativeSupply: 580, cumulativeDemand: 452 },
-    { date: "2d ago", availability: 120, cumulativeSupply: 600, cumulativeDemand: 480 },
-    { date: "today", availability: 112, cumulativeSupply: 610, cumulativeDemand: 498 },
-  ];
-
-  const handleTemplateClick = (template: Template) => {
-    // Generate a template query with helpful placeholders
-    let param = "";
-    switch (template.id) {
-      case "sku-location":
-        param = "[e.g., Hub-Central]";
-        break;
-      case "sku-enterprise":
-        param = "[e.g., North America]";
-        break;
-      case "sku-cluster":
-        param = "[e.g., Metro-East]";
-        break;
-    }
-    const query = template.query("SKU-EL-4521", param);
-    setInputValue(query);
+  const handleCardClick = (card: QuestionCard) => {
+    setInputValue(card.query);
     inputRef.current?.focus();
   };
 
@@ -169,6 +141,8 @@ export default function AvailabilityCheckPanel() {
           { role: "user", content: userMessage.content },
         ]),
         {
+          // Agent service (via the frontend proxy) runs the LLM for this screen
+          endpoint: `/api/agent/${screen.id}`,
           onText: handleDelta,
           onMessageStop: () => {
             flushBuffer();
@@ -188,7 +162,7 @@ export default function AvailabilityCheckPanel() {
           },
         }
       );
-    } catch (err) {
+    } catch {
       setIsLoading(false);
     }
   };
@@ -200,158 +174,29 @@ export default function AvailabilityCheckPanel() {
     }
   };
 
-  // Chart renderer for 7-day trend
-  const TrendChart = ({ data }: { data: TrendData[] }) => {
-    if (!data || data.length === 0) return null;
-
-    const maxAvailability = Math.max(...data.map((d) => d.availability));
-    const chartHeight = 200;
-    const chartWidth = 400;
-    const pointSpacing = chartWidth / (data.length - 1);
-
-    const getY = (value: number) => chartHeight - (value / maxAvailability) * chartHeight;
-
-    const points = data
-      .map((d, i) => `${i * pointSpacing},${getY(d.availability)}`)
-      .join(" ");
-
-    return (
-      <div className="mt-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-        <p className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
-          7-Day Availability Trend
-        </p>
-        <div className="relative inline-block">
-          <svg width={chartWidth} height={chartHeight + 40} className="overflow-visible">
-            {/* Grid lines */}
-            {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => (
-              <line
-                key={`grid-${i}`}
-                x1="0"
-                y1={chartHeight - ratio * chartHeight}
-                x2={chartWidth}
-                y2={chartHeight - ratio * chartHeight}
-                stroke="currentColor"
-                strokeWidth="1"
-                opacity="0.1"
-                className="text-slate-400"
-              />
-            ))}
-
-            {/* Line chart */}
-            <polyline
-              points={points}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              className="text-purple-600"
-            />
-
-            {/* Data points */}
-            {data.map((d, i) => {
-              const x = i * pointSpacing;
-              const y = getY(d.availability);
-              return (
-                <g key={`point-${i}`}>
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r="4"
-                    fill="currentColor"
-                    className="text-purple-600"
-                    onMouseEnter={() => setHoveredPoint(i)}
-                    onMouseLeave={() => setHoveredPoint(null)}
-                    style={{ cursor: "pointer" }}
-                  />
-                  {hoveredPoint === i && (
-                    <g>
-                      <rect
-                        x={x - 50}
-                        y={y - 65}
-                        width="100"
-                        height="55"
-                        fill="currentColor"
-                        className="text-slate-900 dark:text-slate-100"
-                        rx="4"
-                      />
-                      <text
-                        x={x}
-                        y={y - 45}
-                        textAnchor="middle"
-                        className="text-xs font-bold fill-white"
-                      >
-                        {d.date}
-                      </text>
-                      <text
-                        x={x}
-                        y={y - 30}
-                        textAnchor="middle"
-                        className="text-xs fill-white"
-                      >
-                        Available: {d.availability}
-                      </text>
-                      <text
-                        x={x}
-                        y={y - 15}
-                        textAnchor="middle"
-                        className="text-xs fill-white"
-                      >
-                        Supply: {d.cumulativeSupply}
-                      </text>
-                    </g>
-                  )}
-                </g>
-              );
-            })}
-
-            {/* X-axis labels */}
-            {data.map((d, i) => (
-              <text
-                key={`label-${i}`}
-                x={i * pointSpacing}
-                y={chartHeight + 20}
-                textAnchor="middle"
-                className="text-xs fill-slate-500"
-              >
-                {d.date}
-              </text>
-            ))}
-          </svg>
-        </div>
-        <div className="mt-4 text-xs text-slate-600 dark:text-slate-400 space-y-1">
-          <p>
-            <span className="font-semibold">Line:</span> Available stock over time
-          </p>
-          <p>
-            <span className="font-semibold">Hover:</span> View supply/demand details
-          </p>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-white dark:bg-slate-950 transition-colors">
       <div className="flex-1 flex overflow-hidden">
         <div className="flex-1 overflow-y-auto w-full p-8 space-y-8">
         {/* Introduction */}
         <div className="text-sm text-slate-600 dark:text-slate-400 space-y-1">
-          <p>• <span className="font-semibold">Question Cards:</span> Click any card below to populate a ready-to-use availability question</p>
-          <p>• <span className="font-semibold">Free-form Search:</span> Use the text box to ask custom questions about inventory, stock levels, and supply chain status</p>
+          <p>• <span className="font-semibold">Question Cards:</span> Click any card below to populate a ready-to-use question</p>
+          <p>• <span className="font-semibold">Free-form Search:</span> Use the text box to ask your own question</p>
         </div>
 
         {/* Question Cards */}
         <div className="grid grid-cols-2 gap-3">
-          {templates.map((template) => (
+          {screen.cards.map((card) => (
             <button
-              key={template.id}
-              onClick={() => handleTemplateClick(template)}
+              key={card.label}
+              onClick={() => handleCardClick(card)}
               className="border-2 border-slate-200 dark:border-slate-700 rounded-lg p-3 bg-gradient-to-br from-slate-50/50 to-slate-100/30 dark:from-slate-900/50 dark:to-slate-800/30 hover:border-purple-300 dark:hover:border-purple-600 transition-all text-left"
             >
               <div className="flex items-start gap-2">
-                <span className="text-lg flex-shrink-0">{template.emoji}</span>
+                <span className="text-lg flex-shrink-0">{card.emoji}</span>
                 <div className="min-w-0">
-                  <p className="font-semibold text-slate-900 dark:text-white text-sm">{template.label}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-2">{template.description}</p>
+                  <p className="font-semibold text-slate-900 dark:text-white text-sm">{card.label}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-2">{card.description}</p>
                 </div>
               </div>
             </button>
@@ -383,7 +228,6 @@ export default function AvailabilityCheckPanel() {
                         content={message.content}
                         isStreaming={isLoading && message === messages[messages.length - 1]}
                       />
-                      {message.chartData && <TrendChart data={message.chartData} />}
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
                         {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </p>
@@ -412,7 +256,7 @@ export default function AvailabilityCheckPanel() {
       <div className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 transition-colors">
         <div className="max-w-4xl mx-auto">
           <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">
-            Availability Search
+            {screen.inputLabel}
           </p>
           <div className="flex gap-2 items-end">
             <div className="flex-1 relative">
@@ -421,13 +265,13 @@ export default function AvailabilityCheckPanel() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about stock levels, availability across locations, supply chain status..."
+                placeholder={screen.placeholder}
                 className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none resize-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 p-3 transition-colors"
                 rows={2}
               />
               {inputValue.includes("[e.g.,") && (
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 ml-1">
-                  💡 Replace the bracketed placeholder with your specific value (e.g., Hub-Central, North America, Metro-East)
+                  💡 Replace the bracketed placeholders with your own values
                 </p>
               )}
             </div>

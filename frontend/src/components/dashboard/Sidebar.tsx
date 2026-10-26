@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { canOpenScreen, useCurrentUser, type CurrentUser } from "@/hooks/useCurrentUser";
 
 interface SidebarProps {
   selectedSection: string;
@@ -11,6 +12,8 @@ interface SidebarProps {
 interface Subsection {
   id: string;
   label: string;
+  // Keycloak screen permission (screen:<id>) needed to see this item
+  screen?: string;
   children?: Subsection[];
 }
 
@@ -21,15 +24,18 @@ interface Section {
   color: string;
   subsections: Subsection[];
   isAdmin?: boolean;
+  // Keycloak screen permission (screen:<id>) needed to see this section
+  screen?: string;
 }
 
 const sections: Section[] = [
   {
     id: "code-generation",
-    label: "Code Generation",
+    label: "Code Builder",
     icon: "💻",
     color: "purple",
     subsections: [],
+    screen: "code_builder",
   },
   {
     id: "functional-health",
@@ -54,12 +60,14 @@ const sections: Section[] = [
   },
   {
     id: "inventory-diagnosis",
-    label: "Inventory Diagnosis",
+    label: "Inventory",
     icon: "📊",
     color: "purple",
     subsections: [
+      { id: "inventory-explorer", label: "Inventory Explorer", screen: "inventory_explorer" },
+      { id: "availability", label: "Stock Availability", screen: "stock_availability" },
+      { id: "inventory-errors", label: "Inventory Errors", screen: "inventory_errors" },
       { id: "inventory-rca", label: "Inventory Alerts" },
-      { id: "availability", label: "Availability Check" },
     ],
   },
   {
@@ -91,6 +99,14 @@ const sections: Section[] = [
   },
 ];
 
+// Menu filtered to the screens the user's roles allow; ungated items are always shown
+function visibleSections(user: CurrentUser | null): Section[] {
+  const allowed = (screen?: string) => !screen || canOpenScreen(user, screen);
+  return sections
+    .filter((section) => allowed(section.screen))
+    .map((section) => ({ ...section, subsections: section.subsections.filter((sub) => allowed(sub.screen)) }));
+}
+
 // Single brand color throughout
 const BRAND_ACTIVE = "hover:bg-purple-50 dark:hover:bg-purple-950/30 data-[active=true]:bg-purple-100 dark:data-[active=true]:bg-purple-900/30 data-[active=true]:border-purple-300 dark:data-[active=true]:border-purple-600";
 const BRAND_TEXT = "text-purple-700 dark:text-purple-400";
@@ -98,8 +114,11 @@ const BRAND_TEXT = "text-purple-700 dark:text-purple-400";
 export default function Sidebar({ selectedSection, onSelectSection, isOpen }: SidebarProps) {
   const [expandedSection, setExpandedSection] = useState<string | null>("functional-health");
   const [expandedSubsection, setExpandedSubsection] = useState<string | null>(null);
+  const user = useCurrentUser();
 
   if (!isOpen) return null;
+
+  const menu = visibleSections(user);
 
   const handleSectionClick = (sectionId: string) => {
     if (expandedSection === sectionId) {
@@ -125,12 +144,12 @@ export default function Sidebar({ selectedSection, onSelectSection, isOpen }: Si
     <aside className="w-64 border-r border-slate-200/50 dark:border-slate-700/50 bg-slate-50/50 dark:bg-slate-900/50 flex flex-col overflow-hidden transition-colors">
       {/* Navigation Items */}
       <nav className="flex-1 overflow-y-auto p-4 space-y-1">
-        {sections.map((section, idx) => {
+        {menu.map((section, idx) => {
           const isActive = selectedSection === section.id;
           const isExpanded = expandedSection === section.id;
           const hasSubsections = section.subsections.length > 0;
           const isAdminSection = section.isAdmin;
-          const prevIsAdmin = idx > 0 && !sections[idx - 1].isAdmin;
+          const prevIsAdmin = idx > 0 && !menu[idx - 1].isAdmin;
 
           return (
             <div key={section.id}>

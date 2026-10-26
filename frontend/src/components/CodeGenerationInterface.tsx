@@ -377,7 +377,11 @@ export default function CodeGenerationInterface() {
         }),
       });
 
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        // e.g. 403 when the user's role may not approve code
+        const failure = await res.json().catch(() => ({}));
+        throw new Error(failure.error ?? `HTTP ${res.status}`);
+      }
 
       const data = await res.json();
       console.log("[Approval] Success:", data);
