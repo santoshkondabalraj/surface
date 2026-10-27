@@ -123,23 +123,32 @@ def _screen_list(screens, user_screens: list[str]) -> str:
     )
 
 
-def role_access_prompt(username: str, roles: list[str], user_screens: list[str]) -> str:
-    """Added after CHAT_SYSTEM_PROMPT in the general chat (no screen): who the user is and what their role allows."""
+def _tool_list(tools: dict[str, str]) -> str:
+    return "\n".join(f"- {name}: {description}" for name, description in tools.items()) or "- none"
+
+
+def role_access_prompt(username: str, roles: list[str], allowed: dict[str, str], not_allowed: dict[str, str]) -> str:
+    """Added after CHAT_SYSTEM_PROMPT in the general chat (no screen): who the user is and which tools their role allows.
+
+    allowed / not_allowed: tool name → description, from the tool roles in Keycloak.
+    """
     role_text = ", ".join(roles) if roles else "no role"
     return f"""
 ## User Access
 The user is **{username}** (role: {role_text}).
 
-Inventory screens in this application, and whether the user's role includes them:
-{_screen_list(SCREENS.values(), user_screens)}
+Tools the user's role allows (these are the tools provided with this request):
+{_tool_list(allowed)}
 
-You can only use the tools provided with this request; they are limited by the user's role.
-Before calling tools, check whether the question needs data or actions that none of your tools provide
-(for example live stock, supply or error records when you have no SQL, OMS API or error-table tool). If so:
-- Say clearly, right away, that the user's access does not include it. Do not search for a workaround.
-- If one of the screens above covers it, name that screen. If the user does not have access to it,
-  say an administrator can grant access.
-- Do not blame tool limitations. Do not suggest other tools, screens or systems that are not listed here.
+Tools the user's role does NOT allow:
+{_tool_list(not_allowed)}
+
+Before calling tools, check whether the question needs a tool the user's role does not allow
+(for example live stock or supply data needs live SQL or OMS API tools). If so:
+- Say clearly, right away, that the user's access does not include it, and describe in plain words what is missing.
+  Do not search for a workaround with the allowed tools.
+- Say an administrator can grant access.
+- Do not suggest other tools or systems that are not listed here.
 Never present example or illustrative values as real data; label any example clearly as an example.
 """
 

@@ -23,6 +23,7 @@ from security import add_keycloak_auth, client_roles, load_auth_config
 from security.audit_log import audit, user_label, user_roles
 from security.config import ACTION_ROLE_PREFIX, ALL_TOOLS_ROLE, SCREEN_ROLE_PREFIX
 from security.screen_catalog import ScreenCatalog
+from security.tool_access import allowed_tools
 
 auth_config = load_auth_config()
 tool_catalog = ScreenCatalog(auth_config)
@@ -70,6 +71,14 @@ def _require_screen(claims: dict | None, screen_id: str, title: str) -> None:
         raise HTTPException(status_code=403, detail=f"Your role does not include the {title} screen")
 
 
+async def _role_tools(claims: dict | None) -> tuple[dict[str, str], dict[str, str]]:
+    """(allowed, not allowed) tools for the token's role, without a screen: the same rule the MCP server applies."""
+    user_tools = allowed_tools(claims, auth_config.resource_client)
+    every_tool = await tool_catalog.all_tools()
+    allowed = {n: d for n, d in every_tool.items() if "*" in user_tools or n in user_tools}
+    return allowed, {n: d for n, d in every_tool.items() if n not in allowed}
+
+
 def _user_screens(claims: dict | None) -> list[str]:
     return [s for s in SCREENS if _has_permission(claims, f"{SCREEN_ROLE_PREFIX}{s}")]
 
@@ -101,7 +110,7 @@ def _stream(events: AsyncIterator[dict], trace: Trace, user: str, label: str, en
                     tools_used.append(event["toolName"])
                 yield f"data: {json.dumps(event, default=str)}\n\n"
             # The full answer in one place, instead of the streamed pieces
-            no_access = sorted(await tool_catalog.all_tools() - set(allowed)) if auth_config.enabled else []
+            no_access = sorted((await tool_catalog.all_tools()).keys() - set(allowed)) if auth_config.enabled else []
             audit.info(
                 "AGENT-ANSWER  user=%s %s allowed=%s no_access=%s used=%s\n%s",
                 user, label, ",".join(sorted(allowed)) or "-", ",".join(no_access) or "-",
@@ -133,11 +142,10 @@ async def general_chat(body: ChatRequest, request: Request):
     audit.info("AGENT-CHAT    user=%s screen=- turns=%d", user, len(body.messages))
     trace = Trace("OMS Q&A Chat", {"messages": [m.model_dump() for m in body.messages]},
                   {"user": user, "screen": "-"})
-    events = run_chat(
-        [m.model_dump() for m in body.messages], _bearer_token(request),
-        [CHAT_SYSTEM_PROMPT, role_access_prompt(user, user_roles(claims), _user_screens(claims))],
-        trace,
-    )
+    prompts = [CHAT_SYSTEM_PROMPT]
+    if auth_config.enabled:
+        prompts.append(role_access_prompt(user, user_roles(claims), *await _role_tools(claims)))
+    events = run_chat([m.model_dump() for m in body.messages], _bearer_token(request), prompts, trace)
     return _stream(events, trace, user, "screen=-")
 
 

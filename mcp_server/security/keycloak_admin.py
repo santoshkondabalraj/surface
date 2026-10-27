@@ -19,9 +19,12 @@ class ResourceClientAdmin:
     roles_url: str  # .../clients/<uuid>/roles
 
     def role_names(self) -> set[str]:
+        return set(self.role_descriptions())
+
+    def role_descriptions(self) -> dict[str, str]:
         response = self.http.get(self.roles_url, params={"briefRepresentation": "true", "max": "-1"}, headers=self.headers)
         response.raise_for_status()
-        return {role["name"] for role in response.json()}
+        return {role["name"]: role.get("description") or "" for role in response.json()}
 
     def composite_role_names(self, role_name: str) -> list[str]:
         """Client roles directly contained in a composite client role (e.g. screen:x → its tool: roles)."""

@@ -14,7 +14,7 @@ from agent.mcp_session import anthropic_tools, cached_history, mcp_session
 from agent.tool_results import format_for_agent, mcp_result_payload, structure_tool_result
 from agent.tracing import Trace, now, usage_outputs
 
-MODEL = os.getenv("AGENT_MODEL", "claude-haiku-4-5-20251001")
+MODEL = os.getenv("AGENT_MODEL", "claude-haiku-5-5")
 MAX_TOKENS = 16000
 # Loop control: prevent runaway loops and wasted tokens
 MAX_ITERATIONS = 15
@@ -44,7 +44,7 @@ async def run_chat(
         tools = anthropic_tools((await mcp.list_tools()).tools)
         # For the log only; not sent to the UI
         yield {"type": "tools_available", "tools": [t["name"] for t in tools]}
-        system = [{"type": "text", "text": system_prompts[0], "cache_control": {"type": "ephemeral"}}]
+        system =[{"type": "text", "text": system_prompts[0], "cache_control": {"type": "ephemeral"}}]
         system += [{"type": "text", "text": text} for text in system_prompts[1:]]
         conversation = cached_history(messages)
         total_output_tokens = 0

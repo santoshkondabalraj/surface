@@ -1,3 +1,4 @@
+
 """Screens served by the agent service.
 
 The tools of each screen are defined in Keycloak (composite role "screen:<id>"),
