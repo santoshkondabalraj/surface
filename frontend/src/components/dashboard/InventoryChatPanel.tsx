@@ -5,7 +5,6 @@ import { streamChat } from "@/lib/chat-streaming";
 import { useBufferedStreaming } from "@/lib/useBufferedStreaming";
 import { useQueryHistory } from "@/hooks/useQueryHistory";
 import MessageRenderer from "./MessageRenderer";
-import QueryHistoryPanel from "./QueryHistoryPanel";
 
 interface Message {
   id: string;
@@ -18,13 +17,14 @@ interface QuestionCard {
   label: string;
   emoji: string;
   description: string;
+  // "[e.g., ...]" parts are placeholders the user fills in before sending
   query: string;
 }
 
 export interface InventoryScreen {
   // Agent service screen id; also the Keycloak permission screen:<id>
   id: string;
-  inputLabel: string;
+  welcome: string;
   placeholder: string;
   cards: QuestionCard[];
 }
@@ -33,38 +33,40 @@ export interface InventoryScreen {
 export const INVENTORY_SCREENS: Record<string, InventoryScreen> = {
   "inventory-explorer": {
     id: "inventory_explorer",
-    inputLabel: "Ask about inventory",
-    placeholder: "Ask about inventory APIs, tables, user exits, events, how-to...",
+    welcome: "Ask anything about Sterling inventory: APIs, tables, user exits, events and how-to.",
+    placeholder: "Ask about inventory APIs, tables, user exits, events...",
     cards: [
-      { label: "Find an API", emoji: "🔎", description: "Which API answers my question", query: "Which API should I use to check available inventory (ATP) for an item?" },
-      { label: "Table Columns", emoji: "🗂️", description: "Columns of an inventory table", query: "What columns are in the YFS_INVENTORY_SUPPLY table?" },
-      { label: "User Exits", emoji: "🧩", description: "User exits called by an API", query: "What user exits are called by reserveItemInventory?" },
-      { label: "Events", emoji: "📣", description: "Events published by an API", query: "What events are published when inventory is adjusted with adjustInventory?" },
+      { label: "Find an API", emoji: "🔎", description: "Which API checks available inventory (ATP)?", query: "Which API should I use to check available inventory (ATP) for an item?" },
+      { label: "Table columns", emoji: "🗂️", description: "Columns of YFS_INVENTORY_SUPPLY", query: "What columns are in the YFS_INVENTORY_SUPPLY table?" },
+      { label: "User exits", emoji: "🧩", description: "User exits called by reserveItemInventory", query: "What user exits are called by reserveItemInventory?" },
+      { label: "Events", emoji: "📣", description: "Events published by adjustInventory", query: "What events are published when inventory is adjusted with adjustInventory?" },
     ],
   },
   availability: {
     id: "stock_availability",
-    inputLabel: "Availability Search",
-    placeholder: "Ask about stock levels, availability across locations, supply chain status...",
+    welcome: "Check real stock, supply, demand and availability for an item at a node or across the network.",
+    placeholder: "Ask about stock levels or availability for an item...",
     cards: [
-      { label: "SKU-Location", emoji: "📍", description: "Check availability at specific location", query: "What is the available stock for SKU [e.g., SKU-EL-4521] at location [e.g., Hub-Central]?" },
-      { label: "SKU-Enterprise", emoji: "🏢", description: "Total availability across enterprise", query: "What is the total available stock for SKU [e.g., SKU-EL-4521] across enterprise [e.g., North America]?" },
-      { label: "SKU-Cluster", emoji: "🔗", description: "Availability across cluster", query: "What is the available stock for SKU [e.g., SKU-EL-4521] across cluster [e.g., Metro-East]?" },
-      { label: "Supply vs Demand", emoji: "📊", description: "Supply and demand for an item", query: "Show the supply and demand quantities for SKU [e.g., SKU-EL-4521] across all nodes." },
+      { label: "Item at a location", emoji: "📍", description: "Available stock at one node", query: "What is the available stock for SKU [e.g., SKU-EL-4521] at location [e.g., Hub-Central]?" },
+      { label: "Item across enterprise", emoji: "🏢", description: "Total availability for an enterprise", query: "What is the total available stock for SKU [e.g., SKU-EL-4521] across enterprise [e.g., North America]?" },
+      { label: "Item across cluster", emoji: "🔗", description: "Availability across a cluster", query: "What is the available stock for SKU [e.g., SKU-EL-4521] across cluster [e.g., Metro-East]?" },
+      { label: "Supply vs demand", emoji: "📊", description: "Supply and demand for an item", query: "Show the supply and demand quantities for SKU [e.g., SKU-EL-4521] across all nodes." },
     ],
   },
   "inventory-errors": {
     id: "inventory_errors",
-    inputLabel: "Investigate an inventory error",
-    placeholder: "Ask why an inventory update, adjustment or reservation failed...",
+    welcome: "Find out why an inventory update, adjustment or reservation failed.",
+    placeholder: "Describe the inventory error or ask about recent failures...",
     cards: [
-      { label: "Recent Errors", emoji: "🧯", description: "Latest inventory-related reprocess errors", query: "Show the last 10 reprocess errors related to inventory." },
-      { label: "Failed Reservation", emoji: "🔒", description: "Why a reservation failed", query: "Why did the inventory reservation for item [e.g., ITEM001] fail?" },
-      { label: "Failed Adjustment", emoji: "⚖️", description: "Why an adjustment failed", query: "Why did the inventory adjustment for item [e.g., ITEM001] at node [e.g., NODE1] fail?" },
-      { label: "Error Code", emoji: "🏷️", description: "What an error code means", query: "What does inventory error code [e.g., YFS10003] mean and how do I fix it?" },
+      { label: "Recent errors", emoji: "🧯", description: "Latest inventory-related reprocess errors", query: "Show the last 10 reprocess errors related to inventory." },
+      { label: "Failed reservation", emoji: "🔒", description: "Why a reservation failed", query: "Why did the inventory reservation for item [e.g., ITEM001] fail?" },
+      { label: "Failed adjustment", emoji: "⚖️", description: "Why an adjustment failed", query: "Why did the inventory adjustment for item [e.g., ITEM001] at node [e.g., NODE1] fail?" },
+      { label: "Error code", emoji: "🏷️", description: "What an error code means", query: "What does inventory error code [e.g., YFS10003] mean and how do I fix it?" },
     ],
   },
 };
+
+const hasPlaceholders = (text: string) => text.includes("[e.g.,");
 
 export default function InventoryChatPanel({ screen }: { screen: InventoryScreen }) {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -73,8 +75,9 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const currentAssistantIdRef = useRef<string>("");
 
-  const { history, addQuery, clearHistory } = useQueryHistory({
+  const { history, addQuery } = useQueryHistory({
     storageKey: `${screen.id}-history`,
     maxItems: 10,
   });
@@ -82,13 +85,6 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
-
-  const handleCardClick = (card: QuestionCard) => {
-    setInputValue(card.query);
-    inputRef.current?.focus();
-  };
-
-  const currentAssistantIdRef = useRef<string>("");
 
   const { handleDelta, flushBuffer } = useBufferedStreaming((bufferedText: string) => {
     setMessages((current) => {
@@ -104,42 +100,31 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
     });
   });
 
-  const handleSendMessage = async () => {
-    if (!inputValue.trim()) return;
+  const fillInput = (text: string) => {
+    setInputValue(text);
+    inputRef.current?.focus();
+  };
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: "user",
-      content: inputValue,
-      timestamp: new Date(),
-    };
+  const sendMessage = async (text: string) => {
+    const question = text.trim();
+    if (!question || isLoading) return;
 
-    addQuery(inputValue);
+    const userMessage: Message = { id: Date.now().toString(), role: "user", content: question, timestamp: new Date() };
+    const assistantId = (Date.now() + Math.random()).toString();
+    currentAssistantIdRef.current = assistantId;
+    const assistantMessage: Message = { id: assistantId, role: "assistant", content: "", timestamp: new Date() };
 
+    addQuery(question);
     setInputValue("");
     setIsLoading(true);
 
-    // Create assistant message placeholder with unique ID
-    const assistantId = (Date.now() + Math.random()).toString();
-    currentAssistantIdRef.current = assistantId;
-
-    const assistantMessage: Message = {
-      id: assistantId,
-      role: "assistant",
-      content: "",
-      timestamp: new Date(),
-    };
-
-    // Update state FIRST (synchronously)
+    // Update state first, then stream separately (no async inside the state setter)
     const prevMessages = messages;
     setMessages([...messages, userMessage, assistantMessage]);
 
-    // Then stream SEPARATELY (no async inside state setter)
     try {
       await streamChat(
-        prevMessages.map((m) => ({ role: m.role, content: m.content })).concat([
-          { role: "user", content: userMessage.content },
-        ]),
+        prevMessages.map((m) => ({ role: m.role, content: m.content })).concat([{ role: "user", content: question }]),
         {
           // Agent service (via the frontend proxy) runs the LLM for this screen
           endpoint: `/api/agent/${screen.id}`,
@@ -154,7 +139,7 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
               const updated = [...current];
               const assistantMsg = updated.find((m) => m.id === assistantId);
               if (assistantMsg) {
-                assistantMsg.content = `Error: ${error}`;
+                assistantMsg.content = `⚠️ ${error}`;
               }
               return updated;
             });
@@ -167,138 +152,154 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
+  // Ready-made questions are asked straight away; ones with placeholders are filled in first
+  const handleCardClick = (card: QuestionCard) => {
+    if (hasPlaceholders(card.query)) {
+      fillInput(card.query);
+    } else {
+      sendMessage(card.query);
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(inputValue);
+    }
+  };
+
+  const startNewChat = () => {
+    setMessages([]);
+    setInputValue("");
+    inputRef.current?.focus();
+  };
+
+  const recentQuestions = history.slice(0, 5);
+
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-white dark:bg-slate-950 transition-colors">
-      <div className="flex-1 flex overflow-hidden">
-        <div className="flex-1 overflow-y-auto w-full p-8 space-y-8">
-        {/* Introduction */}
-        <div className="text-sm text-slate-600 dark:text-slate-400 space-y-1">
-          <p>• <span className="font-semibold">Question Cards:</span> Click any card below to populate a ready-to-use question</p>
-          <p>• <span className="font-semibold">Free-form Search:</span> Use the text box to ask your own question</p>
-        </div>
+      {/* Conversation (or welcome) */}
+      <div className="flex-1 overflow-y-auto">
+        {messages.length === 0 ? (
+          <div className="h-full flex flex-col items-center justify-center px-6 py-10">
+            <div className="w-full max-w-3xl">
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white text-center">How can I help?</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 text-center mt-1 mb-8">{screen.welcome}</p>
 
-        {/* Question Cards */}
-        <div className="grid grid-cols-2 gap-3">
-          {screen.cards.map((card) => (
-            <button
-              key={card.label}
-              onClick={() => handleCardClick(card)}
-              className="border-2 border-slate-200 dark:border-slate-700 rounded-lg p-3 bg-gradient-to-br from-slate-50/50 to-slate-100/30 dark:from-slate-900/50 dark:to-slate-800/30 hover:border-purple-300 dark:hover:border-purple-600 transition-all text-left"
-            >
-              <div className="flex items-start gap-2">
-                <span className="text-lg flex-shrink-0">{card.emoji}</span>
-                <div className="min-w-0">
-                  <p className="font-semibold text-slate-900 dark:text-white text-sm">{card.label}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-2">{card.description}</p>
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        {/* Messages Area */}
-        {messages.length > 0 && (
-          <div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6">
-              Query Results
-            </h3>
-            <div className="space-y-4">
-              {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className="border-2 border-slate-200 dark:border-slate-700 rounded-xl p-5 bg-gradient-to-br from-slate-50/50 to-slate-100/30 dark:from-slate-900/50 dark:to-slate-800/30"
-                >
-                  {message.role === "user" && (
-                    <div className="mb-3 pb-3 border-b border-slate-200 dark:border-slate-700">
-                      <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">Your Query:</p>
-                      <p className="text-sm text-slate-900 dark:text-white mt-1">{message.content}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {screen.cards.map((card) => (
+                  <button
+                    key={card.label}
+                    onClick={() => handleCardClick(card)}
+                    className="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-900 hover:border-purple-300 dark:hover:border-purple-600 hover:shadow-sm transition-all text-left"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="text-xl flex-shrink-0">{card.emoji}</span>
+                      <div className="min-w-0">
+                        <p className="font-medium text-slate-900 dark:text-white text-sm">{card.label}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{card.description}</p>
+                      </div>
                     </div>
-                  )}
+                  </button>
+                ))}
+              </div>
 
-                  {message.role === "assistant" && (
-                    <div className="w-full" style={{ minHeight: '1.5em' }}>
+              {recentQuestions.length > 0 && (
+                <div className="mt-8">
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Recent questions</p>
+                  <div className="flex flex-wrap gap-2">
+                    {recentQuestions.map((question) => (
+                      <button
+                        key={question}
+                        onClick={() => fillInput(question)}
+                        title={question}
+                        className="max-w-full truncate text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-full px-3 py-1.5 transition-colors"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="max-w-3xl mx-auto px-6 py-6 space-y-6">
+            {messages.map((message) =>
+              message.role === "user" ? (
+                <div key={message.id} className="flex justify-end">
+                  <div className="max-w-[80%] rounded-2xl rounded-br-sm bg-purple-600 text-white px-4 py-2.5 text-sm whitespace-pre-wrap">
+                    {message.content}
+                  </div>
+                </div>
+              ) : (
+                <div key={message.id} className="flex gap-3">
+                  <div className="w-7 h-7 flex-shrink-0 rounded-full bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center text-white text-[10px] font-bold">
+                    AI
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    {message.content ? (
                       <MessageRenderer
                         content={message.content}
                         isStreaming={isLoading && message === messages[messages.length - 1]}
                       />
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
-                        {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                      </p>
-                    </div>
-                  )}
+                    ) : (
+                      <div className="flex items-center gap-1.5 py-2" aria-label="Thinking">
+                        <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span>
+                        <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></span>
+                        <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400 ml-1">Thinking…</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              ))}
-
-              {isLoading && (
-                <div className="border-2 border-slate-200 dark:border-slate-700 rounded-xl p-5 bg-gradient-to-br from-slate-50/50 to-slate-100/30 dark:from-slate-900/50 dark:to-slate-800/30 flex items-center gap-3">
-                  <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div>
-                  <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
-                  <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></div>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">Processing query...</p>
-                </div>
-              )}
-
-              <div ref={messagesEndRef} />
-            </div>
+              )
+            )}
+            <div ref={messagesEndRef} />
           </div>
         )}
-
       </div>
 
-      {/* Input Area */}
-      <div className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 transition-colors">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">
-            {screen.inputLabel}
-          </p>
-          <div className="flex gap-2 items-end">
-            <div className="flex-1 relative">
-              <textarea
-                ref={inputRef}
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder={screen.placeholder}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none resize-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 p-3 transition-colors"
-                rows={2}
-              />
-              {inputValue.includes("[e.g.,") && (
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 ml-1">
-                  💡 Replace the bracketed placeholders with your own values
-                </p>
-              )}
-            </div>
+      {/* Chat box, always at the bottom */}
+      <div className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-6 py-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex items-end gap-2 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 focus-within:border-purple-400 dark:focus-within:border-purple-500 transition-colors">
+            <textarea
+              ref={inputRef}
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={screen.placeholder}
+              rows={1}
+              className="flex-1 max-h-40 resize-none bg-transparent outline-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 py-1.5"
+            />
             <button
-              onClick={handleSendMessage}
+              onClick={() => sendMessage(inputValue)}
               disabled={!inputValue.trim() || isLoading}
-              className={`flex-shrink-0 p-2.5 rounded-lg transition-colors ${
-                inputValue.trim() && !isLoading
-                  ? "text-purple-600 dark:text-purple-400 hover:opacity-80"
-                  : "text-slate-400 dark:text-slate-600 opacity-50"
-              }`}
-              title="Send message (Enter)"
+              title="Send (Enter)"
+              className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-purple-600 text-white disabled:bg-slate-200 disabled:text-slate-400 dark:disabled:bg-slate-700 transition-colors"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5.951-1.488 5.951 1.488a1 1 0 001.169-1.409l-7-14z" />
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </button>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-500 text-center mt-2">⏎ Enter to send • Shift+⏎ New line</p>
-        </div>
-
-        {/* Query History Panel */}
-        <QueryHistoryPanel
-          history={history}
-          onSelectQuery={(query) => setInputValue(query)}
-          onClearHistory={clearHistory}
-        />
+          <div className="flex items-center justify-between mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <span>
+              {hasPlaceholders(inputValue)
+                ? "💡 Replace the [e.g., …] parts with your own values"
+                : "Enter to send · Shift+Enter for a new line"}
+            </span>
+            {messages.length > 0 && (
+              <button
+                onClick={startNewChat}
+                disabled={isLoading}
+                className="font-medium text-purple-700 dark:text-purple-400 hover:underline disabled:opacity-50"
+              >
+                + New chat
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

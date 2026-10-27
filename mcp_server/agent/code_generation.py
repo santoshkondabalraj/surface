@@ -40,6 +40,7 @@ async def run_code_generation(
 
     async with mcp_session(token, CODE_BUILDER_SCREEN) as mcp:
         all_tools = anthropic_tools((await mcp.list_tools()).tools)
+        yield {"type": "tools_available", "tools": [t["name"] for t in all_tools]}
         # Clarification and generation must not research: no tools
         tools = all_tools if phase == "research" else []
 

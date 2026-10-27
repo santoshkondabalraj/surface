@@ -10,7 +10,7 @@ import time
 import httpx
 
 from security.audit_log import audit
-from security.config import SCREEN_ROLE_PREFIX, TOOL_ROLE_PREFIX, AuthConfig
+from security.config import ALL_TOOLS_ROLE, SCREEN_ROLE_PREFIX, TOOL_ROLE_PREFIX, AuthConfig
 from security.keycloak_admin import resource_client_admin
 
 _CACHE_SECONDS = 300
@@ -32,6 +32,27 @@ class ScreenCatalog:
             return frozenset()
         self._cache[screen_id] = (time.monotonic(), tools)
         return tools
+
+    async def all_tools(self) -> frozenset[str]:
+        """Every tool that has a "tool:<name>" role (the MCP server creates one per tool at startup)."""
+        cached = self._cache.get("")
+        if cached and time.monotonic() - cached[0] < _CACHE_SECONDS:
+            return cached[1]
+        try:
+            tools = await asyncio.to_thread(self._load_all)
+        except (httpx.HTTPError, RuntimeError, IndexError) as e:
+            audit.error("TOOL-LOOKUP-FAILED reason=%s", e)
+            return frozenset()
+        self._cache[""] = (time.monotonic(), tools)
+        return tools
+
+    def _load_all(self) -> frozenset[str]:
+        with resource_client_admin(self.config) as admin:
+            roles = admin.role_names()
+        return frozenset(
+            role[len(TOOL_ROLE_PREFIX):] for role in roles
+            if role.startswith(TOOL_ROLE_PREFIX) and role != ALL_TOOLS_ROLE
+        )
 
     def _load(self, screen_id: str) -> frozenset[str]:
         with resource_client_admin(self.config) as admin:

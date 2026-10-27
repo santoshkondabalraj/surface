@@ -116,14 +116,38 @@ CHAT_SYSTEM_PROMPT = (
 )
 
 
+def _screen_list(screens, user_screens: list[str]) -> str:
+    return "\n".join(
+        f"- {s.title}: {s.purpose} ({'the user can open it' if s.id in user_screens else 'the user does NOT have access'})"
+        for s in screens
+    )
+
+
+def role_access_prompt(username: str, roles: list[str], user_screens: list[str]) -> str:
+    """Added after CHAT_SYSTEM_PROMPT in the general chat (no screen): who the user is and what their role allows."""
+    role_text = ", ".join(roles) if roles else "no role"
+    return f"""
+## User Access
+The user is **{username}** (role: {role_text}).
+
+Inventory screens in this application, and whether the user's role includes them:
+{_screen_list(SCREENS.values(), user_screens)}
+
+You can only use the tools provided with this request; they are limited by the user's role.
+Before calling tools, check whether the question needs data or actions that none of your tools provide
+(for example live stock, supply or error records when you have no SQL, OMS API or error-table tool). If so:
+- Say clearly, right away, that the user's access does not include it. Do not search for a workaround.
+- If one of the screens above covers it, name that screen. If the user does not have access to it,
+  say an administrator can grant access.
+- Do not blame tool limitations. Do not suggest other tools, screens or systems that are not listed here.
+Never present example or illustrative values as real data; label any example clearly as an example.
+"""
+
+
 def screen_access_prompt(screen: Screen, username: str, roles: list[str], user_screens: list[str]) -> str:
     """Added after CHAT_SYSTEM_PROMPT on the inventory screens: who the user is and what the screen allows."""
     role_text = ", ".join(roles) if roles else "no role"
-    other_screens = "\n".join(
-        f"- {s.title}: {s.purpose} ({'the user can open it' if s.id in user_screens else 'the user does NOT have access'})"
-        for s in SCREENS.values()
-        if s.id != screen.id
-    )
+    other_screens = _screen_list((s for s in SCREENS.values() if s.id != screen.id), user_screens)
     return f"""
 ## Screen and Access
 The user is **{username}** (role: {role_text}), working in the **{screen.title}** screen.

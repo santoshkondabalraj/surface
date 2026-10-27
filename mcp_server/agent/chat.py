@@ -42,6 +42,8 @@ async def run_chat(
 
     async with mcp_session(token, screen_id) as mcp:
         tools = anthropic_tools((await mcp.list_tools()).tools)
+        # For the log only; not sent to the UI
+        yield {"type": "tools_available", "tools": [t["name"] for t in tools]}
         system = [{"type": "text", "text": system_prompts[0], "cache_control": {"type": "ephemeral"}}]
         system += [{"type": "text", "text": text} for text in system_prompts[1:]]
         conversation = cached_history(messages)

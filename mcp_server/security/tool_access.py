@@ -89,9 +89,11 @@ class ToolAccessMiddleware:
             return result
         allowed = await self._allowed_tools(claims, screen, user)
         filtered = _filter_tool_list(result, allowed)
+        visible = {_tool_name(t) for t in _tools_of(filtered)}
+        no_access = sorted(_tool_name(t) for t in _tools_of(result) if _tool_name(t) not in visible)
         audit.info(
-            "TOOLS-LISTED  user=%s screen=%s visible=%d/%d",
-            user, screen or "-", len(_tools_of(filtered)), len(_tools_of(result)),
+            "TOOLS-LISTED  user=%s screen=%s visible=%d/%d no_access=%s",
+            user, screen or "-", len(visible), len(_tools_of(result)), ",".join(no_access) or "-",
         )
         return filtered
 
@@ -121,6 +123,10 @@ def _screen_of(request) -> str | None:
     headers = getattr(request, "headers", None)
     value = headers.get(SCREEN_HEADER) if headers is not None else None
     return value.strip() or None if value else None
+
+
+def _tool_name(tool: Any) -> str:
+    return tool.get("name") if isinstance(tool, dict) else tool.name
 
 
 def _tools_of(result: Any) -> list:

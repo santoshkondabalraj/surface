@@ -8,7 +8,8 @@ import MainContent from "./MainContent";
 
 export default function DashboardLayout() {
   const [mounted, setMounted] = useState(false);
-  const [selectedSection, setSelectedSection] = useState("functional-health");
+  // Empty until the sidebar picks the first screen this user may open
+  const [selectedSection, setSelectedSection] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {

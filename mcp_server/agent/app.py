@@ -16,14 +16,16 @@ from pydantic import BaseModel
 from agent.approval import ApprovalError, write_approved_files
 from agent.chat import run_chat
 from agent.code_generation import CODE_BUILDER_SCREEN, run_code_generation
-from agent.prompts import CHAT_SYSTEM_PROMPT, screen_access_prompt
+from agent.prompts import CHAT_SYSTEM_PROMPT, role_access_prompt, screen_access_prompt
 from agent.screens import SCREENS
 from agent.tracing import Trace
 from security import add_keycloak_auth, client_roles, load_auth_config
 from security.audit_log import audit, user_label, user_roles
 from security.config import ACTION_ROLE_PREFIX, ALL_TOOLS_ROLE, SCREEN_ROLE_PREFIX
+from security.screen_catalog import ScreenCatalog
 
 auth_config = load_auth_config()
+tool_catalog = ScreenCatalog(auth_config)
 
 app = FastAPI(title="Orbiter Agent Service")
 add_keycloak_auth(app, auth_config)
@@ -68,6 +70,10 @@ def _require_screen(claims: dict | None, screen_id: str, title: str) -> None:
         raise HTTPException(status_code=403, detail=f"Your role does not include the {title} screen")
 
 
+def _user_screens(claims: dict | None) -> list[str]:
+    return [s for s in SCREENS if _has_permission(claims, f"{SCREEN_ROLE_PREFIX}{s}")]
+
+
 def _root_cause(error: BaseException) -> BaseException:
     """MCP/anyio wrap failures in exception groups; report the first real error."""
     while isinstance(error, BaseExceptionGroup) and error.exceptions:
@@ -83,9 +89,24 @@ def _bearer_token(request: Request) -> str | None:
 def _stream(events: AsyncIterator[dict], trace: Trace, user: str, label: str, end_trace: bool = True) -> StreamingResponse:
     """Server-sent events for the UI; errors become an "error" event and end the trace."""
     async def body():
+        answer, tools_used, allowed = [], [], []
         try:
             async for event in events:
+                if event.get("type") == "tools_available":
+                    allowed = event["tools"]
+                    continue
+                if event.get("type") == "text_delta":
+                    answer.append(event["delta"])
+                elif event.get("type") == "tool_start":
+                    tools_used.append(event["toolName"])
                 yield f"data: {json.dumps(event, default=str)}\n\n"
+            # The full answer in one place, instead of the streamed pieces
+            no_access = sorted(await tool_catalog.all_tools() - set(allowed)) if auth_config.enabled else []
+            audit.info(
+                "AGENT-ANSWER  user=%s %s allowed=%s no_access=%s used=%s\n%s",
+                user, label, ",".join(sorted(allowed)) or "-", ",".join(no_access) or "-",
+                ",".join(tools_used) or "-", "".join(answer),
+            )
             if end_trace:
                 trace.end(outputs={"status": "complete"})
         except Exception as e:
@@ -112,7 +133,11 @@ async def general_chat(body: ChatRequest, request: Request):
     audit.info("AGENT-CHAT    user=%s screen=- turns=%d", user, len(body.messages))
     trace = Trace("OMS Q&A Chat", {"messages": [m.model_dump() for m in body.messages]},
                   {"user": user, "screen": "-"})
-    events = run_chat([m.model_dump() for m in body.messages], _bearer_token(request), [CHAT_SYSTEM_PROMPT], trace)
+    events = run_chat(
+        [m.model_dump() for m in body.messages], _bearer_token(request),
+        [CHAT_SYSTEM_PROMPT, role_access_prompt(user, user_roles(claims), _user_screens(claims))],
+        trace,
+    )
     return _stream(events, trace, user, "screen=-")
 
 
@@ -179,7 +204,7 @@ async def screen_chat(screen_id: str, body: ChatRequest, request: Request):
         raise HTTPException(status_code=400, detail="messages must not be empty")
 
     audit.info("AGENT-CHAT    user=%s screen=%s turns=%d", user, screen_id, len(body.messages))
-    user_screens = [s for s in SCREENS if _has_permission(claims, f"{SCREEN_ROLE_PREFIX}{s}")]
+    user_screens = _user_screens(claims)
     trace = Trace(f"{screen.title} Chat", {"messages": [m.model_dump() for m in body.messages]},
                   {"user": user, "screen": screen_id})
     events = run_chat(

@@ -19,6 +19,7 @@ import PlaygroundPanel from "./PlaygroundPanel";
 import OrderEnquiryPanel from "./OrderEnquiryPanel";
 import RootCauseAnalysisPanel from "./RootCauseAnalysisPanel";
 import CodeGenerationInterface from "@/components/CodeGenerationInterface";
+import { NO_ACCESS_PAGE } from "./Sidebar";
 
 interface MainContentProps {
   selectedSection: string;
@@ -83,12 +84,13 @@ const sectionConfig = {
   "inventory-rca": {
     title: "Inventory Alerts",
     icon: "🚨",
-    description: "Monitor out-of-stock, safety stock breaches, DIO, damaged inventory, slow-turning stock, and ETA breaches",
+    description: "Sample data for illustration only: out-of-stock, safety stock breaches, DIO, damaged inventory, slow-turning stock, and ETA breaches",
+    badge: "Sample data",
   },
   "availability": {
     title: "Stock Availability",
-    icon: "✓",
-    description: "Real-time stock level and availability analysis",
+    icon: "📦",
+    description: "Real stock levels, supply, demand and available-to-promise for items and nodes",
   },
   "playground": {
     title: "Playground",
@@ -399,6 +401,34 @@ export default function MainContent({ selectedSection }: MainContentProps) {
   const isRootCauseSection = selectedSection === "root-cause";
   const isHealthDashboardSubsection =
     isDelayedOrdersSection || isAtRiskSection || isFillRateSection;
+  // The built-in chat below (Query Generator); every other section brings its own panel
+  const isGeneralChat =
+    !isCodeGenerationSection && !isRbacSection && !isSystemConfigSection && !isObservabilitySection && !isHealthDashboardSection && !isHealthDashboardSubsection && !isInventoryRcaSection && !isAvailabilitySection && !isPlaygroundSection && !isOrderEnquirySection && !isRootCauseSection;
+
+  // The user's roles allow no screen
+  if (selectedSection === NO_ACCESS_PAGE) {
+    return (
+      <main className="flex-1 flex items-center justify-center bg-white dark:bg-slate-950 transition-colors p-6">
+        <div className="max-w-md text-center space-y-2">
+          <p className="text-3xl">🔒</p>
+          <h1 className="text-base font-semibold text-slate-800 dark:text-slate-100">No screens available for your role yet</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Ask your administrator to give your account a role (for example product_manager or support_analyst).
+            Log out and in again after the change.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  // Nothing selected yet: the sidebar is still choosing the user's first screen
+  if (!selectedSection) {
+    return (
+      <main className="flex-1 flex items-center justify-center bg-white dark:bg-slate-950 transition-colors">
+        <p className="text-sm text-slate-400">Loading…</p>
+      </main>
+    );
+  }
 
   return (
     <main className="flex-1 flex flex-col overflow-hidden bg-white dark:bg-slate-950 transition-colors">
@@ -408,12 +438,20 @@ export default function MainContent({ selectedSection }: MainContentProps) {
           <div className="flex items-start gap-2.5">
             <div className="text-2xl pt-0.5">{config.icon}</div>
             <div>
-              <h1 className={`text-base font-semibold ${BRAND_COLOR.light} dark:${BRAND_COLOR.dark}`}>{config.title}</h1>
+              <h1 className={`text-base font-semibold ${BRAND_COLOR.light} dark:${BRAND_COLOR.dark} flex items-center gap-2`}>
+                {config.title}
+                {"badge" in config && config.badge && (
+                  <span className="text-[10px] font-medium text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-900/30 rounded px-1.5 py-0.5">
+                    {config.badge}
+                  </span>
+                )}
+              </h1>
               <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">{config.description}</p>
             </div>
           </div>
 
-          {/* Header Controls */}
+          {/* Header Controls (only for the built-in chat; panels have their own controls) */}
+          {isGeneralChat && (
           <div className="flex items-center gap-1">
             <button
               onClick={() => setShowHistory(!showHistory)}
@@ -479,6 +517,7 @@ export default function MainContent({ selectedSection }: MainContentProps) {
               )}
             </div>
           </div>
+          )}
         </div>
       </div>
 
@@ -590,7 +629,7 @@ export default function MainContent({ selectedSection }: MainContentProps) {
       )}
 
       {/* Input Area - Minimal Style (Hide for special panel sections) */}
-      {!isCodeGenerationSection && !isRbacSection && !isSystemConfigSection && !isObservabilitySection && !isHealthDashboardSection && !isHealthDashboardSubsection && !isInventoryRcaSection && !isAvailabilitySection && !isPlaygroundSection && !isOrderEnquirySection && !isRootCauseSection && (
+      {isGeneralChat && (
         <div className={`border-t ${BRAND_COLOR.border} dark:border-slate-700 bg-white dark:bg-slate-900 p-4 transition-colors`}>
         {/* Input with Controls */}
         <div className="flex gap-2 items-end max-w-4xl mx-auto">
