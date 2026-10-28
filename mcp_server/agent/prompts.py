@@ -1,5 +1,5 @@
-"""System prompts, moved unchanged from the frontend routes, plus the screen/access section."""
-from agent.screens import SCREENS, Screen
+"""System prompts, moved unchanged from the frontend routes, plus the access and page sections."""
+from agent.pages import Page
 
 # From frontend/src/app/api/chat/route.ts (BASE_SYSTEM_PROMPT), unchanged
 CHAT_SYSTEM_PROMPT = (
@@ -116,19 +116,12 @@ CHAT_SYSTEM_PROMPT = (
 )
 
 
-def _screen_list(screens, user_screens: list[str]) -> str:
-    return "\n".join(
-        f"- {s.title}: {s.purpose} ({'the user can open it' if s.id in user_screens else 'the user does NOT have access'})"
-        for s in screens
-    )
-
-
 def _tool_list(tools: dict[str, str]) -> str:
     return "\n".join(f"- {name}: {description}" for name, description in tools.items()) or "- none"
 
 
 def role_access_prompt(username: str, roles: list[str], allowed: dict[str, str], not_allowed: dict[str, str]) -> str:
-    """Added after CHAT_SYSTEM_PROMPT in the general chat (no screen): who the user is and which tools their role allows.
+    """Added after CHAT_SYSTEM_PROMPT in every chat: who the user is and which tools their role allows.
 
     allowed / not_allowed: tool name → description, from the tool roles in Keycloak.
     """
@@ -153,27 +146,14 @@ Never present example or illustrative values as real data; label any example cle
 """
 
 
-def screen_access_prompt(screen: Screen, username: str, roles: list[str], user_screens: list[str]) -> str:
-    """Added after CHAT_SYSTEM_PROMPT on the inventory screens: who the user is and what the screen allows."""
-    role_text = ", ".join(roles) if roles else "no role"
-    other_screens = _screen_list((s for s in SCREENS.values() if s.id != screen.id), user_screens)
+def page_prompt(page: Page) -> str:
+    """Added after role_access_prompt on an inventory page: what the page is for (tools still come from the role)."""
     return f"""
-## Screen and Access
-The user is **{username}** (role: {role_text}), working in the **{screen.title}** screen.
-This screen is for: {screen.purpose}
-
-Other inventory screens in this application:
-{other_screens}
-
-You can only use the tools provided with this request; they are limited by the user's role and by this screen.
-If a question needs data or actions that none of your tools provide:
-- Say clearly that it is not available in the {screen.title} screen with the user's access.
-- If one of the other screens above covers it, name that screen. If the user does not have access to it,
-  say an administrator can grant access.
-- Do not blame tool limitations. Do not suggest other tools, screens or systems that are not listed here
-  (for example direct database access or SQL tools).
-Never present example or illustrative values as real data; label any example clearly as an example.
-This screen covers inventory only. For order or fulfilment questions, say this screen covers inventory.
+## Page
+The user is asking from the **{page.title}** page of the Orbiter website.
+This page is for: {page.purpose}
+Keep answers focused on this purpose. This page covers inventory only; for order or fulfilment
+questions, say this page covers inventory.
 """
 
 

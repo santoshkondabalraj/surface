@@ -14,7 +14,7 @@ import DelayedOrdersPanel from "./DelayedOrdersPanel";
 import AtRiskOrdersPanel from "./AtRiskOrdersPanel";
 import FillRatePanel from "./FillRatePanel";
 import InventoryAlertsPanel from "./InventoryAlertsPanel";
-import InventoryChatPanel, { INVENTORY_SCREENS } from "./InventoryChatPanel";
+import InventoryChatPanel, { INVENTORY_PAGES } from "./InventoryChatPanel";
 import PlaygroundPanel from "./PlaygroundPanel";
 import OrderEnquiryPanel from "./OrderEnquiryPanel";
 import RootCauseAnalysisPanel from "./RootCauseAnalysisPanel";
@@ -393,9 +393,9 @@ export default function MainContent({ selectedSection }: MainContentProps) {
   const isAtRiskSection = selectedSection === "at-risk";
   const isFillRateSection = selectedSection === "fill-rate";
   const isInventoryRcaSection = selectedSection === "inventory-rca";
-  // Inventory chat screens (Inventory Explorer, Stock Availability, Inventory Errors)
-  const inventoryScreen = INVENTORY_SCREENS[selectedSection];
-  const isAvailabilitySection = inventoryScreen !== undefined;
+  // Inventory chat pages (Inventory Explorer, Stock Availability, Inventory Errors)
+  const inventoryPage = INVENTORY_PAGES[selectedSection];
+  const isAvailabilitySection = inventoryPage !== undefined;
   const isPlaygroundSection = selectedSection === "playground";
   const isOrderEnquirySection = selectedSection === "order-enquiry";
   const isRootCauseSection = selectedSection === "root-cause";
@@ -405,13 +405,13 @@ export default function MainContent({ selectedSection }: MainContentProps) {
   const isGeneralChat =
     !isCodeGenerationSection && !isRbacSection && !isSystemConfigSection && !isObservabilitySection && !isHealthDashboardSection && !isHealthDashboardSubsection && !isInventoryRcaSection && !isAvailabilitySection && !isPlaygroundSection && !isOrderEnquirySection && !isRootCauseSection;
 
-  // The user's roles allow no screen
+  // The user's role opens no page
   if (selectedSection === NO_ACCESS_PAGE) {
     return (
       <main className="flex-1 flex items-center justify-center bg-white dark:bg-slate-950 transition-colors p-6">
         <div className="max-w-md text-center space-y-2">
           <p className="text-3xl">🔒</p>
-          <h1 className="text-base font-semibold text-slate-800 dark:text-slate-100">No screens available for your role yet</h1>
+          <h1 className="text-base font-semibold text-slate-800 dark:text-slate-100">No pages available for your role yet</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             Ask your administrator to give your account a role (for example product_manager or support_analyst).
             Log out and in again after the change.
@@ -421,7 +421,7 @@ export default function MainContent({ selectedSection }: MainContentProps) {
     );
   }
 
-  // Nothing selected yet: the sidebar is still choosing the user's first screen
+  // Nothing selected yet: the sidebar is still choosing the user's first page
   if (!selectedSection) {
     return (
       <main className="flex-1 flex items-center justify-center bg-white dark:bg-slate-950 transition-colors">
@@ -540,8 +540,8 @@ export default function MainContent({ selectedSection }: MainContentProps) {
         <FillRatePanel />
       ) : isInventoryRcaSection ? (
         <InventoryAlertsPanel />
-      ) : inventoryScreen ? (
-        <InventoryChatPanel key={inventoryScreen.id} screen={inventoryScreen} />
+      ) : inventoryPage ? (
+        <InventoryChatPanel key={inventoryPage.id} page={inventoryPage} />
       ) : isPlaygroundSection ? (
         <PlaygroundPanel />
       ) : isOrderEnquirySection ? (

@@ -4,7 +4,7 @@ import { mcpFetch } from "@/lib/mcp-auth";
 
 const AGENT_SERVICE_URL = process.env.AGENT_SERVICE_URL ?? "http://localhost:8002";
 
-// Approving code writes files on the backend (agent service), which requires action:approve_code
+// Approving code writes files on the backend (agent service), which only administrators (tool:*) may do
 export async function POST(request: NextRequest) {
   try {
     const { approval_request_id, files, code, class_name } = await request.json();

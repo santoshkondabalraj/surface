@@ -1,10 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { canOpenScreen, useCurrentUser, type CurrentUser } from "@/hooks/useCurrentUser";
+import { hasAnyTool, useCurrentUser, type CurrentUser } from "@/hooks/useCurrentUser";
 
-// Shown when the user's roles allow no screen at all
+// Shown when the user's role opens no page at all
 export const NO_ACCESS_PAGE = "no-access";
+
+// Tools each page works with; a page is shown when the user's role has any of them
+const DOCUMENTATION_TOOLS = ["retrieve_skills_tool", "query_kg", "sterling_framework_guide"];
+const LIVE_STOCK_TOOLS = ["execute_sql_query", "call_oms_api"];
+const ERROR_TOOLS = ["get_reprocess_errors"];
+const CODE_TOOLS = ["get_ue_schemas", "get_event_templates", "get_api_schema"];
 
 interface SidebarProps {
   selectedSection: string;
@@ -15,8 +21,8 @@ interface SidebarProps {
 interface MenuItem {
   id: string;
   label: string;
-  // Keycloak screen permission (screen:<id>) needed to see this item
-  screen?: string;
+  // Shown only if the user's role has one of these tools
+  needsTools?: string[];
   // Small label next to the item, e.g. "Sample data"
   badge?: string;
 }
@@ -26,8 +32,8 @@ interface Section {
   label: string;
   icon: string;
   items: MenuItem[];
-  // Keycloak screen permission (screen:<id>) needed to see this section
-  screen?: string;
+  // Shown only if the user's role has one of these tools
+  needsTools?: string[];
   // Not yet available to role-based users: shown greyed out as "Coming soon" (admins can use it)
   adminOnlyForNow?: boolean;
   // The group itself has a page (otherwise clicking it opens its first item)
@@ -42,11 +48,11 @@ const sections: Section[] = [
     label: "Inventory",
     icon: "📊",
     items: [
-      { id: "inventory-explorer", label: "Inventory Explorer", screen: "inventory_explorer" },
-      { id: "availability", label: "Stock Availability", screen: "stock_availability" },
-      { id: "inventory-errors", label: "Inventory Errors", screen: "inventory_errors" },
+      { id: "inventory-explorer", label: "Inventory Explorer", needsTools: DOCUMENTATION_TOOLS },
+      { id: "availability", label: "Stock Availability", needsTools: LIVE_STOCK_TOOLS },
+      { id: "inventory-errors", label: "Inventory Errors", needsTools: ERROR_TOOLS },
       // Sample data; shown to anyone who has inventory access
-      { id: "inventory-rca", label: "Inventory Alerts", badge: "Sample data", screen: "inventory_explorer" },
+      { id: "inventory-rca", label: "Inventory Alerts", badge: "Sample data", needsTools: DOCUMENTATION_TOOLS },
     ],
   },
   {
@@ -54,7 +60,7 @@ const sections: Section[] = [
     label: "Code Builder",
     icon: "💻",
     items: [],
-    screen: "code_builder",
+    needsTools: CODE_TOOLS,
   },
   {
     id: "functional-health",
@@ -112,12 +118,12 @@ function hasFullAccess(user: CurrentUser): boolean {
   return !user.authEnabled || !!user.isAdmin;
 }
 
-// Menu for this user: screens they can't open are left out; groups with nothing left are hidden
+// Menu for this user: pages whose tools their role lacks are left out; groups with nothing left are hidden
 function visibleSections(user: CurrentUser): Section[] {
-  const allowed = (screen?: string) => !screen || canOpenScreen(user, screen);
+  const allowed = (needsTools?: string[]) => !needsTools || hasAnyTool(user, needsTools);
   return sections
-    .filter((section) => allowed(section.screen))
-    .map((section) => ({ ...section, items: section.items.filter((item) => allowed(item.screen)) }))
+    .filter((section) => allowed(section.needsTools))
+    .map((section) => ({ ...section, items: section.items.filter((item) => allowed(item.needsTools)) }))
     .filter((section) => {
       const original = sections.find((s) => s.id === section.id)!;
       return original.items.length === 0 || section.items.length > 0;

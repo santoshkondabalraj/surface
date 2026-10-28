@@ -2,12 +2,12 @@
 
 Logs in through the TEST ONLY Keycloak client "orbiter-test-cli", lists the tools the user
 can see, then calls each tool given with --call. Results also appear in logs/auth.log
-(TOOLS-LISTED, TOOL-ALLOWED / TOOL-DONE, TOOL-DENIED, SCREEN-DENIED, OMS-API-DENIED).
+(TOOLS-LISTED, TOOL-ALLOWED / TOOL-DONE, TOOL-DENIED, OMS-API-DENIED).
 
 Examples (run from the mcp_server folder):
     python check_tool_access.py test.user
-    python check_tool_access.py pm.user --screen inventory_explorer
-    python check_tool_access.py support.user --screen stock_availability --call call_oms_api
+    python check_tool_access.py pm.user --call query_kg
+    python check_tool_access.py support.user --call call_oms_api
 """
 import argparse
 import asyncio
@@ -46,13 +46,11 @@ def get_token(username: str, password: str) -> str:
     return response.json()["access_token"]
 
 
-async def check(username: str, password: str, screen: str | None, calls: list[str]) -> None:
+async def check(username: str, password: str, calls: list[str]) -> None:
     headers = {"Authorization": f"Bearer {get_token(username, password)}"}
-    if screen:
-        headers["X-Orbiter-Screen"] = screen
     server_url = os.getenv("MCP_SERVER_URL", "http://localhost:8001").rstrip("/")
 
-    print(f"\nUser: {username}   Screen: {screen or '(none)'}")
+    print(f"\nUser: {username}")
     async with sse_client(f"{server_url}/mcp/sse", headers=headers) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
@@ -70,11 +68,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("username", help="Keycloak test user, e.g. test.user")
     parser.add_argument("--password", help="defaults to the username (test users only)")
-    parser.add_argument("--screen", help="screen id, e.g. inventory_explorer")
     parser.add_argument("--call", action="append", choices=sorted(SAMPLE_ARGUMENTS),
                         help=f"tool to call (repeatable); default: {' '.join(DEFAULT_CALLS)}")
     args = parser.parse_args()
-    asyncio.run(check(args.username, args.password or args.username, args.screen, args.call or DEFAULT_CALLS))
+    asyncio.run(check(args.username, args.password or args.username, args.call or DEFAULT_CALLS))
 
 
 if __name__ == "__main__":

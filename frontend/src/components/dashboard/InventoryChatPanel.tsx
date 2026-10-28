@@ -21,16 +21,16 @@ interface QuestionCard {
   query: string;
 }
 
-export interface InventoryScreen {
-  // Agent service screen id; also the Keycloak permission screen:<id>
+export interface InventoryPage {
+  // Agent service page id (/agent/<id>/chat)
   id: string;
   welcome: string;
   placeholder: string;
   cards: QuestionCard[];
 }
 
-// Inventory chat screens, keyed by sidebar section id
-export const INVENTORY_SCREENS: Record<string, InventoryScreen> = {
+// Inventory chat pages, keyed by sidebar section id
+export const INVENTORY_PAGES: Record<string, InventoryPage> = {
   "inventory-explorer": {
     id: "inventory_explorer",
     welcome: "Ask anything about Sterling inventory: APIs, tables, user exits, events and how-to.",
@@ -68,7 +68,7 @@ export const INVENTORY_SCREENS: Record<string, InventoryScreen> = {
 
 const hasPlaceholders = (text: string) => text.includes("[e.g.,");
 
-export default function InventoryChatPanel({ screen }: { screen: InventoryScreen }) {
+export default function InventoryChatPanel({ page }: { page: InventoryPage }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -78,7 +78,7 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
   const currentAssistantIdRef = useRef<string>("");
 
   const { history, addQuery } = useQueryHistory({
-    storageKey: `${screen.id}-history`,
+    storageKey: `${page.id}-history`,
     maxItems: 10,
   });
 
@@ -126,8 +126,8 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
       await streamChat(
         prevMessages.map((m) => ({ role: m.role, content: m.content })).concat([{ role: "user", content: question }]),
         {
-          // Agent service (via the frontend proxy) runs the LLM for this screen
-          endpoint: `/api/agent/${screen.id}`,
+          // Agent service (via the frontend proxy) runs the LLM for this page
+          endpoint: `/api/agent/${page.id}`,
           onText: handleDelta,
           onMessageStop: () => {
             flushBuffer();
@@ -184,10 +184,10 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
           <div className="h-full flex flex-col items-center justify-center px-6 py-10">
             <div className="w-full max-w-3xl">
               <h2 className="text-xl font-semibold text-slate-900 dark:text-white text-center">How can I help?</h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400 text-center mt-1 mb-8">{screen.welcome}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400 text-center mt-1 mb-8">{page.welcome}</p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {screen.cards.map((card) => (
+                {page.cards.map((card) => (
                   <button
                     key={card.label}
                     onClick={() => handleCardClick(card)}
@@ -269,7 +269,7 @@ export default function InventoryChatPanel({ screen }: { screen: InventoryScreen
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={screen.placeholder}
+              placeholder={page.placeholder}
               rows={1}
               className="flex-1 max-h-40 resize-none bg-transparent outline-none text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 py-1.5"
             />

@@ -34,13 +34,12 @@ async def run_chat(
     token: str | None,
     system_prompts: list[str],
     trace: Trace,
-    screen_id: str | None = None,
 ) -> AsyncIterator[dict]:
     """system_prompts: the first is cached (the large shared prompt), the rest are per-request additions."""
     client = AsyncAnthropic()
     started = time.monotonic()
 
-    async with mcp_session(token, screen_id) as mcp:
+    async with mcp_session(token) as mcp:
         tools = anthropic_tools((await mcp.list_tools()).tools)
         # For the log only; not sent to the UI
         yield {"type": "tools_available", "tools": [t["name"] for t in tools]}

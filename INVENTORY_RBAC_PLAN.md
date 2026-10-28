@@ -5,6 +5,12 @@ Scope for now: **inventory only**. Order and fulfilment screens are not touched.
 
 Status legend: ✅ done · 🧪 built, waiting for your test · 🔜 next · ⬜ not started · ⏸ parked
 
+> **Update (2026-10-27): screens removed.** Access is now role-only everywhere: a realm role contains
+> `tool:` permissions, and the MCP server gives every client (website, apps, Foundry) exactly those tools.
+> The website shows a page when the role has one of the page's tools; approving code needs `tool:*`.
+> `screen:` / `action:` roles and the `X-Orbiter-Screen` header no longer exist. The screen sections
+> below are kept as history. Current setup: `keycloak/README.md`.
+
 ---
 
 ## 1. What is already done

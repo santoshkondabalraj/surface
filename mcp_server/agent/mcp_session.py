@@ -1,19 +1,15 @@
-"""MCP connection on behalf of the user: their token, and optionally the screen (the MCP server picks the tools)."""
+"""MCP connection on behalf of the user: their token (the MCP server picks the tools from their role)."""
 import os
 from contextlib import asynccontextmanager
 
 from mcp import ClientSession
 from mcp.client.sse import sse_client
 
-from security.config import SCREEN_HEADER
-
 
 @asynccontextmanager
-async def mcp_session(token: str | None, screen_id: str | None = None):
+async def mcp_session(token: str | None):
     server_url = os.getenv("MCP_SERVER_URL", "http://localhost:8001").rstrip("/")
     headers = {}
-    if screen_id:
-        headers[SCREEN_HEADER] = screen_id
     if token:
         headers["Authorization"] = f"Bearer {token}"
     async with sse_client(f"{server_url}/mcp/sse", headers=headers) as (read, write):

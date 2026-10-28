@@ -1,32 +1,31 @@
+"""Inventory pages that have their own chat in the agent service.
 
-"""Screens served by the agent service.
-
-The tools of each screen are defined in Keycloak (composite role "screen:<id>"),
-not here. This file only describes what each screen is for, for the prompt.
+A page only adds focus to the prompt. Which tools the user may use comes from their
+role alone (Keycloak "tool:" roles), the same as for every other MCP client.
 """
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class Screen:
+class Page:
     id: str
     title: str
     purpose: str
 
 
-SCREENS: dict[str, Screen] = {
-    screen.id: screen
-    for screen in (
-        Screen(
+PAGES: dict[str, Page] = {
+    page.id: page
+    for page in (
+        Page(
             id="inventory_explorer",
             title="Inventory Explorer",
             purpose=(
                 "Answer questions about Sterling inventory: APIs, database tables and columns, "
                 "user exits, events and implementation guidance, using documentation and the "
-                "knowledge graph. This screen does not read live OMS data."
+                "knowledge graph."
             ),
         ),
-        Screen(
+        Page(
             id="stock_availability",
             title="Stock Availability",
             purpose=(
@@ -34,7 +33,7 @@ SCREENS: dict[str, Screen] = {
                 "and nodes, using read-only inventory APIs or read-only SQL on the OMS database."
             ),
         ),
-        Screen(
+        Page(
             id="inventory_errors",
             title="Inventory Errors",
             purpose=(

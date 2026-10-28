@@ -1,10 +1,13 @@
-"""HTTP API of the agent service. The frontend forwards these with the user's token.
+"""HTTP API of the agent service. The website forwards these with the user's token.
 
-POST /agent/chat            general chat (Order Enquiry, Root Cause, Query Generator, /chat page); any logged-in user
-POST /agent/{screen}/chat   inventory screen chat; needs screen:<screen>
-POST /agent/code/generate   Code Builder (research / clarification / generation); needs screen:code_builder
-POST /agent/code/approve    write approved code to disk; needs action:approve_code
+POST /agent/chat            general chat (Order Enquiry, Root Cause, Query Generator, /chat page)
+POST /agent/{page}/chat     inventory page chat (adds the page's purpose to the prompt)
+POST /agent/code/generate   Code Builder (research / clarification / generation)
+POST /agent/code/approve    write approved code to disk; administrators only (tool:*)
 GET  /health                liveness probe (no token)
+
+Every route needs a valid token. The tools Claude may use come from the user's role only:
+the MCP server lists and runs just those tools.
 """
 import json
 from typing import AsyncIterator, Literal
@@ -15,18 +18,18 @@ from pydantic import BaseModel
 
 from agent.approval import ApprovalError, write_approved_files
 from agent.chat import run_chat
-from agent.code_generation import CODE_BUILDER_SCREEN, run_code_generation
-from agent.prompts import CHAT_SYSTEM_PROMPT, role_access_prompt, screen_access_prompt
-from agent.screens import SCREENS
+from agent.code_generation import run_code_generation
+from agent.pages import PAGES
+from agent.prompts import CHAT_SYSTEM_PROMPT, page_prompt, role_access_prompt
 from agent.tracing import Trace
 from security import add_keycloak_auth, client_roles, load_auth_config
 from security.audit_log import audit, user_label, user_roles
-from security.config import ACTION_ROLE_PREFIX, ALL_TOOLS_ROLE, SCREEN_ROLE_PREFIX
-from security.screen_catalog import ScreenCatalog
+from security.config import ALL_TOOLS_ROLE
 from security.tool_access import allowed_tools
+from security.tool_catalog import ToolCatalog
 
 auth_config = load_auth_config()
-tool_catalog = ScreenCatalog(auth_config)
+tool_catalog = ToolCatalog(auth_config)
 
 app = FastAPI(title="Orbiter Agent Service")
 add_keycloak_auth(app, auth_config)
@@ -57,30 +60,24 @@ def _claims(request: Request) -> dict | None:
     return getattr(request.state, "token_claims", None)
 
 
-def _has_permission(claims: dict | None, role: str) -> bool:
-    if not auth_config.enabled:
-        return True
-    roles = client_roles(claims, auth_config.resource_client)
-    # Admins (tool:*) can open every screen; actions must be granted explicitly
-    return role in roles or (role.startswith(SCREEN_ROLE_PREFIX) and ALL_TOOLS_ROLE in roles)
-
-
-def _require_screen(claims: dict | None, screen_id: str, title: str) -> None:
-    if not _has_permission(claims, f"{SCREEN_ROLE_PREFIX}{screen_id}"):
-        audit.warning("SCREEN-DENIED user=%s screen=%s (agent)", user_label(claims), screen_id)
-        raise HTTPException(status_code=403, detail=f"Your role does not include the {title} screen")
+def _is_admin(claims: dict | None) -> bool:
+    return not auth_config.enabled or ALL_TOOLS_ROLE in client_roles(claims, auth_config.resource_client)
 
 
 async def _role_tools(claims: dict | None) -> tuple[dict[str, str], dict[str, str]]:
-    """(allowed, not allowed) tools for the token's role, without a screen: the same rule the MCP server applies."""
+    """(allowed, not allowed) tools for the token's role: the same rule the MCP server applies."""
     user_tools = allowed_tools(claims, auth_config.resource_client)
     every_tool = await tool_catalog.all_tools()
     allowed = {n: d for n, d in every_tool.items() if "*" in user_tools or n in user_tools}
     return allowed, {n: d for n, d in every_tool.items() if n not in allowed}
 
 
-def _user_screens(claims: dict | None) -> list[str]:
-    return [s for s in SCREENS if _has_permission(claims, f"{SCREEN_ROLE_PREFIX}{s}")]
+async def _chat_prompts(claims: dict | None, user: str) -> list[str]:
+    """The shared system prompt, plus (with auth on) what the user's role allows."""
+    prompts = [CHAT_SYSTEM_PROMPT]
+    if auth_config.enabled:
+        prompts.append(role_access_prompt(user, user_roles(claims), *await _role_tools(claims)))
+    return prompts
 
 
 def _root_cause(error: BaseException) -> BaseException:
@@ -139,21 +136,18 @@ async def general_chat(body: ChatRequest, request: Request):
     if not body.messages:
         raise HTTPException(status_code=400, detail="messages must not be empty")
 
-    audit.info("AGENT-CHAT    user=%s screen=- turns=%d", user, len(body.messages))
+    audit.info("AGENT-CHAT    user=%s page=- turns=%d", user, len(body.messages))
     trace = Trace("OMS Q&A Chat", {"messages": [m.model_dump() for m in body.messages]},
-                  {"user": user, "screen": "-"})
-    prompts = [CHAT_SYSTEM_PROMPT]
-    if auth_config.enabled:
-        prompts.append(role_access_prompt(user, user_roles(claims), *await _role_tools(claims)))
-    events = run_chat([m.model_dump() for m in body.messages], _bearer_token(request), prompts, trace)
-    return _stream(events, trace, user, "screen=-")
+                  {"user": user, "page": "-"})
+    events = run_chat([m.model_dump() for m in body.messages], _bearer_token(request),
+                      await _chat_prompts(claims, user), trace)
+    return _stream(events, trace, user, "page=-")
 
 
 @app.post("/agent/code/generate")
 async def code_generate(body: CodeGenerationRequest, request: Request):
     claims = _claims(request)
     user = user_label(claims)
-    _require_screen(claims, CODE_BUILDER_SCREEN, "Code Builder")
     if not body.messages:
         raise HTTPException(status_code=400, detail="messages must not be empty")
 
@@ -162,23 +156,24 @@ async def code_generate(body: CodeGenerationRequest, request: Request):
         f"Code Generation Phase: {body.phase}",
         {"phase": body.phase, "session_id": body.session_id, "initial_messages": len(body.messages),
          "research_context": bool(body.research_context), "clarifications": len(body.clarifications or [])},
-        {"user": user, "screen": CODE_BUILDER_SCREEN},
+        {"user": user, "page": "code_builder"},
     )
     events = run_code_generation(
         [m.model_dump() for m in body.messages], body.phase, body.research_context, body.clarifications,
         _bearer_token(request), trace,
     )
     # run_code_generation ends the trace itself with the phase summary
-    return _stream(events, trace, user, f"screen={CODE_BUILDER_SCREEN}", end_trace=False)
+    return _stream(events, trace, user, "page=code_builder", end_trace=False)
 
 
 @app.post("/agent/code/approve")
 async def approve_code(body: ApproveRequest, request: Request):
     claims = _claims(request)
     user = user_label(claims)
-    if not _has_permission(claims, f"{ACTION_ROLE_PREFIX}approve_code"):
+    # Writing files to disk: administrators only
+    if not _is_admin(claims):
         audit.warning("CODE-APPROVE-DENIED user=%s request=%s", user, body.approval_request_id)
-        raise HTTPException(status_code=403, detail="Your role is not allowed to approve code")
+        raise HTTPException(status_code=403, detail="Only administrators can approve code")
     if not body.files:
         raise HTTPException(status_code=400, detail="No files to write")
 
@@ -198,26 +193,23 @@ async def approve_code(body: ApproveRequest, request: Request):
     }
 
 
-# Declared last so the fixed /agent/code/... and /agent/chat paths win over the screen pattern
-@app.post("/agent/{screen_id}/chat")
-async def screen_chat(screen_id: str, body: ChatRequest, request: Request):
-    screen = SCREENS.get(screen_id)
-    if screen is None:
-        raise HTTPException(status_code=404, detail=f"Unknown screen: {screen_id}")
+# Declared last so the fixed /agent/code/... and /agent/chat paths win over the page pattern
+@app.post("/agent/{page_id}/chat")
+async def page_chat(page_id: str, body: ChatRequest, request: Request):
+    page = PAGES.get(page_id)
+    if page is None:
+        raise HTTPException(status_code=404, detail=f"Unknown page: {page_id}")
 
     claims = _claims(request)
     user = user_label(claims)
-    _require_screen(claims, screen_id, screen.title)
     if not body.messages:
         raise HTTPException(status_code=400, detail="messages must not be empty")
 
-    audit.info("AGENT-CHAT    user=%s screen=%s turns=%d", user, screen_id, len(body.messages))
-    user_screens = _user_screens(claims)
-    trace = Trace(f"{screen.title} Chat", {"messages": [m.model_dump() for m in body.messages]},
-                  {"user": user, "screen": screen_id})
+    audit.info("AGENT-CHAT    user=%s page=%s turns=%d", user, page_id, len(body.messages))
+    trace = Trace(f"{page.title} Chat", {"messages": [m.model_dump() for m in body.messages]},
+                  {"user": user, "page": page_id})
     events = run_chat(
         [m.model_dump() for m in body.messages], _bearer_token(request),
-        [CHAT_SYSTEM_PROMPT, screen_access_prompt(screen, user, user_roles(claims), user_screens)],
-        trace, screen_id=screen_id,
+        [*await _chat_prompts(claims, user), page_prompt(page)], trace,
     )
-    return _stream(events, trace, user, f"screen={screen_id}")
+    return _stream(events, trace, user, f"page={page_id}")

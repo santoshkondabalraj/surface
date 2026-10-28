@@ -4,11 +4,6 @@ from dataclasses import dataclass, field
 
 TOOL_ROLE_PREFIX = "tool:"
 ALL_TOOLS_ROLE = "tool:*"
-SCREEN_ROLE_PREFIX = "screen:"
-ACTION_ROLE_PREFIX = "action:"
-
-# Request header a caller (the agent service) sets to say which screen the request comes from
-SCREEN_HEADER = "x-orbiter-screen"
 
 # DRAFT - to be confirmed by the team. Read-only Sterling inventory APIs that call_oms_api may run.
 # Anything that changes data (adjustInventory, reserveItemInventory, ...) stays blocked.
@@ -32,9 +27,9 @@ class AuthConfig:
     keycloak_url: str = ""
     realm: str = ""
     audience: str = "orbiter-mcp"
-    # Client whose client roles hold the tool:, screen: and action: permissions
+    # Client whose client roles hold the tool: permissions
     resource_client: str = "orbiter-mcp"
-    # Credentials of the resource client's service account (create tool roles, read screen contents)
+    # Credentials of the resource client's service account (create and read the tool roles)
     resource_client_secret: str = ""
     # APIs call_oms_api may run (applies to every caller, admins included)
     oms_api_allowlist: frozenset[str] = field(default_factory=lambda: frozenset(DEFAULT_OMS_API_ALLOWLIST))

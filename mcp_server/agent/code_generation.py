@@ -17,7 +17,6 @@ from agent.prompts import CODE_GEN_PHASE_PROMPTS, CODE_GEN_SYSTEM_PROMPT
 from agent.tool_results import structure_tool_result
 from agent.tracing import Trace, now, usage_outputs
 
-CODE_BUILDER_SCREEN = "code_builder"
 # Keep the history lean: research results can be large
 HISTORY_MESSAGES = 6
 # Tool results passed back to Claude are cut to this size
@@ -38,7 +37,7 @@ async def run_code_generation(
     tool_metrics: dict[str, dict] = {}
     research_results: dict[str, str] = {}
 
-    async with mcp_session(token, CODE_BUILDER_SCREEN) as mcp:
+    async with mcp_session(token) as mcp:
         all_tools = anthropic_tools((await mcp.list_tools()).tools)
         yield {"type": "tools_available", "tools": [t["name"] for t in all_tools]}
         # Clarification and generation must not research: no tools

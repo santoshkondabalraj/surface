@@ -1,11 +1,10 @@
 """Keycloak admin API access as the resource client's service account (orbiter-mcp).
 
 The service account only has view-clients / manage-clients, enough to read and
-create the client roles (tool:, screen:, action:) that hold the permissions.
+create the tool: client roles that hold the permissions.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
-from urllib.parse import quote
 
 import httpx
 
@@ -25,14 +24,6 @@ class ResourceClientAdmin:
         response = self.http.get(self.roles_url, params={"briefRepresentation": "true", "max": "-1"}, headers=self.headers)
         response.raise_for_status()
         return {role["name"]: role.get("description") or "" for role in response.json()}
-
-    def composite_role_names(self, role_name: str) -> list[str]:
-        """Client roles directly contained in a composite client role (e.g. screen:x → its tool: roles)."""
-        response = self.http.get(f"{self.roles_url}/{quote(role_name, safe='')}/composites", headers=self.headers)
-        if response.status_code == 404:
-            return []
-        response.raise_for_status()
-        return [role["name"] for role in response.json() if role.get("clientRole")]
 
 
 @contextmanager

@@ -8,149 +8,117 @@
   "roles": {
     "client": {
       "orbiter-mcp": [
-        { "name": "tool:*", "description": "All MCP tools, including tools added in the future" },
-        { "name": "tool:retrieve_skills_tool", "description": "Search API documentation and skills" },
-        { "name": "tool:query_kg", "description": "Query the knowledge graph" },
-        { "name": "tool:sterling_framework_guide", "description": "Search Sterling framework documentation" },
-        { "name": "tool:get_ue_schemas", "description": "User exit input/output schemas" },
-        { "name": "tool:get_event_templates", "description": "Event templates and structures" },
-        { "name": "tool:get_api_schema", "description": "Raw API schema" },
-        { "name": "tool:get_table_relationships", "description": "Table relationships (joins)" },
-        { "name": "tool:get_sterling_columns", "description": "Table column names and types" },
-        { "name": "tool:lookup_status_code", "description": "Status name to status code" },
-        { "name": "tool:refine_api_query_with_schema", "description": "Build and validate API XML input" },
-        { "name": "tool:execute_sql_query", "description": "Read-only SQL on the live OMS database" },
-        { "name": "tool:get_reprocess_errors", "description": "Read the live OMS reprocess error table" },
-        { "name": "tool:call_oms_api", "description": "Run Sterling OMS APIs on the live system" },
         {
-          "name": "screen:inventory_explorer",
-          "description": "Screen: Inventory Explorer (inventory docs, APIs, tables, user exits, events)",
-          "composite": true,
-          "composites": {
-            "client": {
-              "orbiter-mcp": [
-                "tool:retrieve_skills_tool",
-                "tool:query_kg",
-                "tool:sterling_framework_guide",
-                "tool:get_ue_schemas",
-                "tool:get_event_templates",
-                "tool:get_api_schema",
-                "tool:get_table_relationships",
-                "tool:get_sterling_columns",
-                "tool:lookup_status_code"
-              ]
-            }
-          }
+          "name": "tool:*",
+          "description": "All MCP tools, including tools added in the future"
         },
         {
-          "name": "screen:stock_availability",
-          "description": "Screen: Stock Availability (live stock, supply, ATP)",
-          "composite": true,
-          "composites": {
-            "client": {
-              "orbiter-mcp": [
-                "tool:retrieve_skills_tool",
-                "tool:query_kg",
-                "tool:get_api_schema",
-                "tool:get_table_relationships",
-                "tool:get_sterling_columns",
-                "tool:lookup_status_code",
-                "tool:refine_api_query_with_schema",
-                "tool:call_oms_api",
-                "tool:execute_sql_query"
-              ]
-            }
-          }
+          "name": "tool:retrieve_skills_tool",
+          "description": "Search API documentation and skills"
         },
         {
-          "name": "screen:inventory_errors",
-          "description": "Screen: Inventory Errors (why inventory updates / reservations failed)",
-          "composite": true,
-          "composites": {
-            "client": {
-              "orbiter-mcp": [
-                "tool:retrieve_skills_tool",
-                "tool:query_kg",
-                "tool:sterling_framework_guide",
-                "tool:get_table_relationships",
-                "tool:get_sterling_columns",
-                "tool:lookup_status_code",
-                "tool:execute_sql_query",
-                "tool:get_reprocess_errors"
-              ]
-            }
-          }
+          "name": "tool:query_kg",
+          "description": "Query the knowledge graph"
         },
         {
-          "name": "screen:code_builder",
-          "description": "Screen: Code Builder (user exit / extension code)",
-          "composite": true,
-          "composites": {
-            "client": {
-              "orbiter-mcp": [
-                "tool:retrieve_skills_tool",
-                "tool:query_kg",
-                "tool:sterling_framework_guide",
-                "tool:get_ue_schemas",
-                "tool:get_event_templates",
-                "tool:get_api_schema"
-              ]
-            }
-          }
+          "name": "tool:sterling_framework_guide",
+          "description": "Search Sterling framework documentation"
         },
-        { "name": "action:approve_code", "description": "Approve generated code and write it to disk (enforced in Phase 5)" }
+        {
+          "name": "tool:get_ue_schemas",
+          "description": "User exit input/output schemas"
+        },
+        {
+          "name": "tool:get_event_templates",
+          "description": "Event templates and structures"
+        },
+        {
+          "name": "tool:get_api_schema",
+          "description": "Raw API schema"
+        },
+        {
+          "name": "tool:get_table_relationships",
+          "description": "Table relationships (joins)"
+        },
+        {
+          "name": "tool:get_sterling_columns",
+          "description": "Table column names and types"
+        },
+        {
+          "name": "tool:lookup_status_code",
+          "description": "Status name to status code"
+        },
+        {
+          "name": "tool:refine_api_query_with_schema",
+          "description": "Build and validate API XML input"
+        },
+        {
+          "name": "tool:execute_sql_query",
+          "description": "Read-only SQL on the live OMS database"
+        },
+        {
+          "name": "tool:get_reprocess_errors",
+          "description": "Read the live OMS reprocess error table"
+        },
+        {
+          "name": "tool:call_oms_api",
+          "description": "Run Sterling OMS APIs on the live system"
+        }
       ]
     },
     "realm": [
       {
         "name": "product_manager",
-        "description": "Inventory Explorer only (documentation, no live data)",
+        "description": "Documentation tools only (no live data)",
         "composite": true,
         "composites": {
           "client": {
-            "orbiter-mcp": ["screen:inventory_explorer"]
+            "orbiter-mcp": [
+              "tool:retrieve_skills_tool",
+              "tool:query_kg",
+              "tool:sterling_framework_guide",
+              "tool:get_ue_schemas",
+              "tool:get_event_templates",
+              "tool:get_api_schema",
+              "tool:get_table_relationships",
+              "tool:get_sterling_columns",
+              "tool:lookup_status_code"
+            ]
           }
         }
       },
       {
         "name": "support_analyst",
-        "description": "Inventory Explorer, Stock Availability, Inventory Errors",
-        "composite": true,
-        "composites": {
-          "client": {
-            "orbiter-mcp": ["screen:inventory_explorer", "screen:stock_availability", "screen:inventory_errors"]
-          }
-        }
-      },
-      {
-        "name": "developer",
-        "description": "All inventory screens, including Code Builder, and approving code",
+        "description": "Documentation tools plus live data (SQL, OMS API, reprocess errors)",
         "composite": true,
         "composites": {
           "client": {
             "orbiter-mcp": [
-              "screen:inventory_explorer",
-              "screen:stock_availability",
-              "screen:inventory_errors",
-              "screen:code_builder",
-              "action:approve_code"
+              "tool:retrieve_skills_tool",
+              "tool:query_kg",
+              "tool:sterling_framework_guide",
+              "tool:get_ue_schemas",
+              "tool:get_event_templates",
+              "tool:get_api_schema",
+              "tool:get_table_relationships",
+              "tool:get_sterling_columns",
+              "tool:lookup_status_code",
+              "tool:refine_api_query_with_schema",
+              "tool:execute_sql_query",
+              "tool:get_reprocess_errors",
+              "tool:call_oms_api"
             ]
           }
         }
       },
       {
         "name": "orbiter_admin",
-        "description": "Everything: all screens, all tools (including tools added later), approving code",
+        "description": "Every tool, including tools added later",
         "composite": true,
         "composites": {
           "client": {
             "orbiter-mcp": [
-              "tool:*",
-              "screen:inventory_explorer",
-              "screen:stock_availability",
-              "screen:inventory_errors",
-              "screen:code_builder",
-              "action:approve_code"
+              "tool:*"
             ]
           }
         }
@@ -161,7 +129,10 @@
         "composite": true,
         "composites": {
           "client": {
-            "orbiter-mcp": ["tool:lookup_status_code", "tool:get_sterling_columns"]
+            "orbiter-mcp": [
+              "tool:lookup_status_code",
+              "tool:get_sterling_columns"
+            ]
           }
         }
       }
@@ -171,7 +142,7 @@
     {
       "clientId": "orbiter-mcp",
       "name": "Orbiter MCP server",
-      "description": "Holds the tool:, screen: and action: permissions. Its service account adds permissions for new tools at server startup.",
+      "description": "The MCP server. Holds the tool: permissions. Its service account adds permissions for new tools at server startup.",
       "enabled": true,
       "protocol": "openid-connect",
       "publicClient": false,
@@ -196,8 +167,12 @@
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
       "rootUrl": "http://localhost:3000",
-      "redirectUris": ["http://localhost:3000/api/auth/callback"],
-      "webOrigins": ["http://localhost:3000"],
+      "redirectUris": [
+        "http://localhost:3000/api/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:3000/*"
@@ -216,9 +191,35 @@
       ]
     },
     {
+      "clientId": "team-x-app",
+      "name": "Example app (no person)",
+      "description": "An app that logs in as itself with client_credentials. Copy this for each app; give each its own secret.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "team-x-app-dev-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "orbiter-mcp-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "orbiter-mcp",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
       "clientId": "orbiter-test-cli",
-      "name": "TEST ONLY - access check script",
-      "description": "Lets mcp_server/check_tool_access.py log in with username/password. Delete this client in production.",
+      "name": "TEST ONLY - username/password login",
+      "description": "Lets Postman and test scripts log in people with username/password. Delete this client in production.",
       "enabled": true,
       "protocol": "openid-connect",
       "publicClient": true,
@@ -246,8 +247,20 @@
       "enabled": true,
       "serviceAccountClientId": "orbiter-mcp",
       "clientRoles": {
-        "realm-management": ["view-clients", "manage-clients"]
+        "realm-management": [
+          "view-clients",
+          "manage-clients"
+        ]
       }
+    },
+    {
+      "username": "service-account-team-x-app",
+      "enabled": true,
+      "serviceAccountClientId": "team-x-app",
+      "realmRoles": [
+        "default-roles-orbiter",
+        "product_manager"
+      ]
     },
     {
       "username": "pm.user",
@@ -256,8 +269,17 @@
       "email": "pm.user@example.com",
       "emailVerified": true,
       "enabled": true,
-      "credentials": [{ "type": "password", "value": "pm.user", "temporary": false }],
-      "realmRoles": ["default-roles-orbiter", "product_manager"]
+      "credentials": [
+        {
+          "type": "password",
+          "value": "pm.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "product_manager"
+      ]
     },
     {
       "username": "support.user",
@@ -266,18 +288,17 @@
       "email": "support.user@example.com",
       "emailVerified": true,
       "enabled": true,
-      "credentials": [{ "type": "password", "value": "support.user", "temporary": false }],
-      "realmRoles": ["default-roles-orbiter", "support_analyst"]
-    },
-    {
-      "username": "dev.user",
-      "firstName": "Dev",
-      "lastName": "User",
-      "email": "dev.user@example.com",
-      "emailVerified": true,
-      "enabled": true,
-      "credentials": [{ "type": "password", "value": "dev.user", "temporary": false }],
-      "realmRoles": ["default-roles-orbiter", "developer"]
+      "credentials": [
+        {
+          "type": "password",
+          "value": "support.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "support_analyst"
+      ]
     },
     {
       "username": "admin.user",
@@ -286,8 +307,17 @@
       "email": "admin.user@example.com",
       "emailVerified": true,
       "enabled": true,
-      "credentials": [{ "type": "password", "value": "admin.user", "temporary": false }],
-      "realmRoles": ["default-roles-orbiter", "orbiter_admin"]
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "orbiter_admin"
+      ]
     },
     {
       "username": "test.user",
@@ -296,8 +326,17 @@
       "email": "test.user@example.com",
       "emailVerified": true,
       "enabled": true,
-      "credentials": [{ "type": "password", "value": "test.user", "temporary": false }],
-      "realmRoles": ["default-roles-orbiter", "test_limited"]
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "test_limited"
+      ]
     }
   ]
 }

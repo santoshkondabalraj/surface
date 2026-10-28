@@ -7,8 +7,9 @@ export interface CurrentUser {
   username?: string;
   name?: string;
   roles?: string[];
-  screens?: string[];
-  actions?: string[];
+  // Tool names from the user's "tool:<name>" roles
+  tools?: string[];
+  // "tool:*": every tool, and approving code
   isAdmin?: boolean;
   accountUrl?: string;
 }
@@ -27,9 +28,10 @@ export function useCurrentUser(): CurrentUser | null {
   return user;
 }
 
-// Screens are only hidden when auth is on; with AUTH_ENABLED=false everything is shown
-export function canOpenScreen(user: CurrentUser | null, screen: string): boolean {
+// A page is shown when the user's role has at least one of the tools it needs.
+// Pages are only hidden when auth is on; with AUTH_ENABLED=false everything is shown.
+export function hasAnyTool(user: CurrentUser | null, tools: string[]): boolean {
   if (!user) return false;
   if (!user.authEnabled || user.isAdmin) return true;
-  return user.screens?.includes(screen) ?? false;
+  return tools.some((tool) => user.tools?.includes(tool));
 }

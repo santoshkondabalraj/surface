@@ -1,16 +1,11 @@
-"""Role-based tool access: each caller sees and can call only the tools their roles grant.
-
-If the request names a screen (x-orbiter-screen header), the caller must have that
-screen's permission and only gets the screen's tools that their roles also grant.
-"""
+"""Role-based tool access: each caller sees and can call only the tools their roles grant."""
 import time
 from typing import Any
 
 from mcp.types import CallToolResult, TextContent
 
 from security.audit_log import audit, user_label
-from security.config import ALL_TOOLS_ROLE, SCREEN_HEADER, SCREEN_ROLE_PREFIX, TOOL_ROLE_PREFIX, AuthConfig
-from security.screen_catalog import ScreenCatalog
+from security.config import ALL_TOOLS_ROLE, TOOL_ROLE_PREFIX, AuthConfig
 
 OMS_API_TOOL = "call_oms_api"
 
@@ -39,7 +34,7 @@ def _denied(message: str) -> CallToolResult:
 
 
 class ToolAccessMiddleware:
-    """MCP server middleware: filters tools/list and blocks tools/call by role and screen.
+    """MCP server middleware: filters tools/list and blocks tools/call by role.
 
     Reads the claims that KeycloakAuthMiddleware put on the HTTP request
     carrying this MCP message. New tools are denied until a role grants them.
@@ -47,7 +42,6 @@ class ToolAccessMiddleware:
 
     def __init__(self, config: AuthConfig):
         self.config = config
-        self.screens = ScreenCatalog(config)
 
     async def __call__(self, ctx, call_next):
         if ctx.method not in ("tools/list", "tools/call"):
@@ -55,60 +49,43 @@ class ToolAccessMiddleware:
 
         claims = getattr(getattr(ctx.request, "state", None), "token_claims", None)
         user = user_label(claims)
-        screen = _screen_of(ctx.request)
+        allowed = allowed_tools(claims, self.config.resource_client)
 
         if ctx.method == "tools/call":
             tool_name = (ctx.params or {}).get("name")
             arguments = (ctx.params or {}).get("arguments") or {}
 
-            if self.config.enabled:
-                allowed = await self._allowed_tools(claims, screen, user)
-                if not _is_allowed(tool_name, allowed):
-                    audit.warning("TOOL-DENIED   user=%s screen=%s tool=%s", user, screen or "-", tool_name)
-                    reason = f"the '{screen}' screen" if screen else "your role"
-                    return _denied(f"Access denied: {reason} does not allow the '{tool_name}' tool.")
+            if self.config.enabled and not _is_allowed(tool_name, allowed):
+                audit.warning("TOOL-DENIED   user=%s tool=%s", user, tool_name)
+                return _denied(f"Access denied: your role does not allow the '{tool_name}' tool.")
 
             # Applies even with auth disabled: only allow-listed read-only OMS APIs may run
             if tool_name == OMS_API_TOOL:
                 blocked = self._oms_api_block_reason(arguments)
                 if blocked:
-                    audit.warning("OMS-API-DENIED user=%s screen=%s %s", user, screen or "-", blocked)
+                    audit.warning("OMS-API-DENIED user=%s %s", user, blocked)
                     return _denied(f"Access denied: {blocked}. Only read-only inventory APIs are allowed.")
 
-            audit.info("TOOL-ALLOWED  user=%s screen=%s tool=%s", user, screen or "-", tool_name)
+            audit.info("TOOL-ALLOWED  user=%s tool=%s", user, tool_name)
             started = time.perf_counter()
             result = await call_next(ctx)
             audit.info(
-                "TOOL-DONE     user=%s screen=%s tool=%s status=%s %dms",
-                user, screen or "-", tool_name, _call_status(result), (time.perf_counter() - started) * 1000,
+                "TOOL-DONE     user=%s tool=%s status=%s %dms",
+                user, tool_name, _call_status(result), (time.perf_counter() - started) * 1000,
             )
             return result
 
         result = await call_next(ctx)
         if not self.config.enabled:
             return result
-        allowed = await self._allowed_tools(claims, screen, user)
         filtered = _filter_tool_list(result, allowed)
         visible = {_tool_name(t) for t in _tools_of(filtered)}
         no_access = sorted(_tool_name(t) for t in _tools_of(result) if _tool_name(t) not in visible)
         audit.info(
-            "TOOLS-LISTED  user=%s screen=%s visible=%d/%d no_access=%s",
-            user, screen or "-", len(visible), len(_tools_of(result)), ",".join(no_access) or "-",
+            "TOOLS-LISTED  user=%s visible=%d/%d no_access=%s",
+            user, len(visible), len(_tools_of(result)), ",".join(no_access) or "-",
         )
         return filtered
-
-    async def _allowed_tools(self, claims: dict | None, screen: str | None, user: str) -> set[str]:
-        user_tools = allowed_tools(claims, self.config.resource_client)
-        if screen is None:
-            return user_tools
-
-        is_admin = "*" in user_tools
-        if not is_admin and f"{SCREEN_ROLE_PREFIX}{screen}" not in client_roles(claims, self.config.resource_client):
-            audit.warning("SCREEN-DENIED user=%s screen=%s", user, screen)
-            return set()
-
-        screen_tools = await self.screens.tools_for(screen)
-        return set(screen_tools) if is_admin else user_tools & screen_tools
 
     def _oms_api_block_reason(self, arguments: dict) -> str | None:
         if arguments.get("is_flow") or arguments.get("service_name"):
@@ -117,12 +94,6 @@ class ToolAccessMiddleware:
         if api_name not in self.config.oms_api_allowlist:
             return f"OMS API '{api_name}' is not on the read-only list"
         return None
-
-
-def _screen_of(request) -> str | None:
-    headers = getattr(request, "headers", None)
-    value = headers.get(SCREEN_HEADER) if headers is not None else None
-    return value.strip() or None if value else None
 
 
 def _tool_name(tool: Any) -> str:

@@ -8,7 +8,7 @@ import MainContent from "./MainContent";
 
 export default function DashboardLayout() {
   const [mounted, setMounted] = useState(false);
-  // Empty until the sidebar picks the first screen this user may open
+  // Empty until the sidebar picks the first page this user may open
   const [selectedSection, setSelectedSection] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(true);
 

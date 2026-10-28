@@ -1,36 +1,39 @@
-# Login, screens and tool permissions (Keycloak)
+# Login and tool permissions (Keycloak)
 
-Users log in to the frontend through Keycloak. Their roles decide which **screens** they see
-and which MCP **tools** those screens may use. The MCP server and the agent service enforce this
-on every request; the UI only hides what the user can't open.
+One setup for every client: the website, apps, Postman, Azure AI Foundry and other MCP clients.
+**A user's (or app's) role decides which MCP tools it may use.** The MCP server enforces this on
+every request. The website only hides pages whose tools the role does not have.
 
 ## How it works
 
 ```
-Role (job)        →  Screen permission            →  Tool permissions
-product_manager   →  screen:inventory_explorer    →  tool:retrieve_skills_tool, tool:query_kg, ...
-support_analyst   →  + screen:stock_availability  →  + tool:call_oms_api, tool:execute_sql_query, ...
-                  →  + screen:inventory_errors    →  + tool:get_reprocess_errors, ...
-developer         →  + screen:code_builder, action:approve_code
+Realm role (job)   →  Tool permissions (client roles of orbiter-mcp)
+product_manager    →  tool:retrieve_skills_tool, tool:query_kg, ... (9 documentation tools)
+support_analyst    →  all 13 tools, listed one by one
+orbiter_admin      →  tool:*  (every tool, including tools added later; may approve code)
 ```
-
-All permissions are client roles of the **orbiter-mcp** client (*Clients → orbiter-mcp → Roles*):
 
 | Permission | Meaning |
 |---|---|
-| `tool:<name>` | May use one MCP tool. `tool:*` = every tool, including future ones |
-| `screen:<id>` | May open a screen; contains the tools that screen uses (*Associated roles*) |
-| `action:approve_code` | May approve generated code (writes files) |
+| `tool:<name>` | May use one MCP tool |
+| `tool:*` | Every tool, including future ones. Also needed to approve generated code (writes files) |
 
-Inside a screen, a user only gets **that screen's tools that their roles also allow**.
-
-| Role | Screens | Tools |
+| Role | Tools | Website pages shown |
 |---|---|---|
-| `product_manager` | Inventory Explorer | 9 (documentation, no live data) |
-| `support_analyst` | Inventory Explorer, Stock Availability, Inventory Errors | 13 |
-| `developer` | all 4 + approve code | 13 |
-| `orbiter_admin` | all + approve code | all (`tool:*`) |
-| `test_limited` | none | 2 (`lookup_status_code`, `get_sterling_columns`), **test only** |
+| `product_manager` | 9 (documentation, no live data) | Inventory Explorer, Inventory Alerts, Code Builder |
+| `support_analyst` | 13 | all inventory pages + Code Builder |
+| `orbiter_admin` | all (`tool:*`) | everything, can approve code |
+| `test_limited` | 2 (`lookup_status_code`, `get_sterling_columns`), **test only** | none |
+
+Website pages are shown when the role has one of the tools the page works with
+(`frontend/src/components/dashboard/Sidebar.tsx`):
+
+| Page | Shown with any of |
+|---|---|
+| Inventory Explorer, Inventory Alerts | `retrieve_skills_tool`, `query_kg`, `sterling_framework_guide` |
+| Stock Availability | `execute_sql_query`, `call_oms_api` |
+| Inventory Errors | `get_reprocess_errors` |
+| Code Builder | `get_ue_schemas`, `get_event_templates`, `get_api_schema` |
 
 `call_oms_api` additionally only runs read-only inventory APIs (list in `mcp_server/security/config.py`,
 or `OMS_API_ALLOWLIST` in `.env`), for every role including admins.
@@ -42,22 +45,31 @@ or `OMS_API_ALLOWLIST` in `.env`), for every role including admins.
      *Resource file* → choose the file → *Create*. If `orbiter` exists, delete it first
      (*Realm settings → Action → Delete*). Set `KEYCLOAK_URL` in `frontend/.env`.
    - **New local Keycloak** on port 8080: `podman compose -f keycloak/compose.yml up -d`
+   - To build it by hand instead, see `MANUAL_SETUP.md`.
 2. MCP server: `cd mcp_server` → `python server.py` (port 8001)
-3. Agent service: `cd mcp_server` → `python agent_server.py` (port 8002; runs every LLM call: chat, inventory screens, Code Builder; traces to LangSmith)
+3. Agent service: `cd mcp_server` → `python agent_server.py` (port 8002; runs every LLM call; traces to LangSmith)
 4. Frontend: `cd frontend` → `npm run dev` (port 3000) → you are sent to the Keycloak login page
 
 Dev mode keeps everything inside the container: changes made in the admin console are lost when the
 container is removed. Put permanent changes in `realm-orbiter.json`.
 
+### What the realm file contains
+
+| Client | Purpose | Dev secret |
+|---|---|---|
+| `orbiter-mcp` | The MCP server; holds the `tool:` roles; its service account creates roles for new tools | `orbiter-mcp-dev-secret` |
+| `orbiter-frontend` | Website login | `orbiter-frontend-dev-secret` |
+| `team-x-app` | Example app logging in as itself (`client_credentials`), role `product_manager` | `team-x-app-dev-secret` |
+| `orbiter-test-cli` | **Test only**: username/password login for Postman and scripts | none (public) |
+
 ### Test users (password = username)
 
-| User | Role | Sees |
-|---|---|---|
-| `pm.user` | product_manager | Inventory Explorer |
-| `support.user` | support_analyst | Explorer, Stock Availability, Inventory Errors |
-| `dev.user` | developer | all inventory screens + Code Builder, can approve code |
-| `admin.user` | orbiter_admin | everything |
-| `test.user` | test_limited | no screens; 2 tools (for denial tests) |
+| User | Role |
+|---|---|
+| `pm.user` | product_manager |
+| `support.user` | support_analyst |
+| `admin.user` | orbiter_admin |
+| `test.user` | test_limited (for denial tests) |
 
 Keycloak admin console: http://localhost:9494 (your admin user).
 
@@ -69,37 +81,48 @@ Keycloak admin console: http://localhost:9494 (your admin user).
 ```
 cd mcp_server
 python check_tool_access.py test.user
-python check_tool_access.py pm.user --screen inventory_explorer --call lookup_status_code --call execute_sql_query
-python check_tool_access.py support.user --screen stock_availability --call call_oms_api
+python check_tool_access.py pm.user --call lookup_status_code --call execute_sql_query
+python check_tool_access.py support.user --call call_oms_api
 ```
+
+## Other clients (apps, Postman, Azure AI Foundry)
+
+They connect straight to the MCP server (`/mcp/sse`) with `Authorization: Bearer <token>` and get
+their role's tools. No agent service needed.
+
+- **App with no person**: its own client with *Client authentication* ON and *Service accounts roles*,
+  a realm role on its service account, and the `orbiter-mcp` audience mapper. It gets a token with
+  `grant_type=client_credentials`. Example: `team-x-app`.
+- **Tool used by people** (e.g. Azure AI Foundry): its own client with *Standard flow* ON and the tool's
+  redirect URL, plus the audience mapper. Each person logs in with their own Keycloak user.
+
+Never give the `orbiter-mcp` secret to another team; each app gets its own client and secret.
 
 ## Logs
 
 | File | Written by | Lines |
 |---|---|---|
-| `mcp_server/logs/auth.log` | MCP server | `LOGIN-CONNECT`, `TOOLS-LISTED`, `TOOL-ALLOWED`, `TOOL-DONE`, `TOOL-DENIED`, `SCREEN-DENIED`, `OMS-API-DENIED`, `REJECTED` |
-| `mcp_server/logs/agent.log` | Agent service | `AGENT-CHAT`, `AGENT-CODEGEN`, `AGENT-ERROR`, `SCREEN-DENIED`, `CODE-APPROVED`, `CODE-APPROVE-DENIED`, `CODE-APPROVE-FAILED` |
+| `mcp_server/logs/auth.log` | MCP server | `LOGIN-CONNECT`, `TOOLS-LISTED`, `TOOL-ALLOWED`, `TOOL-DONE`, `TOOL-DENIED`, `OMS-API-DENIED`, `REJECTED` |
+| `mcp_server/logs/agent.log` | Agent service | `AGENT-CHAT`, `AGENT-ANSWER` (allowed / no_access / used tools + full answer), `AGENT-CODEGEN`, `AGENT-ERROR`, `CODE-APPROVED`, `CODE-APPROVE-DENIED`, `CODE-APPROVE-FAILED` |
 | LangSmith project `LANGSMITH_PROJECT` | Agent service | One trace per chat / Code Builder phase, with each Claude call and tool call |
 
 Watch live: `Get-Content mcp_server\logs\auth.log -Wait -Tail 20`
 
 ## Common tasks (no code changes)
 
-**Change what a role can do**: *Realm roles* → role → *Associated roles* → add/remove `screen:` or `action:` permissions.
-
-**Change a screen's tools**: *Clients* → `orbiter-mcp` → *Roles* → `screen:<id>` → *Associated roles*.
-The MCP server picks this up within 5 minutes.
+**Change what a role can do**: *Realm roles* → role → *Associated roles* → add/remove `tool:` permissions.
 
 **Add a new tool**
 1. Register the tool in the MCP server as usual and restart it.
 2. On startup the server creates the `tool:<name>` permission in Keycloak
    (log line: `[AUTH] Created Keycloak tool roles ...`). Nobody can use it yet (except `tool:*`).
-3. Add it to the screens that should offer it (step above).
+3. Add it to the roles that should have it (step above).
 
-**Add a new role**: *Realm roles* → *Create role* → *Associated roles* → pick screens/actions →
+**Add a new role**: *Realm roles* → *Create role* → *Associated roles* → pick `tool:` permissions →
 give it to users (*Users* → user → *Role mapping*).
 
-**Add a user**: *Users* → *Add user* → *Credentials* tab → set password → *Role mapping*.
+**Add a user**: *Users* → *Add user* (username, email, first and last name, email verified) →
+*Credentials* tab → set password (Temporary OFF) → *Role mapping*.
 
 Users get changes the next time their token refreshes (within 5 minutes) or at their next login.
 
@@ -115,7 +138,7 @@ Never do this on a shared or deployed environment.
 | `AUTH_SECRET` | frontend | Encrypts the login cookie; long random string |
 | `KEYCLOAK_URL`, `KEYCLOAK_REALM` | all | Keycloak address and realm |
 | `KEYCLOAK_CLIENT_ID`, `KEYCLOAK_CLIENT_SECRET` | frontend | Login client `orbiter-frontend` |
-| `KEYCLOAK_RESOURCE_CLIENT`, `KEYCLOAK_RESOURCE_CLIENT_SECRET` | MCP server, agent | Client `orbiter-mcp` holding the permissions; the secret lets the server register new tools and read screen contents |
+| `KEYCLOAK_RESOURCE_CLIENT`, `KEYCLOAK_RESOURCE_CLIENT_SECRET` | MCP server, agent | Client `orbiter-mcp` holding the permissions; the secret lets the server register new tools and read the tool list |
 | `MCP_SERVER_URL` | frontend, agent | MCP server address |
 | `AGENT_SERVICE_URL` | frontend | Agent service address |
 | `OMS_API_ALLOWLIST` | MCP server | Optional: comma-separated read-only OMS APIs (overrides the default list) |
@@ -125,7 +148,8 @@ The secrets in `realm-orbiter.json` and `.env` are for local development only.
 ## Before deploying (AKS)
 
 - Delete the test-only client `orbiter-test-cli` and the `test_limited` role / `test.user`.
-- Run Keycloak in production mode with PostgreSQL and HTTPS, and create new client secrets.
+- Run Keycloak with PostgreSQL (or, for testing only, one pod with a disk at `/opt/keycloak/data`)
+  and HTTPS, and create new client secrets.
 - Deploy the agent service (`python agent_server.py`) next to the MCP server, with the settings above
   (secrets in Kubernetes Secrets).
 - Add the deployed frontend URL to the `orbiter-frontend` client's *Valid redirect URIs*

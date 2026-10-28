@@ -45,26 +45,21 @@ export function forgetTokens(sub: string): void {
 }
 
 export interface Permissions {
-  // Screen ids from "screen:<id>" roles, e.g. "stock_availability"
-  screens: string[];
-  // Action ids from "action:<id>" roles, e.g. "approve_code"
-  actions: string[];
-  // "tool:*": every tool and screen
+  // Tool names from "tool:<name>" roles, e.g. "query_kg"
+  tools: string[];
+  // "tool:*": every tool, and approving code
   isAdmin: boolean;
 }
 
-// Screens and actions from the user's current access token (always up to date with Keycloak)
+// Tools from the user's current access token (always up to date with Keycloak). The UI uses them
+// only to decide which pages to show; the MCP server enforces them.
 export async function getPermissions(session: Session): Promise<Permissions> {
   const claims = decodeJwtClaims(await getAccessToken(session)) as {
     resource_access?: Record<string, { roles?: string[] }>;
   };
   const roles = claims.resource_access?.[process.env.KEYCLOAK_RESOURCE_CLIENT ?? "orbiter-mcp"]?.roles ?? [];
-  const withPrefix = (prefix: string) => roles.filter((r) => r.startsWith(prefix)).map((r) => r.slice(prefix.length));
-  return { screens: withPrefix("screen:"), actions: withPrefix("action:"), isAdmin: roles.includes("tool:*") };
-}
-
-export function canOpenScreen(permissions: Permissions, screen: string): boolean {
-  return permissions.isAdmin || permissions.screens.includes(screen);
+  const tools = roles.filter((r) => r.startsWith("tool:") && r !== "tool:*").map((r) => r.slice("tool:".length));
+  return { tools, isAdmin: roles.includes("tool:*") };
 }
 
 // User's access token for the MCP server, refreshed when it expires
