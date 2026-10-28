@@ -1,0 +1,38 @@
+{
+  "_comment": "Golden sets + per-category config for the Returns Routing validator. This file is DATA, not code: add/edit entries or tune thresholds here, re-upload to the UiPath Storage Bucket, and the validator picks it up on its next run — no code change, no redeploy. 'expected' may be a string (prose) or an object (structured). evaluator = 'json' (deterministic char-level diff, best for exact factual answers like codes; no LLM), 'llmjudge' (semantic/meaning-based LLM judge, backed by the server's own Google Gemini — best for prose/paraphrased answers; needs GOOGLE_API_KEY on the server; fails CLOSED on outage), or 'llm' (UiPath LLM judge — needs the UiPath LLM gateway, NOT available on the MCP server). threshold is per category; target_key applies to 'json' only.",
+  "match_min": 0.55,
+  "default_config": { "evaluator": "json", "threshold": 0.75, "target_key": "*" },
+  "categories": {
+    "retrieval": {
+      "config": { "evaluator": "llmjudge", "threshold": 0.75 },
+      "entries": [
+        {
+          "q": "Which API checks item availability?",
+          "expected": "Use getInventoryAvailability (ATP) to check item availability across the enterprise."
+        },
+        {
+          "q": "How do I segment inventory using reserveItemInventory?",
+          "expected": "Use reserveItemInventory with Segment / SegmentType attributes to reserve inventory for a specific segment."
+        }
+      ]
+    },
+    "oms_api": {
+      "config": { "evaluator": "llmjudge", "threshold": 0.80 },
+      "entries": [
+        {
+          "q": "What are the input fields for getATP?",
+          "expected": "Use getATP. Its key input fields are ItemID, UnitOfMeasure and OrganizationCode."
+        }
+      ]
+    },
+    "status": {
+      "config": { "evaluator": "json", "threshold": 0.85, "target_key": "*" },
+      "entries": [
+        {
+          "q": "What is the numeric status code for Shipped?",
+          "expected": "The status code for Shipped is 3700."
+        }
+      ]
+    }
+  }
+}

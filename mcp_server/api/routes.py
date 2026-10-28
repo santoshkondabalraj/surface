@@ -1,11 +1,25 @@
-"""HTTP API routes for checkpoint and notification management."""
+"""HTTP API routes for checkpoint, notification, and output-validation."""
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import Optional, List
+from typing import Optional, List, Any
 from services import CheckpointService, NotificationService
 from db.models import CheckpointPhase
 
 router = APIRouter(prefix="/api")
+
+# ============================================================================
+# Golden-set output validator (gate for Maestro "Validate output").
+# Imported defensively: if the uipath SDK or golden sets are missing, the
+# MCP server still starts and /api/validate reports 503 instead of crashing.
+# ============================================================================
+try:
+    from validation.golden_validator import validate as _validate_output_async
+    _VALIDATOR_OK = True
+    _VALIDATOR_ERR = None
+except Exception as _e:  # missing uipath SDK, bad golden_sets.json, etc.
+    _validate_output_async = None
+    _VALIDATOR_OK = False
+    _VALIDATOR_ERR = str(_e)
 
 # ============================================================================
 # Pydantic Models
@@ -28,6 +42,11 @@ class NotificationActionRequest(BaseModel):
 
 class UnreadCountRequest(BaseModel):
     user_id: Optional[str] = None
+
+class ValidateRequest(BaseModel):
+    query: str                      # the user question the agent answered
+    agent_output: Any               # the agent's live answer (str or structured)
+    category: Optional[str] = None  # agent-declared bucket (routes to a golden set)
 
 # ============================================================================
 # Checkpoint Routes
@@ -119,5 +138,29 @@ async def get_unread_count(request: UnreadCountRequest):
     try:
         count = NotificationService.get_unread_count(user_id=request.user_id)
         return {"unread_count": count}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ============================================================================
+# Output Validation Route  (Maestro "Validate output" gate)
+# ============================================================================
+
+@router.post("/validate")
+async def validate_output(request: ValidateRequest):
+    """Compare the agent's live answer against the per-category golden set and
+    return the gate verdict. Maestro's Validate node calls this and maps the
+    `outputOk` field into its Output-OK? gateway.
+
+    Returns e.g.:
+      {"outputOk": true, "score": 0.91, "method": "json:numeric",
+       "category": "status", "threshold": 0.85, "matched_question": "..."}
+    """
+    if not _VALIDATOR_OK:
+        raise HTTPException(status_code=503,
+                            detail=f"Validator unavailable: {_VALIDATOR_ERR}")
+    try:
+        return await _validate_output_async(
+            request.query, request.agent_output, request.category or ""
+        )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
