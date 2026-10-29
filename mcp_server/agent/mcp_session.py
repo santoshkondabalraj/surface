@@ -3,7 +3,7 @@ import os
 from contextlib import asynccontextmanager
 
 from mcp import ClientSession
-from mcp.client.sse import sse_client
+from mcp.client.streamable_http import create_mcp_http_client, streamable_http_client
 
 
 @asynccontextmanager
@@ -12,10 +12,11 @@ async def mcp_session(token: str | None):
     headers = {}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    async with sse_client(f"{server_url}/mcp/sse", headers=headers) as (read, write):
-        async with ClientSession(read, write) as session:
-            await session.initialize()
-            yield session
+    async with create_mcp_http_client(headers=headers) as http_client:
+        async with streamable_http_client(f"{server_url}/mcp-http/", http_client=http_client) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                yield session
 
 
 def anthropic_tools(mcp_tools, cache: bool = True) -> list[dict]:

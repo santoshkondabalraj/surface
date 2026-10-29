@@ -152,7 +152,7 @@ for an app logging in as itself.
 
 ### B. MCP server
 
-Postman desktop → **New → MCP** → `http://localhost:8001/mcp/sse` → Authorization
+Postman desktop → **New → MCP** → `http://localhost:8001/mcp-http/` → Authorization
 **Bearer Token** → **Connect**. Only the role's tools are listed.
 
 Postman reads the token when it connects: after changing the token or user,

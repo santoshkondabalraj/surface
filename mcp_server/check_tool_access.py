@@ -19,7 +19,7 @@ from pathlib import Path
 import httpx
 from dotenv import load_dotenv
 from mcp import ClientSession
-from mcp.client.sse import sse_client
+from mcp.client.streamable_http import create_mcp_http_client, streamable_http_client
 
 load_dotenv(Path(__file__).resolve().parent.parent / "frontend" / ".env")
 
@@ -58,17 +58,18 @@ async def check(username: str, password: str, calls: list[str]) -> None:
     server_url = os.getenv("MCP_SERVER_URL", "http://localhost:8001").rstrip("/")
 
     print(f"\nUser: {username}")
-    async with sse_client(f"{server_url}/mcp/sse", headers=headers) as (read, write):
-        async with ClientSession(read, write) as session:
-            await session.initialize()
-            tools = sorted(tool.name for tool in (await session.list_tools()).tools)
-            print(f"Visible tools ({len(tools)}): {', '.join(tools) or '-'}")
+    async with create_mcp_http_client(headers=headers) as http_client:
+        async with streamable_http_client(f"{server_url}/mcp-http/", http_client=http_client) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                tools = sorted(tool.name for tool in (await session.list_tools()).tools)
+                print(f"Visible tools ({len(tools)}): {', '.join(tools) or '-'}")
 
-            for name in calls:
-                result = await session.call_tool(name, SAMPLE_ARGUMENTS.get(name, {}))
-                text = " ".join(getattr(part, "text", "") for part in result.content or [])
-                status = "DENIED/ERROR" if result.is_error else "OK"
-                print(f"  call {name:22} -> {status}: {text[:110]}")
+                for name in calls:
+                    result = await session.call_tool(name, SAMPLE_ARGUMENTS.get(name, {}))
+                    text = " ".join(getattr(part, "text", "") for part in result.content or [])
+                    status = "DENIED/ERROR" if result.is_error else "OK"
+                    print(f"  call {name:22} -> {status}: {text[:110]}")
 
 
 def main() -> None:

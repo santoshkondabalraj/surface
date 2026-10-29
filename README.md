@@ -211,8 +211,8 @@ Only paths in this list can be written to by the code generation tool.
 ### MCP Server Endpoints
 
 **Core**:
-- `GET /mcp/sse` - Server-Sent Events stream
-- `POST /mcp/messages` - Process tool calls and prompts
+- `POST /mcp-http/` - MCP Streamable HTTP endpoint (also `/mcp`, `/mcp/`, `/mcp-http`); needs `Authorization: Bearer <token>`
+- `POST /api/validate` - Golden-set answer check (UiPath Maestro); needs a token too
 
 **Code Generation** (NEW):
 - `POST /api/code-generation` - Generate Java code with research + clarification phases

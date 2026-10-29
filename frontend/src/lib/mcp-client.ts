@@ -1,5 +1,5 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { requireSession } from "./auth/session";
 import type { Session } from "./auth/session-cookie";
 import { fetchWithUserToken } from "./mcp-auth";
@@ -19,8 +19,8 @@ function clientKey(session: Session | null): string {
 
 async function connect(session: Session | null): Promise<Client> {
   const serverUrl = process.env.MCP_SERVER_URL ?? "http://localhost:8001";
-  // Every request on this connection (SSE stream and message POSTs) carries a fresh user token
-  const transport = new SSEClientTransport(new URL(`${serverUrl}/mcp/sse`), {
+  // Every request on this connection carries a fresh user token
+  const transport = new StreamableHTTPClientTransport(new URL(`${serverUrl}/mcp-http/`), {
     fetch: (url, init) => fetchWithUserToken(url, init, session),
   });
   const client = new Client({ name: "orbiter-frontend", version: "1.0.0" });

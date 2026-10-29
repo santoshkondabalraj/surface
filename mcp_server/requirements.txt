@@ -21,3 +21,6 @@ sqlalchemy>=2.0.0
 alembic>=1.12.0
 fastapi>=0.104.0
 truststore>=0.10.5
+
+# Golden-set output validator (uipath.eval evaluators)
+uipath>=2.14.0,<3  # pin: eval module API verified on 2.14.x

@@ -10,13 +10,16 @@ from security.config import AuthConfig
 # Paths reachable without a token (Kubernetes liveness probe)
 PUBLIC_PATHS = {"/health"}
 
+# MCP Streamable HTTP endpoint paths (see server.py)
+MCP_PATHS = {"/mcp-http", "/mcp-http/", "/mcp", "/mcp/"}
+
 
 class KeycloakAuthMiddleware:
     """Rejects requests without a valid Keycloak access token.
 
-    Plain ASGI middleware (not BaseHTTPMiddleware) so the long-lived /mcp/sse
-    stream is passed through untouched. Verified claims are stored on the
-    request as request.state.token_claims for the tool access check.
+    Plain ASGI middleware (not BaseHTTPMiddleware) so MCP streaming responses are
+    passed through untouched. Verified claims are stored on the request as
+    request.state.token_claims for the tool access check.
     """
 
     def __init__(self, app, config: AuthConfig):
@@ -48,8 +51,8 @@ class KeycloakAuthMiddleware:
             await _send_error(send, 401, f"Invalid token: {e}")
             return
 
-        # One line per MCP connection (the SSE stream), not per message
-        if path == "/mcp/sse":
+        # One line per new MCP session (the first request carries no mcp-session-id), not per message
+        if path in MCP_PATHS and scope["method"] == "POST" and not _header(scope, b"mcp-session-id"):
             audit.info("LOGIN-CONNECT user=%s roles=%s", user_label(claims), user_roles(claims))
 
         scope.setdefault("state", {})["token_claims"] = claims
@@ -66,12 +69,17 @@ class KeycloakAuthMiddleware:
         )
 
 
-def _bearer_token(scope) -> str | None:
+def _header(scope, wanted: bytes) -> str | None:
     for name, value in scope["headers"]:
-        if name == b"authorization":
-            scheme, _, token = value.decode("latin-1").partition(" ")
-            if scheme.lower() == "bearer" and token:
-                return token
+        if name == wanted:
+            return value.decode("latin-1")
+    return None
+
+
+def _bearer_token(scope) -> str | None:
+    scheme, _, token = (_header(scope, b"authorization") or "").partition(" ")
+    if scheme.lower() == "bearer" and token:
+        return token
     return None
 
 

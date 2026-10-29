@@ -1,4 +1,4 @@
-"""Orbiter MCP Server — exposes tools, resources, and prompts via SSE."""
+"""Orbiter MCP Server — exposes tools, resources, and prompts via Streamable HTTP."""
 import os
 import uvicorn
 from pathlib import Path
@@ -135,13 +135,51 @@ except Exception as e:
 # ASGI APP WITH HTTP ROUTES
 # ============================================================================
 
-# Get MCP ASGI app (has /sse and /messages endpoints)
-mcp_app = mcp.sse_app()
+# Build the MCP Streamable HTTP ASGI app.
+# The MCP SDK rejects any Host header it doesn't list (HTTP 421), so the public
+# hostname behind the NGINX ingress must be allowed here, alongside localhost
+# for port-forward and local testing.
+from contextlib import asynccontextmanager
+from starlette.routing import Route
+from mcp.server.transport_security import TransportSecuritySettings
+
+PUBLIC_HOST = "orbiter-mcp.duckdns.org"
+mcp_app = mcp.streamable_http_app(
+    streamable_http_path="/mcp-http",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        # Include BOTH bare host and host:* forms — some clients (e.g. the relay)
+        # send a Host header with no port (e.g. "localhost"), which "localhost:*"
+        # alone does not match and would 421.
+        allowed_hosts=[
+            PUBLIC_HOST, f"{PUBLIC_HOST}:*",
+            "localhost", "localhost:*",
+            "127.0.0.1", "127.0.0.1:*",
+            "[::1]", "[::1]:*",
+        ],
+        allowed_origins=[
+            f"https://{PUBLIC_HOST}",
+            "http://localhost", "http://localhost:*",
+            "http://127.0.0.1", "http://127.0.0.1:*",
+            "http://[::1]", "http://[::1]:*",
+        ],
+    ),
+)
+# Path-agnostic ASGI handler (keys on HTTP method + mcp-session-id header, not URL path).
+_mcp_handler = mcp_app.router.routes[0].app
+
+# The StreamableHTTP session manager must run for the whole app lifetime, or
+# requests fail with "session manager not initialized". Wire it via lifespan so
+# it works both under `uvicorn mcp_server.server:app` (Docker/AKS) and `python server.py`.
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with mcp.session_manager.run():
+        yield
 
 # Create FastAPI wrapper to include HTTP API routes
 from api.routes import router
 
-app = FastAPI(title="Orbiter MCP Server")
+app = FastAPI(title="Orbiter MCP Server", lifespan=lifespan)
 
 # Add CORS middleware
 app.add_middleware(
@@ -163,8 +201,12 @@ app.include_router(router)
 def health():
     return {"status": "healthy"}
 
-# Mount MCP routes at /mcp subpath
-app.mount("/mcp", mcp_app)
+# Register the MCP Streamable HTTP handler at every path variant so NO client
+# hits a redirect, whether or not it uses a trailing slash:
+#   /mcp-http  /mcp-http/   -> public endpoint (matches the Azure URL)
+#   /mcp       /mcp/        -> back-compat for clients pointed at the old path
+for _mcp_path in ("/mcp-http", "/mcp-http/", "/mcp", "/mcp/"):
+    app.router.routes.append(Route(_mcp_path, endpoint=_mcp_handler))
 
 # Debug: list all registered tools
 print("\n[MCP] All registered tools:")
@@ -178,8 +220,7 @@ if __name__ == "__main__":
     host = os.getenv("MCP_HOST", "0.0.0.0")
     port = int(os.getenv("MCP_PORT", "8001"))
     print(f"\nStarting Orbiter MCP server on http://{host}:{port}")
-    print("  MCP SSE endpoint:      GET  /mcp/sse")
-    print("  MCP Messages endpoint: POST /mcp/messages")
+    print("  MCP Streamable HTTP endpoint: POST /mcp-http/  (also /mcp, /mcp/, /mcp-http)")
     print("  HTTP API routes:")
     print("    Checkpoints: POST /api/checkpoints/list, /api/checkpoints/latest, /api/checkpoints/get")
     print("    Notifications: POST /api/notifications/list, /api/notifications/mark_read, /api/notifications/dismiss, /api/notifications/unread_count")

@@ -92,7 +92,7 @@ python check_tool_access.py support.user --call call_oms_api
 
 ## Other clients (apps, Postman, Azure AI Foundry)
 
-They connect straight to the MCP server (`/mcp/sse`) with `Authorization: Bearer <token>` and get
+They connect straight to the MCP server (Streamable HTTP, `/mcp-http/`) with `Authorization: Bearer <token>` and get
 their role's tools. No agent service needed.
 
 All of them use the one login client `orbiter-app` and its secret:
@@ -164,3 +164,16 @@ The secrets in `realm-orbiter.json` and `.env` are for local development only.
   (`https://<frontend>/api/auth/callback`) and set `APP_URL` to it.
 - `KEYCLOAK_URL` must be the same address for all apps, because tokens are checked against exactly that URL.
 - Optional: connect Microsoft Entra ID under *Identity providers*; roles keep working the same way.
+
+## UiPath Maestro (`/api/validate`) and other HTTP callers
+
+Every MCP server route except `/health` needs a token, including `/api/validate`. A caller with no
+person (UiPath Maestro, the UiPath relay) gets one from `orbiter-app` and sends it as
+`Authorization: Bearer <token>`:
+
+```
+POST https://<keycloak>/realms/orbiter/protocol/openid-connect/token
+grant_type=client_credentials&client_id=orbiter-app&client_secret=<orbiter-app secret>
+```
+
+Tokens last 5 minutes; fetch a new one per run (or when a call returns 401).
