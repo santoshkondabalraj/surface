@@ -154,18 +154,18 @@
       "directAccessGrantsEnabled": false
     },
     {
-      "clientId": "orbiter-frontend",
-      "name": "Orbiter frontend",
-      "description": "The website people log in through.",
+      "clientId": "orbiter-app",
+      "name": "Orbiter app login",
+      "description": "The one login client for every client: website, Azure AI Foundry, Postman, scripts and apps. People log in as themselves; an app with no person uses client_credentials (service account role: product_manager).",
       "enabled": true,
       "protocol": "openid-connect",
       "publicClient": false,
       "clientAuthenticatorType": "client-secret",
-      "secret": "orbiter-frontend-dev-secret",
+      "secret": "orbiter-app-dev-secret",
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
-      "directAccessGrantsEnabled": false,
-      "serviceAccountsEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
       "rootUrl": "http://localhost:3000",
       "redirectUris": [
         "http://localhost:3000/api/auth/callback"
@@ -174,59 +174,8 @@
         "http://localhost:3000"
       ],
       "attributes": {
-        "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:3000/*"
       },
-      "protocolMappers": [
-        {
-          "name": "orbiter-mcp-audience",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-audience-mapper",
-          "config": {
-            "included.client.audience": "orbiter-mcp",
-            "access.token.claim": "true",
-            "id.token.claim": "false"
-          }
-        }
-      ]
-    },
-    {
-      "clientId": "team-x-app",
-      "name": "Example app (no person)",
-      "description": "An app that logs in as itself with client_credentials. Copy this for each app; give each its own secret.",
-      "enabled": true,
-      "protocol": "openid-connect",
-      "publicClient": false,
-      "clientAuthenticatorType": "client-secret",
-      "secret": "team-x-app-dev-secret",
-      "serviceAccountsEnabled": true,
-      "standardFlowEnabled": false,
-      "implicitFlowEnabled": false,
-      "directAccessGrantsEnabled": false,
-      "protocolMappers": [
-        {
-          "name": "orbiter-mcp-audience",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-audience-mapper",
-          "config": {
-            "included.client.audience": "orbiter-mcp",
-            "access.token.claim": "true",
-            "id.token.claim": "false"
-          }
-        }
-      ]
-    },
-    {
-      "clientId": "orbiter-test-cli",
-      "name": "TEST ONLY - username/password login",
-      "description": "Lets Postman and test scripts log in people with username/password. Delete this client in production.",
-      "enabled": true,
-      "protocol": "openid-connect",
-      "publicClient": true,
-      "standardFlowEnabled": false,
-      "implicitFlowEnabled": false,
-      "directAccessGrantsEnabled": true,
-      "serviceAccountsEnabled": false,
       "protocolMappers": [
         {
           "name": "orbiter-mcp-audience",
@@ -254,9 +203,9 @@
       }
     },
     {
-      "username": "service-account-team-x-app",
+      "username": "service-account-orbiter-app",
       "enabled": true,
-      "serviceAccountClientId": "team-x-app",
+      "serviceAccountClientId": "orbiter-app",
       "realmRoles": [
         "default-roles-orbiter",
         "product_manager"

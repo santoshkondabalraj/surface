@@ -87,7 +87,7 @@ In Keycloak, **Clients → orbiter-mcp → Roles** now lists `tool:*` and one `t
 Repeat for each job role. `tool:*` means every tool, including tools added later; give it only
 to administrators.
 
-## Part 6a: Users (people)
+## Part 6: Users (people)
 
 1. **Users → Create new user**: fill in **Username, Email, First name, Last name**
    (Keycloak 26 requires all of them), turn **Email verified ON** → **Create**
@@ -98,48 +98,36 @@ to administrators.
 If a token request returns `"Account is not fully set up"`, one of steps 1–3 is incomplete
 (usually a missing last name, unverified email, or a pending *Update Password*).
 
-## Part 6b: App clients (an app with no person)
+## Part 7: The login client for every client (`orbiter-app`)
 
-1. **Clients → Create client** → e.g. `team-x-app` → **Client authentication ON**,
-   **Service accounts roles** ticked, untick **Standard flow** → **Save**
-2. **Credentials** → copy the secret (*SECRET-2*). This goes to the team that owns the app.
-3. **Service accounts roles → Assign role** → filter by realm roles → e.g. `product_manager`
+One client for the website, Azure AI Foundry, Postman, scripts and apps. Only the MCP server
+uses `orbiter-mcp`.
 
-Keycloak creates a hidden user `service-account-team-x-app` for the app; logs show that name.
-Use one client per app. People should log in as themselves (Part 6a), not share an app client.
+1. **Clients → Create client** → Client ID `orbiter-app` → **Next**
+2. **Client authentication ON**, tick **Standard flow**, **Direct access grants** and
+   **Service accounts roles** → **Next**
+3. Login settings (for the website; add other clients' callback URLs to *Valid redirect URIs* later):
+   - Root URL `http://localhost:3000`
+   - Valid redirect URIs `http://localhost:3000/api/auth/callback`
+   - Valid post logout redirect URIs `http://localhost:3000/*`
+   - Web origins `http://localhost:3000`
 
-## Part 7: Audience mapper (every client that requests tokens)
+   → **Save**
+4. **Credentials** → copy the **Client secret** (*SECRET-2*). This is the secret every client uses
+   (`KEYCLOAK_CLIENT_SECRET` in `frontend/.env`).
+5. **Audience mapper**: the MCP server only accepts tokens meant for `orbiter-mcp`.
+   **Client scopes** → `orbiter-app-dedicated` → **Configure a new mapper** → **Audience**:
+   - Name `orbiter-mcp-audience`
+   - Included Client Audience `orbiter-mcp`
+   - **Add to access token ON** → **Save**
+6. **Service accounts roles → Assign role** → filter by realm roles → `product_manager`.
+   This is the role an app gets when it logs in with no person (`client_credentials`).
 
-The MCP server only accepts tokens meant for `orbiter-mcp`. On each client that gets tokens
-(`team-x-app`, `test-cli`):
-
-**Client scopes** → `<client>-dedicated` → **Configure a new mapper** → **Audience**:
-- Name `orbiter-mcp-audience`
-- Included Client Audience `orbiter-mcp`
-- **Add to access token ON** → **Save**
-
-## Part 8: A test client for people (Postman only)
-
-People log in through a client. For Postman, create one that accepts username + password:
-
-**Clients → Create client** → `test-cli` → **Client authentication OFF**,
-**Direct access grants** ticked, untick **Standard flow** → **Save**, then add the audience
-mapper (Part 7).
-
-Alternative: tick **Direct access grants** on `team-x-app` and send its `client_secret` with the
-username and password. Untick it again after testing.
-
-Delete test clients before production.
-
-## Part 8b: Website login client (only if you run the website)
-
-1. **Clients → Create client** → `orbiter-frontend` → **Client authentication ON**,
-   **Standard flow** ticked, **Direct access grants** unticked → **Next**
-2. Root URL `http://localhost:3000`, Valid redirect URIs `http://localhost:3000/api/auth/callback`,
-   Valid post logout redirect URIs `http://localhost:3000/*`, Web origins `http://localhost:3000` → **Save**
-3. **Advanced** tab → **Proof Key for Code Exchange Code Challenge Method** = `S256` → **Save**
-4. **Credentials** → copy the secret into `KEYCLOAK_CLIENT_SECRET` in `frontend/.env`
-5. Add the audience mapper (Part 7)
+| Setting | Used for |
+|---|---|
+| Standard flow | Browser login: website, Azure AI Foundry |
+| Direct access grants | Username + password: Postman, `check_tool_access.py`. Turn off when not needed |
+| Service accounts roles | An app with no person (`client_credentials`) |
 
 ---
 
@@ -153,8 +141,9 @@ Authorization **No Auth**, Body `x-www-form-urlencoded`:
 | As a person | As an app |
 |---|---|
 | `grant_type` = `password` | `grant_type` = `client_credentials` |
-| `client_id` = `test-cli` | `client_id` = `team-x-app` |
-| `username`, `password` | `client_secret` = *SECRET-2* |
+| `client_id` = `orbiter-app` | `client_id` = `orbiter-app` |
+| `client_secret` = *SECRET-2* | `client_secret` = *SECRET-2* |
+| `username`, `password` | |
 
 Copy `access_token`. It is valid for 5 minutes.
 
@@ -198,7 +187,7 @@ to the prompt.
 |---|---|
 | No token, or an expired token | `REJECTED` |
 | Token from a different Keycloak | `REJECTED` (wrong issuer) |
-| Client without the audience mapper | `REJECTED` (wrong audience) |
+| Audience mapper removed from `orbiter-app` | `REJECTED` (wrong audience) |
 | Wrong client secret | Keycloak returns `unauthorized_client` |
 | Ask for live data with a role that has no SQL / OMS API tool | Claude says right away that the access does not include it |
 | Remove a tool from the role, get a new token, reconnect | One tool fewer |
@@ -212,8 +201,8 @@ No code change or restart is needed for roles, users or apps.
 | To | Do |
 |---|---|
 | Add a role | Realm roles → create → add `tool:` roles |
-| Add a person | Users → create (Part 6a) → assign a role |
-| Add an app | Clients → create (Part 6b) + audience mapper (Part 7) |
+| Add a person | Users → create (Part 6) → assign a role |
+| Add a client (app, Foundry, ...) | Give it the `orbiter-app` ID and secret; for browser login add its callback URL to *Valid redirect URIs* |
 | Add a tool (code) | Deploy and restart the MCP server, which creates `tool:<name>`. Add it to the roles that should have it; until then nobody can use it. |
 
 Changes apply from the user's next token (at most 5 minutes later).
@@ -223,4 +212,4 @@ Changes apply from the user's next token (at most 5 minutes later).
 - Restart the MCP server and agent service in new windows without the overrides, so they use
   the Keycloak in `frontend/.env` again.
 - Stop the test Keycloak: `podman stop keycloak-manual`
-- Before production: delete test clients and turn off **Direct access grants** on app clients.
+- Before production: delete test users and turn off **Direct access grants** on `orbiter-app` if nobody needs it.

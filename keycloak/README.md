@@ -55,12 +55,16 @@ container is removed. Put permanent changes in `realm-orbiter.json`.
 
 ### What the realm file contains
 
+Two clients: one for the MCP server, one shared login client for everything else.
+
 | Client | Purpose | Dev secret |
 |---|---|---|
-| `orbiter-mcp` | The MCP server; holds the `tool:` roles; its service account creates roles for new tools | `orbiter-mcp-dev-secret` |
-| `orbiter-frontend` | Website login | `orbiter-frontend-dev-secret` |
-| `team-x-app` | Example app logging in as itself (`client_credentials`), role `product_manager` | `team-x-app-dev-secret` |
-| `orbiter-test-cli` | **Test only**: username/password login for Postman and scripts | none (public) |
+| `orbiter-mcp` | The MCP server only; holds the `tool:` roles; its service account creates roles for new tools. **Never share its secret** (it can change Keycloak clients) | `orbiter-mcp-dev-secret` |
+| `orbiter-app` | **The one login client for every client**: website, Azure AI Foundry, Postman, scripts, apps. People log in as themselves (browser login or username/password); an app with no person uses `client_credentials` and gets the `product_manager` role | `orbiter-app-dev-secret` |
+
+`orbiter-app` settings: Standard flow ON (browser login), Direct access grants ON (username/password for
+Postman and scripts; turn off when not needed), Service accounts ON, audience mapper `orbiter-mcp`.
+Add each client's login callback URL to its *Valid redirect URIs* (website: `<site>/api/auth/callback`).
 
 ### Test users (password = username)
 
@@ -75,8 +79,9 @@ Keycloak admin console: http://localhost:9494 (your admin user).
 
 ### Check access without the UI
 
-`mcp_server/check_tool_access.py` logs in as a test user (through the **test-only** client
-`orbiter-test-cli`) and calls tools directly, so denials show up in `mcp_server/logs/auth.log`:
+`mcp_server/check_tool_access.py` logs in as a test user (through `orbiter-app`, using
+`KEYCLOAK_CLIENT_ID` / `KEYCLOAK_CLIENT_SECRET`) and calls tools directly, so denials show up in
+`mcp_server/logs/auth.log`:
 
 ```
 cd mcp_server
@@ -90,13 +95,15 @@ python check_tool_access.py support.user --call call_oms_api
 They connect straight to the MCP server (`/mcp/sse`) with `Authorization: Bearer <token>` and get
 their role's tools. No agent service needed.
 
-- **App with no person**: its own client with *Client authentication* ON and *Service accounts roles*,
-  a realm role on its service account, and the `orbiter-mcp` audience mapper. It gets a token with
-  `grant_type=client_credentials`. Example: `team-x-app`.
-- **Tool used by people** (e.g. Azure AI Foundry): its own client with *Standard flow* ON and the tool's
-  redirect URL, plus the audience mapper. Each person logs in with their own Keycloak user.
+All of them use the one login client `orbiter-app` and its secret:
 
-Never give the `orbiter-mcp` secret to another team; each app gets its own client and secret.
+- **Tool used by people** (e.g. Azure AI Foundry): browser login (authorization code). Add the tool's
+  redirect URL to `orbiter-app` *Valid redirect URIs*. Each person logs in with their own Keycloak user.
+- **App with no person**: `grant_type=client_credentials`; gets the role on the `orbiter-app` service
+  account (`product_manager`).
+- **Postman / scripts**: `grant_type=password` with `client_id=orbiter-app`, `client_secret`, username, password.
+
+Never give the `orbiter-mcp` secret to anyone; it stays with the MCP server.
 
 ## Logs
 
@@ -137,7 +144,7 @@ Never do this on a shared or deployed environment.
 | `APP_URL` | frontend | Public URL of the frontend (Keycloak redirects back here) |
 | `AUTH_SECRET` | frontend | Encrypts the login cookie; long random string |
 | `KEYCLOAK_URL`, `KEYCLOAK_REALM` | all | Keycloak address and realm |
-| `KEYCLOAK_CLIENT_ID`, `KEYCLOAK_CLIENT_SECRET` | frontend | Login client `orbiter-frontend` |
+| `KEYCLOAK_CLIENT_ID`, `KEYCLOAK_CLIENT_SECRET` | frontend, `check_tool_access.py` | Login client `orbiter-app` |
 | `KEYCLOAK_RESOURCE_CLIENT`, `KEYCLOAK_RESOURCE_CLIENT_SECRET` | MCP server, agent | Client `orbiter-mcp` holding the permissions; the secret lets the server register new tools and read the tool list |
 | `MCP_SERVER_URL` | frontend, agent | MCP server address |
 | `AGENT_SERVICE_URL` | frontend | Agent service address |
@@ -147,12 +154,13 @@ The secrets in `realm-orbiter.json` and `.env` are for local development only.
 
 ## Before deploying (AKS)
 
-- Delete the test-only client `orbiter-test-cli` and the `test_limited` role / `test.user`.
+- Delete the `test_limited` role and the test users; turn off *Direct access grants* on `orbiter-app`
+  when Postman/script logins are no longer needed.
 - Run Keycloak with PostgreSQL (or, for testing only, one pod with a disk at `/opt/keycloak/data`)
   and HTTPS, and create new client secrets.
 - Deploy the agent service (`python agent_server.py`) next to the MCP server, with the settings above
   (secrets in Kubernetes Secrets).
-- Add the deployed frontend URL to the `orbiter-frontend` client's *Valid redirect URIs*
+- Add the deployed frontend URL to the `orbiter-app` client's *Valid redirect URIs*
   (`https://<frontend>/api/auth/callback`) and set `APP_URL` to it.
 - `KEYCLOAK_URL` must be the same address for all apps, because tokens are checked against exactly that URL.
 - Optional: connect Microsoft Entra ID under *Identity providers*; roles keep working the same way.

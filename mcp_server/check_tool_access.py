@@ -1,6 +1,7 @@
 """Check tool access for a test user directly against the MCP server (bypassing the chat).
 
-Logs in through the TEST ONLY Keycloak client "orbiter-test-cli", lists the tools the user
+Logs in with username/password through the shared login client (KEYCLOAK_CLIENT_ID /
+KEYCLOAK_CLIENT_SECRET, normally "orbiter-app"; needs Direct access grants ON), lists the tools the user
 can see, then calls each tool given with --call. Results also appear in logs/auth.log
 (TOOLS-LISTED, TOOL-ALLOWED / TOOL-DONE, TOOL-DENIED, OMS-API-DENIED).
 
@@ -38,7 +39,13 @@ def get_token(username: str, password: str) -> str:
     issuer = f"{os.environ['KEYCLOAK_URL'].rstrip('/')}/realms/{os.environ['KEYCLOAK_REALM']}"
     response = httpx.post(
         f"{issuer}/protocol/openid-connect/token",
-        data={"grant_type": "password", "client_id": "orbiter-test-cli", "username": username, "password": password},
+        data={
+            "grant_type": "password",
+            "client_id": os.getenv("KEYCLOAK_CLIENT_ID", "orbiter-app"),
+            "client_secret": os.getenv("KEYCLOAK_CLIENT_SECRET", ""),
+            "username": username,
+            "password": password,
+        },
         timeout=15,
     )
     if response.status_code != 200:

@@ -1,4 +1,4 @@
-// Keycloak (OpenID Connect) endpoints and token requests for the orbiter-frontend client.
+// Keycloak (OpenID Connect) endpoints and token requests for the shared login client (orbiter-app).
 
 export interface TokenResponse {
   access_token: string;
