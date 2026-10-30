@@ -24,3 +24,4 @@ truststore>=0.10.5
 
 # Golden-set output validator (uipath.eval evaluators)
 uipath>=2.14.0,<3  # pin: eval module API verified on 2.14.x
+websockets>=15.0.1,<16  # uipath (pysignalr) needs <16; without this pip cannot resolve google-genai/langsmith
