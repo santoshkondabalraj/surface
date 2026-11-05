@@ -124,7 +124,8 @@ spec:
 
       containers:
         - name: mcp-server
-          image: orbitermcpacr8375.azurecr.io/orbiter-mcp:latest
+          # A new tag per build (the pipeline replaces it); "before-auth" is the rollback image
+          image: orbitermcpacr8375.azurecr.io/orbiter-mcp:keycloak-auth-1
           imagePullPolicy: Always
 
           # Port configuration
@@ -133,11 +134,11 @@ spec:
               containerPort: 8001
               protocol: TCP
 
-          # All variables from .env, loaded from the orbiter-secrets Secret.
+          # All variables from .env, loaded from the orbiter-secrets-auth Secret.
           # Explicit env entries below take precedence over these.
           envFrom:
             - secretRef:
-                name: orbiter-secrets
+                name: orbiter-secrets-auth
 
           # Environment variables
           env:
@@ -161,6 +162,10 @@ spec:
             # SQLite file on the persistent data volume (single replica only)
             - name: DATABASE_URL
               value: "sqlite:////app/data/tastemaker.db"
+
+            # Keycloak token and tool-role checks; "false" turns them off (rollback only)
+            - name: AUTH_ENABLED
+              value: "true"
 
           # Volume mounts
           volumeMounts:
@@ -257,15 +262,15 @@ spec:
   sessionAffinity: None
 
 # ============================================================================
-# SECRET: orbiter-secrets (NOT in this file)
+# SECRET: orbiter-secrets-auth (NOT in this file)
 # ============================================================================
 # Created from the local .env so the secret values never go into this YAML.
 # Run once the namespace exists (after `kubectl apply` of the namespace):
 #
-#   kubectl create secret generic orbiter-secrets --from-env-file=.env -n orbiter
+#   kubectl create secret generic orbiter-secrets-auth --from-env-file=.env -n orbiter
 #
 # To update it after editing .env, delete and recreate it:
 #
-#   kubectl delete secret orbiter-secrets -n orbiter
-#   kubectl create secret generic orbiter-secrets --from-env-file=.env -n orbiter
+#   kubectl delete secret orbiter-secrets-auth -n orbiter
+#   kubectl create secret generic orbiter-secrets-auth --from-env-file=.env -n orbiter
 #   kubectl rollout restart deployment/orbiter-mcp-server -n orbiter
