@@ -1,5 +1,11 @@
 """System prompts, moved unchanged from the frontend routes, plus the access and page sections."""
+from pathlib import Path
+
 from agent.pages import Page
+
+# How to call route_return_or_order and explain its result. Kept with the feature so the
+# same file can be handed to other clients (Foundry, UiPath) for their own prompts.
+_ROUTE_RETURN_OR_ORDER_PROMPT = Path(__file__).parent.parent / "features" / "return_routing" / "route_return_or_order_prompt.md"
 
 # From frontend/src/app/api/chat/route.ts (BASE_SYSTEM_PROMPT), unchanged
 CHAT_SYSTEM_PROMPT = (
@@ -115,6 +121,10 @@ CHAT_SYSTEM_PROMPT = (
     "  - Use when: Implementation guidance is more important than speed\n"
 )
 
+# Return routing feature: added only when its guide is present
+if _ROUTE_RETURN_OR_ORDER_PROMPT.exists():
+    CHAT_SYSTEM_PROMPT += "\n" + _ROUTE_RETURN_OR_ORDER_PROMPT.read_text(encoding="utf-8")
+
 
 def _tool_list(tools: dict[str, str]) -> str:
     return "\n".join(f"- {name}: {description}" for name, description in tools.items()) or "- none"
@@ -153,7 +163,8 @@ def page_prompt(page: Page) -> str:
 The user is asking from the **{page.title}** page of the Orbiter website.
 This page is for: {page.purpose}
 Keep answers focused on this purpose. This page covers inventory only; for order or fulfilment
-questions, say this page covers inventory.
+questions, say this page covers inventory. Exception: return, exchange and ship-from-store
+routing questions (route_return_or_order) are answered here as normal, without that note.
 """
 
 

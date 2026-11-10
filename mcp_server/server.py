@@ -76,6 +76,9 @@ from tools.ue_schemas import register_ue_schemas_tool
 from tools.event_templates import register_event_templates_tool
 from tools.sterling_framework_guide import register_sterling_framework_guide
 
+# Feature modules (self-contained; see features/)
+from features.return_routing import register_return_routing
+
 # Prompts
 from prompts.sterling_sf_prompts import register_sterling_sf_prompts
 from prompts.oms_prompts import register_oms_prompts
@@ -107,6 +110,10 @@ register_api_schema_tools(mcp)
 register_ue_schemas_tool(mcp)
 register_event_templates_tool(mcp)
 register_sterling_framework_guide(mcp)
+
+# Return routing feature; set FEATURE_RETURN_ROUTING=false to switch it off
+if os.getenv("FEATURE_RETURN_ROUTING", "true").lower() == "true":
+    register_return_routing(mcp)
 
 # Register prompts
 register_sterling_sf_prompts(mcp)

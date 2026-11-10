@@ -10,6 +10,7 @@ from typing import AsyncIterator
 
 from anthropic import AsyncAnthropic
 
+from agent import turn_memory
 from agent.mcp_session import anthropic_tools, cached_history, mcp_session
 from agent.tool_results import format_for_agent, mcp_result_payload, structure_tool_result
 from agent.tracing import Trace, now, usage_outputs
@@ -34,10 +35,15 @@ async def run_chat(
     token: str | None,
     system_prompts: list[str],
     trace: Trace,
+    user: str = "-",
 ) -> AsyncIterator[dict]:
-    """system_prompts: the first is cached (the large shared prompt), the rest are per-request additions."""
+    """system_prompts: the first is cached (the large shared prompt), the rest are per-request additions.
+
+    user: whose conversation this is; earlier answers' tool calls are remembered per user.
+    """
     client = AsyncAnthropic()
     started = time.monotonic()
+    streamed_text = []  # every text piece sent to the UI: the answer as the website stores it
 
     async with mcp_session(token) as mcp:
         tools = anthropic_tools((await mcp.list_tools()).tools)
@@ -45,7 +51,8 @@ async def run_chat(
         yield {"type": "tools_available", "tools": [t["name"] for t in tools]}
         system =[{"type": "text", "text": system_prompts[0], "cache_control": {"type": "ephemeral"}}]
         system += [{"type": "text", "text": text} for text in system_prompts[1:]]
-        conversation = cached_history(messages)
+        conversation = cached_history(turn_memory.restore(user, messages))
+        turn_start = len(conversation)
         total_output_tokens = 0
 
         for iteration in range(1, MAX_ITERATIONS + 1):
@@ -55,7 +62,9 @@ async def run_chat(
                 yield {"type": "message_stop"}
                 return
             if elapsed > REQUEST_TIMEOUT_SECONDS * 0.8 and iteration % 5 == 0:
-                yield {"type": "text_delta", "delta": "\n⏱️ Approaching timeout (4+ minutes elapsed). Wrapping up...\n"}
+                notice = "\n⏱️ Approaching timeout (4+ minutes elapsed). Wrapping up...\n"
+                streamed_text.append(notice)
+                yield {"type": "text_delta", "delta": notice}
             if total_output_tokens > MAX_TOTAL_OUTPUT_TOKENS:
                 yield {"type": "text_delta",
                        "delta": "\n\n> ⚠️ **Response too long** — exceeded token limits. The query may be generating excessive output."}
@@ -74,6 +83,7 @@ async def run_chat(
                         yield {"type": "tool_start", "toolCallId": event.content_block.id,
                                "toolName": event.content_block.name, "input": {}}
                     elif event.type == "content_block_delta" and event.delta.type == "text_delta":
+                        streamed_text.append(event.delta.text)
                         yield {"type": "text_delta", "delta": event.delta.text}
                 final = await stream.get_final_message()
 
@@ -101,7 +111,10 @@ async def run_chat(
                     yield {"type": "text_delta",
                            "delta": f"\n\n> ⚠️ **Stuck in loop** — agent isn't making progress after {iteration} iterations. "
                                     "Try rephrasing your question."}
-                # Natural end: the agent gave its final answer
+                # Natural end: the agent gave its final answer. Remember the tool calls behind it
+                # so the next question in this conversation still has them.
+                final_message = {"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in final.content]}
+                turn_memory.remember(user, "".join(streamed_text), [*conversation[turn_start:], final_message])
                 yield {"type": "message_stop"}
                 return
 

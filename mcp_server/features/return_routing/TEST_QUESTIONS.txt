@@ -1,0 +1,200 @@
+RETURN ROUTING - TEST QUESTIONS
+==============================
+
+HOW IT WORKS (SIMPLE)
+---------------------
+One MCP tool, route_return_or_order, answers two questions:
+
+  INBOUND  - a customer returns an item: which store should get it?
+  OUTBOUND - an item must be shipped:    which store should send it?
+  An exchange does both (return one size, ship another).
+
+Flow:
+  User question -> AI assistant -> tool route_return_or_order
+     -> orchestrator: looks up the order, item and customer (orders.csv, customers.csv)
+        -> INBOUND  (inbound.py)  for a return
+        -> OUTBOUND (outbound.py) for an order
+     -> result with every store's numbers -> AI explains it in plain words
+
+Key idea: "days of stock" = how long a store's shelf lasts
+  = stock on hand / sales per day   (sales per week comes from the TimesFM forecast)
+  e.g. 12 shirts, sells about 4 a day -> lasts about 3 days
+
+INBOUND - where a returned item goes
+  1. Skip stores that can't take it:  don't accept returns, or a restock arrives within 7 days.
+  2. Skip stores that don't need it:  already have 14+ days of stock, or sell under 2 a week.
+  3. Of the rest, pick the store that sells the most and will run out soonest:
+       score = 0.6 x (its sales / top store's sales) + 0.4 x (how far below 14 days it is)
+  4. No store left (or the item is damaged) -> WAREHOUSE.
+
+OUTBOUND - which store ships
+  1. Skip stores that can't ship it:  don't ship to customers, out of stock, no shipping
+     rate to the customer, or would keep under 3.5 days of stock after sending one.
+  2. Of the rest, pick the fastest delivery; if tied, the cheapest.
+  3. No store left -> WAREHOUSE.
+
+All numbers (14 days, 2 a week, 0.6/0.4, 3.5 days, 7 days) are in settings.yaml.
+How the AI should word the answer: route_return_or_order_prompt.md.
+
+
+Before testing: restart the MCP server and agent_server.py, then start a new chat for each block.
+Expected answers are from the current demo data (as_of_date 2026-11-05).
+Answers should use item names and customer names/cities - SKUs and ZIPs only if you ask.
+
+DEMO DATA AT A GLANCE
+  Stores:    Boston, New York, Phoenix   - accept returns and ship to customers
+             Philadelphia                - does NOT accept returns, does NOT ship
+  Items:     Blue T-shirt, Red Jeans, Black Hoodie (sizes S, M, L, XL)
+  Customers: Anna Lee (Exton, PA)   Ben Carter (Boston, MA)   Maria Lopez (Phoenix, AZ)
+             David Kim (New York, NY)   Sara Nolan (Anchorage, AK - no store ships there)
+  Orders:    10045  Anna   Blue T-shirt M
+             10046  Ben    Red Jeans L
+             10047  Maria  Black Hoodie S
+             10048  David  Red Jeans L
+             10049  Maria  Blue T-shirt S
+             10050  Sara   Black Hoodie M
+             10051  David  Black Hoodie L
+             10052  Anna   Black Hoodie M  +  Red Jeans M   (two items in one order)
+  Rules:     Return - store needs it (under 14 days of stock) AND sells 2+ a week;
+                      best score wins (0.6 demand + 0.4 need); none -> WAREHOUSE.
+             Ship   - store must keep 3.5+ days of stock after shipping;
+                      fastest wins, then cheapest; none -> WAREHOUSE.
+
+
+A. RETURNS
+----------
+
+R1. Anna is returning the T-shirt from order 10045. Which store should take it?
+    Expected: New York - its stock lasts only about 3.1 days and it sells about 27 a week.
+              Boston second (about 10.8 days). Phoenix skipped - already has about 19 days.
+              Philadelphia skipped - doesn't accept returns.
+    Checks:   Normal case.
+
+R2. Someone returned a pair of Red Jeans, size medium. Where should it go?
+    Expected: New York (about 4.3 days). Phoenix second (about 9.7 days).
+              Boston skipped - a restock is arriving soon.
+    Checks:   Item by name (no order); restock rule.
+
+R3. Maria wants to return the hoodie from order 10047.
+    Expected: WAREHOUSE - every store already has 16-22 days of stock (target is 14).
+    Checks:   Warehouse fallback.
+
+R4. David is sending back the hoodie from order 10051. Where should it go?
+    Expected: BOSTON (about 2.4 days left) beats New York (about 9.3 days), even though
+              New York sells more.
+    Checks:   The score weighs need too - the top seller doesn't always win.
+
+R5. Where should the jeans from order 10048 go?
+    Expected: BOSTON (about 11.8 days). New York skipped - already has about 15 days.
+    Checks:   Top seller skipped because it's full.
+
+R6. Maria is returning the T-shirt from order 10049.
+    Expected: PHOENIX (only about 5.8 days left). Boston and New York are already full.
+    Checks:   A small store wins when it's the one that needs it.
+
+R7. Anna wants to return something from order 10052.
+    Expected: Assistant asks which item - the Black Hoodie (M) or the Red Jeans (M).
+              Reply "the jeans" -> New York (about 4.3 days); Boston skipped (restock soon).
+    Checks:   Order with two items; follow-up answer in the same chat.
+
+R8. Where should a returned Red Jeans XL go?
+    Expected: BOSTON (about 12 days). New York skipped - restock arriving soon.
+    Checks:   Restock rule on the top seller.
+
+
+B. SHIPPING ORDERS
+------------------
+
+O1. David Kim wants a Blue T-shirt in medium. Which store should ship it?
+    Expected: Boston (2 days, $6). New York is closer (1 day) but skipped - it would be
+              left with about 2.9 days. Philadelphia doesn't ship.
+    Checks:   Customer by name; protecting a store from running short.
+
+O2. Ben Carter ordered a Black Hoodie, medium. Where should it ship from?
+    Expected: Boston (1 day, $4).
+    Checks:   Nearest store wins.
+
+O3. Maria needs a Black Hoodie in large. Which store ships it?
+    Expected: Phoenix (1 day, $4). Boston skipped (would be left with about 2 days).
+    Checks:   Partial name "Maria"; small store can ship.
+
+O4. Which store should ship a Black Hoodie XL to Maria Lopez?
+    Expected: NEW YORK (5 days, $12). Phoenix skipped - out of stock.
+              Boston also takes 5 days but costs $13, so New York wins on cost.
+    Checks:   Out-of-stock rule; same speed -> cheaper wins.
+
+O5. Anna Lee wants a Blue T-shirt in large. Which store?
+    Expected: Boston (2 days, $6, keeps about 7.8 days). New York skipped - would be left
+              with about 19 hours. Philadelphia is fastest and cheapest but doesn't ship.
+    Checks:   Two skip reasons side by side.
+
+O6. Sara Nolan wants a Black Hoodie in large.
+    Expected: WAREHOUSE - no store ships to Anchorage.
+    Checks:   Outbound fallback.
+
+
+C. EXCHANGES
+------------
+
+E1. Anna wants to swap the T-shirt from order 10045 for a large.
+    Expected: Return the M to New York. Ship the L from Boston (2 days, $6).
+              New York can't ship the L (about 19 hours left).
+
+E2. Ben wants to exchange his jeans (order 10046) for a medium.
+    Expected: Return the L to BOSTON (New York already full). Ship the M from Boston (1 day, $4).
+
+E3. Maria wants size M instead of the hoodie on order 10047.
+    Expected: Return goes to the WAREHOUSE. Ship the M from Phoenix (1 day, $4).
+
+E4. David's hoodie from order 10051 arrived damaged - he wants another large.
+    Expected: Return goes to the WAREHOUSE for inspection (damaged - not back to a store).
+              Ship the new L from NEW YORK (1 day, $4). Boston can't ship - it would be
+              left with about 2 days.
+    Checks:   Damaged item skips store scoring.
+
+E4b. David wants to swap the hoodie from order 10051 for another large - it doesn't fit right.
+    Expected: Return the L to BOSTON (about 2.4 days left). Ship the new L from NEW YORK (1 day, $4).
+    Checks:   Same order in good condition goes to a store - compare with E4.
+
+E5. Anna wants to swap the jeans on order 10052 for a large.
+    Expected: Return the M to New York. Ship the L from New York (1 day, $5).
+    Checks:   Picks the right item from a two-item order.
+
+E6. Sara wants to exchange her hoodie (order 10050) for a large.
+    Expected: Return the M to New York. Shipping goes to the WAREHOUSE - no store ships to Anchorage.
+
+
+D. NEGATIVE CASES
+-----------------
+
+N1. Where should the return for order 99999 go?
+    Expected: Order 99999 not found. No made-up answer.
+
+N2. A customer is returning a pair of socks, size M.
+    Expected: No item called socks; lists the items we have.
+
+N3. Anna wants to return the jeans from order 10045.
+    Expected: Order 10045 has no Red Jeans - it has a Blue T-shirt size M.
+
+N4. Ship a Blue T-shirt in large.   (no customer)
+    Expected: Asks who the customer is or for an order number.
+
+N5. Anna wants to exchange order 10045.   (no new size)
+    Expected: Asks which size she wants.
+
+N6. Ship a Blue T-shirt in XXL to Ben Carter.
+    Expected: No stock or forecast for Blue T-shirt size XXL.
+
+
+WATCH IN EVERY ANSWER
+---------------------
+- Item and customer names, not codes ("Red Jeans", "Anna Lee in Exton, PA").
+- No "I can't place/create orders in Sterling" notes unless you ask it to place one.
+- No "give me the order number to confirm" after a return answered by item name.
+- Exchanges: return and shipment explained in the same detail, every store listed under both.
+- Times in days or hours ("about 19 hours", "about 3.1 days"), never "0.3 weeks".
+- One short reason per store, including Philadelphia when it is skipped.
+- Scores only if you ask.
+- Follow-up like "why not New York?" answered from the earlier result without
+  retracting it (tests chat memory).
+- Ask "show every store's numbers" to check the full table yourself.

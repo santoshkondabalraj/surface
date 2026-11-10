@@ -1,0 +1,4321 @@
+date,store,sku,item_name,size,qty_sold
+2026-08-07,Boston,14203,Blue T-shirt,S,1
+2026-08-08,Boston,14203,Blue T-shirt,S,1
+2026-08-09,Boston,14203,Blue T-shirt,S,1
+2026-08-10,Boston,14203,Blue T-shirt,S,0
+2026-08-11,Boston,14203,Blue T-shirt,S,1
+2026-08-12,Boston,14203,Blue T-shirt,S,1
+2026-08-13,Boston,14203,Blue T-shirt,S,2
+2026-08-14,Boston,14203,Blue T-shirt,S,0
+2026-08-15,Boston,14203,Blue T-shirt,S,1
+2026-08-16,Boston,14203,Blue T-shirt,S,1
+2026-08-17,Boston,14203,Blue T-shirt,S,0
+2026-08-18,Boston,14203,Blue T-shirt,S,1
+2026-08-19,Boston,14203,Blue T-shirt,S,0
+2026-08-20,Boston,14203,Blue T-shirt,S,0
+2026-08-21,Boston,14203,Blue T-shirt,S,1
+2026-08-22,Boston,14203,Blue T-shirt,S,2
+2026-08-23,Boston,14203,Blue T-shirt,S,1
+2026-08-24,Boston,14203,Blue T-shirt,S,1
+2026-08-25,Boston,14203,Blue T-shirt,S,2
+2026-08-26,Boston,14203,Blue T-shirt,S,0
+2026-08-27,Boston,14203,Blue T-shirt,S,2
+2026-08-28,Boston,14203,Blue T-shirt,S,1
+2026-08-29,Boston,14203,Blue T-shirt,S,1
+2026-08-30,Boston,14203,Blue T-shirt,S,1
+2026-08-31,Boston,14203,Blue T-shirt,S,2
+2026-09-01,Boston,14203,Blue T-shirt,S,1
+2026-09-02,Boston,14203,Blue T-shirt,S,0
+2026-09-03,Boston,14203,Blue T-shirt,S,0
+2026-09-04,Boston,14203,Blue T-shirt,S,2
+2026-09-05,Boston,14203,Blue T-shirt,S,2
+2026-09-06,Boston,14203,Blue T-shirt,S,2
+2026-09-07,Boston,14203,Blue T-shirt,S,1
+2026-09-08,Boston,14203,Blue T-shirt,S,1
+2026-09-09,Boston,14203,Blue T-shirt,S,2
+2026-09-10,Boston,14203,Blue T-shirt,S,1
+2026-09-11,Boston,14203,Blue T-shirt,S,1
+2026-09-12,Boston,14203,Blue T-shirt,S,2
+2026-09-13,Boston,14203,Blue T-shirt,S,2
+2026-09-14,Boston,14203,Blue T-shirt,S,2
+2026-09-15,Boston,14203,Blue T-shirt,S,1
+2026-09-16,Boston,14203,Blue T-shirt,S,1
+2026-09-17,Boston,14203,Blue T-shirt,S,0
+2026-09-18,Boston,14203,Blue T-shirt,S,0
+2026-09-19,Boston,14203,Blue T-shirt,S,1
+2026-09-20,Boston,14203,Blue T-shirt,S,1
+2026-09-21,Boston,14203,Blue T-shirt,S,0
+2026-09-22,Boston,14203,Blue T-shirt,S,0
+2026-09-23,Boston,14203,Blue T-shirt,S,1
+2026-09-24,Boston,14203,Blue T-shirt,S,1
+2026-09-25,Boston,14203,Blue T-shirt,S,1
+2026-09-26,Boston,14203,Blue T-shirt,S,1
+2026-09-27,Boston,14203,Blue T-shirt,S,1
+2026-09-28,Boston,14203,Blue T-shirt,S,1
+2026-09-29,Boston,14203,Blue T-shirt,S,2
+2026-09-30,Boston,14203,Blue T-shirt,S,1
+2026-10-01,Boston,14203,Blue T-shirt,S,1
+2026-10-02,Boston,14203,Blue T-shirt,S,0
+2026-10-03,Boston,14203,Blue T-shirt,S,2
+2026-10-04,Boston,14203,Blue T-shirt,S,1
+2026-10-05,Boston,14203,Blue T-shirt,S,1
+2026-10-06,Boston,14203,Blue T-shirt,S,2
+2026-10-07,Boston,14203,Blue T-shirt,S,1
+2026-10-08,Boston,14203,Blue T-shirt,S,1
+2026-10-09,Boston,14203,Blue T-shirt,S,1
+2026-10-10,Boston,14203,Blue T-shirt,S,2
+2026-10-11,Boston,14203,Blue T-shirt,S,2
+2026-10-12,Boston,14203,Blue T-shirt,S,0
+2026-10-13,Boston,14203,Blue T-shirt,S,0
+2026-10-14,Boston,14203,Blue T-shirt,S,1
+2026-10-15,Boston,14203,Blue T-shirt,S,1
+2026-10-16,Boston,14203,Blue T-shirt,S,0
+2026-10-17,Boston,14203,Blue T-shirt,S,2
+2026-10-18,Boston,14203,Blue T-shirt,S,2
+2026-10-19,Boston,14203,Blue T-shirt,S,1
+2026-10-20,Boston,14203,Blue T-shirt,S,1
+2026-10-21,Boston,14203,Blue T-shirt,S,1
+2026-10-22,Boston,14203,Blue T-shirt,S,2
+2026-10-23,Boston,14203,Blue T-shirt,S,1
+2026-10-24,Boston,14203,Blue T-shirt,S,1
+2026-10-25,Boston,14203,Blue T-shirt,S,1
+2026-10-26,Boston,14203,Blue T-shirt,S,1
+2026-10-27,Boston,14203,Blue T-shirt,S,1
+2026-10-28,Boston,14203,Blue T-shirt,S,1
+2026-10-29,Boston,14203,Blue T-shirt,S,2
+2026-10-30,Boston,14203,Blue T-shirt,S,1
+2026-10-31,Boston,14203,Blue T-shirt,S,1
+2026-11-01,Boston,14203,Blue T-shirt,S,3
+2026-11-02,Boston,14203,Blue T-shirt,S,1
+2026-11-03,Boston,14203,Blue T-shirt,S,0
+2026-11-04,Boston,14203,Blue T-shirt,S,0
+2026-08-07,Boston,14203,Blue T-shirt,M,1
+2026-08-08,Boston,14203,Blue T-shirt,M,3
+2026-08-09,Boston,14203,Blue T-shirt,M,4
+2026-08-10,Boston,14203,Blue T-shirt,M,2
+2026-08-11,Boston,14203,Blue T-shirt,M,1
+2026-08-12,Boston,14203,Blue T-shirt,M,2
+2026-08-13,Boston,14203,Blue T-shirt,M,3
+2026-08-14,Boston,14203,Blue T-shirt,M,2
+2026-08-15,Boston,14203,Blue T-shirt,M,4
+2026-08-16,Boston,14203,Blue T-shirt,M,4
+2026-08-17,Boston,14203,Blue T-shirt,M,1
+2026-08-18,Boston,14203,Blue T-shirt,M,2
+2026-08-19,Boston,14203,Blue T-shirt,M,2
+2026-08-20,Boston,14203,Blue T-shirt,M,2
+2026-08-21,Boston,14203,Blue T-shirt,M,2
+2026-08-22,Boston,14203,Blue T-shirt,M,3
+2026-08-23,Boston,14203,Blue T-shirt,M,2
+2026-08-24,Boston,14203,Blue T-shirt,M,2
+2026-08-25,Boston,14203,Blue T-shirt,M,2
+2026-08-26,Boston,14203,Blue T-shirt,M,3
+2026-08-27,Boston,14203,Blue T-shirt,M,3
+2026-08-28,Boston,14203,Blue T-shirt,M,2
+2026-08-29,Boston,14203,Blue T-shirt,M,3
+2026-08-30,Boston,14203,Blue T-shirt,M,3
+2026-08-31,Boston,14203,Blue T-shirt,M,3
+2026-09-01,Boston,14203,Blue T-shirt,M,3
+2026-09-02,Boston,14203,Blue T-shirt,M,2
+2026-09-03,Boston,14203,Blue T-shirt,M,2
+2026-09-04,Boston,14203,Blue T-shirt,M,2
+2026-09-05,Boston,14203,Blue T-shirt,M,3
+2026-09-06,Boston,14203,Blue T-shirt,M,4
+2026-09-07,Boston,14203,Blue T-shirt,M,2
+2026-09-08,Boston,14203,Blue T-shirt,M,3
+2026-09-09,Boston,14203,Blue T-shirt,M,2
+2026-09-10,Boston,14203,Blue T-shirt,M,1
+2026-09-11,Boston,14203,Blue T-shirt,M,2
+2026-09-12,Boston,14203,Blue T-shirt,M,2
+2026-09-13,Boston,14203,Blue T-shirt,M,4
+2026-09-14,Boston,14203,Blue T-shirt,M,3
+2026-09-15,Boston,14203,Blue T-shirt,M,3
+2026-09-16,Boston,14203,Blue T-shirt,M,2
+2026-09-17,Boston,14203,Blue T-shirt,M,1
+2026-09-18,Boston,14203,Blue T-shirt,M,3
+2026-09-19,Boston,14203,Blue T-shirt,M,4
+2026-09-20,Boston,14203,Blue T-shirt,M,2
+2026-09-21,Boston,14203,Blue T-shirt,M,2
+2026-09-22,Boston,14203,Blue T-shirt,M,1
+2026-09-23,Boston,14203,Blue T-shirt,M,3
+2026-09-24,Boston,14203,Blue T-shirt,M,3
+2026-09-25,Boston,14203,Blue T-shirt,M,1
+2026-09-26,Boston,14203,Blue T-shirt,M,3
+2026-09-27,Boston,14203,Blue T-shirt,M,3
+2026-09-28,Boston,14203,Blue T-shirt,M,2
+2026-09-29,Boston,14203,Blue T-shirt,M,3
+2026-09-30,Boston,14203,Blue T-shirt,M,2
+2026-10-01,Boston,14203,Blue T-shirt,M,1
+2026-10-02,Boston,14203,Blue T-shirt,M,2
+2026-10-03,Boston,14203,Blue T-shirt,M,4
+2026-10-04,Boston,14203,Blue T-shirt,M,3
+2026-10-05,Boston,14203,Blue T-shirt,M,2
+2026-10-06,Boston,14203,Blue T-shirt,M,3
+2026-10-07,Boston,14203,Blue T-shirt,M,2
+2026-10-08,Boston,14203,Blue T-shirt,M,2
+2026-10-09,Boston,14203,Blue T-shirt,M,2
+2026-10-10,Boston,14203,Blue T-shirt,M,2
+2026-10-11,Boston,14203,Blue T-shirt,M,3
+2026-10-12,Boston,14203,Blue T-shirt,M,2
+2026-10-13,Boston,14203,Blue T-shirt,M,2
+2026-10-14,Boston,14203,Blue T-shirt,M,1
+2026-10-15,Boston,14203,Blue T-shirt,M,1
+2026-10-16,Boston,14203,Blue T-shirt,M,1
+2026-10-17,Boston,14203,Blue T-shirt,M,3
+2026-10-18,Boston,14203,Blue T-shirt,M,3
+2026-10-19,Boston,14203,Blue T-shirt,M,3
+2026-10-20,Boston,14203,Blue T-shirt,M,3
+2026-10-21,Boston,14203,Blue T-shirt,M,1
+2026-10-22,Boston,14203,Blue T-shirt,M,1
+2026-10-23,Boston,14203,Blue T-shirt,M,2
+2026-10-24,Boston,14203,Blue T-shirt,M,3
+2026-10-25,Boston,14203,Blue T-shirt,M,2
+2026-10-26,Boston,14203,Blue T-shirt,M,3
+2026-10-27,Boston,14203,Blue T-shirt,M,2
+2026-10-28,Boston,14203,Blue T-shirt,M,2
+2026-10-29,Boston,14203,Blue T-shirt,M,3
+2026-10-30,Boston,14203,Blue T-shirt,M,3
+2026-10-31,Boston,14203,Blue T-shirt,M,3
+2026-11-01,Boston,14203,Blue T-shirt,M,2
+2026-11-02,Boston,14203,Blue T-shirt,M,2
+2026-11-03,Boston,14203,Blue T-shirt,M,2
+2026-11-04,Boston,14203,Blue T-shirt,M,2
+2026-08-07,Boston,14203,Blue T-shirt,L,2
+2026-08-08,Boston,14203,Blue T-shirt,L,4
+2026-08-09,Boston,14203,Blue T-shirt,L,4
+2026-08-10,Boston,14203,Blue T-shirt,L,1
+2026-08-11,Boston,14203,Blue T-shirt,L,2
+2026-08-12,Boston,14203,Blue T-shirt,L,2
+2026-08-13,Boston,14203,Blue T-shirt,L,3
+2026-08-14,Boston,14203,Blue T-shirt,L,1
+2026-08-15,Boston,14203,Blue T-shirt,L,3
+2026-08-16,Boston,14203,Blue T-shirt,L,3
+2026-08-17,Boston,14203,Blue T-shirt,L,2
+2026-08-18,Boston,14203,Blue T-shirt,L,2
+2026-08-19,Boston,14203,Blue T-shirt,L,1
+2026-08-20,Boston,14203,Blue T-shirt,L,3
+2026-08-21,Boston,14203,Blue T-shirt,L,2
+2026-08-22,Boston,14203,Blue T-shirt,L,4
+2026-08-23,Boston,14203,Blue T-shirt,L,3
+2026-08-24,Boston,14203,Blue T-shirt,L,1
+2026-08-25,Boston,14203,Blue T-shirt,L,3
+2026-08-26,Boston,14203,Blue T-shirt,L,3
+2026-08-27,Boston,14203,Blue T-shirt,L,3
+2026-08-28,Boston,14203,Blue T-shirt,L,3
+2026-08-29,Boston,14203,Blue T-shirt,L,4
+2026-08-30,Boston,14203,Blue T-shirt,L,3
+2026-08-31,Boston,14203,Blue T-shirt,L,2
+2026-09-01,Boston,14203,Blue T-shirt,L,1
+2026-09-02,Boston,14203,Blue T-shirt,L,2
+2026-09-03,Boston,14203,Blue T-shirt,L,1
+2026-09-04,Boston,14203,Blue T-shirt,L,2
+2026-09-05,Boston,14203,Blue T-shirt,L,4
+2026-09-06,Boston,14203,Blue T-shirt,L,3
+2026-09-07,Boston,14203,Blue T-shirt,L,3
+2026-09-08,Boston,14203,Blue T-shirt,L,2
+2026-09-09,Boston,14203,Blue T-shirt,L,2
+2026-09-10,Boston,14203,Blue T-shirt,L,3
+2026-09-11,Boston,14203,Blue T-shirt,L,3
+2026-09-12,Boston,14203,Blue T-shirt,L,3
+2026-09-13,Boston,14203,Blue T-shirt,L,4
+2026-09-14,Boston,14203,Blue T-shirt,L,1
+2026-09-15,Boston,14203,Blue T-shirt,L,2
+2026-09-16,Boston,14203,Blue T-shirt,L,3
+2026-09-17,Boston,14203,Blue T-shirt,L,2
+2026-09-18,Boston,14203,Blue T-shirt,L,2
+2026-09-19,Boston,14203,Blue T-shirt,L,4
+2026-09-20,Boston,14203,Blue T-shirt,L,2
+2026-09-21,Boston,14203,Blue T-shirt,L,2
+2026-09-22,Boston,14203,Blue T-shirt,L,2
+2026-09-23,Boston,14203,Blue T-shirt,L,3
+2026-09-24,Boston,14203,Blue T-shirt,L,1
+2026-09-25,Boston,14203,Blue T-shirt,L,3
+2026-09-26,Boston,14203,Blue T-shirt,L,2
+2026-09-27,Boston,14203,Blue T-shirt,L,3
+2026-09-28,Boston,14203,Blue T-shirt,L,2
+2026-09-29,Boston,14203,Blue T-shirt,L,2
+2026-09-30,Boston,14203,Blue T-shirt,L,1
+2026-10-01,Boston,14203,Blue T-shirt,L,1
+2026-10-02,Boston,14203,Blue T-shirt,L,3
+2026-10-03,Boston,14203,Blue T-shirt,L,3
+2026-10-04,Boston,14203,Blue T-shirt,L,3
+2026-10-05,Boston,14203,Blue T-shirt,L,2
+2026-10-06,Boston,14203,Blue T-shirt,L,2
+2026-10-07,Boston,14203,Blue T-shirt,L,2
+2026-10-08,Boston,14203,Blue T-shirt,L,2
+2026-10-09,Boston,14203,Blue T-shirt,L,3
+2026-10-10,Boston,14203,Blue T-shirt,L,3
+2026-10-11,Boston,14203,Blue T-shirt,L,4
+2026-10-12,Boston,14203,Blue T-shirt,L,1
+2026-10-13,Boston,14203,Blue T-shirt,L,2
+2026-10-14,Boston,14203,Blue T-shirt,L,2
+2026-10-15,Boston,14203,Blue T-shirt,L,2
+2026-10-16,Boston,14203,Blue T-shirt,L,2
+2026-10-17,Boston,14203,Blue T-shirt,L,4
+2026-10-18,Boston,14203,Blue T-shirt,L,2
+2026-10-19,Boston,14203,Blue T-shirt,L,2
+2026-10-20,Boston,14203,Blue T-shirt,L,3
+2026-10-21,Boston,14203,Blue T-shirt,L,3
+2026-10-22,Boston,14203,Blue T-shirt,L,1
+2026-10-23,Boston,14203,Blue T-shirt,L,1
+2026-10-24,Boston,14203,Blue T-shirt,L,3
+2026-10-25,Boston,14203,Blue T-shirt,L,4
+2026-10-26,Boston,14203,Blue T-shirt,L,3
+2026-10-27,Boston,14203,Blue T-shirt,L,3
+2026-10-28,Boston,14203,Blue T-shirt,L,2
+2026-10-29,Boston,14203,Blue T-shirt,L,1
+2026-10-30,Boston,14203,Blue T-shirt,L,3
+2026-10-31,Boston,14203,Blue T-shirt,L,4
+2026-11-01,Boston,14203,Blue T-shirt,L,3
+2026-11-02,Boston,14203,Blue T-shirt,L,3
+2026-11-03,Boston,14203,Blue T-shirt,L,2
+2026-11-04,Boston,14203,Blue T-shirt,L,1
+2026-08-07,Boston,14203,Blue T-shirt,XL,2
+2026-08-08,Boston,14203,Blue T-shirt,XL,1
+2026-08-09,Boston,14203,Blue T-shirt,XL,2
+2026-08-10,Boston,14203,Blue T-shirt,XL,2
+2026-08-11,Boston,14203,Blue T-shirt,XL,0
+2026-08-12,Boston,14203,Blue T-shirt,XL,0
+2026-08-13,Boston,14203,Blue T-shirt,XL,0
+2026-08-14,Boston,14203,Blue T-shirt,XL,1
+2026-08-15,Boston,14203,Blue T-shirt,XL,1
+2026-08-16,Boston,14203,Blue T-shirt,XL,2
+2026-08-17,Boston,14203,Blue T-shirt,XL,1
+2026-08-18,Boston,14203,Blue T-shirt,XL,0
+2026-08-19,Boston,14203,Blue T-shirt,XL,1
+2026-08-20,Boston,14203,Blue T-shirt,XL,1
+2026-08-21,Boston,14203,Blue T-shirt,XL,1
+2026-08-22,Boston,14203,Blue T-shirt,XL,2
+2026-08-23,Boston,14203,Blue T-shirt,XL,2
+2026-08-24,Boston,14203,Blue T-shirt,XL,0
+2026-08-25,Boston,14203,Blue T-shirt,XL,1
+2026-08-26,Boston,14203,Blue T-shirt,XL,1
+2026-08-27,Boston,14203,Blue T-shirt,XL,0
+2026-08-28,Boston,14203,Blue T-shirt,XL,2
+2026-08-29,Boston,14203,Blue T-shirt,XL,2
+2026-08-30,Boston,14203,Blue T-shirt,XL,1
+2026-08-31,Boston,14203,Blue T-shirt,XL,1
+2026-09-01,Boston,14203,Blue T-shirt,XL,1
+2026-09-02,Boston,14203,Blue T-shirt,XL,1
+2026-09-03,Boston,14203,Blue T-shirt,XL,0
+2026-09-04,Boston,14203,Blue T-shirt,XL,0
+2026-09-05,Boston,14203,Blue T-shirt,XL,2
+2026-09-06,Boston,14203,Blue T-shirt,XL,2
+2026-09-07,Boston,14203,Blue T-shirt,XL,1
+2026-09-08,Boston,14203,Blue T-shirt,XL,2
+2026-09-09,Boston,14203,Blue T-shirt,XL,1
+2026-09-10,Boston,14203,Blue T-shirt,XL,0
+2026-09-11,Boston,14203,Blue T-shirt,XL,0
+2026-09-12,Boston,14203,Blue T-shirt,XL,1
+2026-09-13,Boston,14203,Blue T-shirt,XL,2
+2026-09-14,Boston,14203,Blue T-shirt,XL,2
+2026-09-15,Boston,14203,Blue T-shirt,XL,2
+2026-09-16,Boston,14203,Blue T-shirt,XL,2
+2026-09-17,Boston,14203,Blue T-shirt,XL,0
+2026-09-18,Boston,14203,Blue T-shirt,XL,0
+2026-09-19,Boston,14203,Blue T-shirt,XL,1
+2026-09-20,Boston,14203,Blue T-shirt,XL,2
+2026-09-21,Boston,14203,Blue T-shirt,XL,2
+2026-09-22,Boston,14203,Blue T-shirt,XL,1
+2026-09-23,Boston,14203,Blue T-shirt,XL,1
+2026-09-24,Boston,14203,Blue T-shirt,XL,0
+2026-09-25,Boston,14203,Blue T-shirt,XL,2
+2026-09-26,Boston,14203,Blue T-shirt,XL,2
+2026-09-27,Boston,14203,Blue T-shirt,XL,3
+2026-09-28,Boston,14203,Blue T-shirt,XL,2
+2026-09-29,Boston,14203,Blue T-shirt,XL,2
+2026-09-30,Boston,14203,Blue T-shirt,XL,0
+2026-10-01,Boston,14203,Blue T-shirt,XL,1
+2026-10-02,Boston,14203,Blue T-shirt,XL,1
+2026-10-03,Boston,14203,Blue T-shirt,XL,2
+2026-10-04,Boston,14203,Blue T-shirt,XL,2
+2026-10-05,Boston,14203,Blue T-shirt,XL,2
+2026-10-06,Boston,14203,Blue T-shirt,XL,2
+2026-10-07,Boston,14203,Blue T-shirt,XL,1
+2026-10-08,Boston,14203,Blue T-shirt,XL,2
+2026-10-09,Boston,14203,Blue T-shirt,XL,0
+2026-10-10,Boston,14203,Blue T-shirt,XL,2
+2026-10-11,Boston,14203,Blue T-shirt,XL,2
+2026-10-12,Boston,14203,Blue T-shirt,XL,0
+2026-10-13,Boston,14203,Blue T-shirt,XL,2
+2026-10-14,Boston,14203,Blue T-shirt,XL,1
+2026-10-15,Boston,14203,Blue T-shirt,XL,1
+2026-10-16,Boston,14203,Blue T-shirt,XL,2
+2026-10-17,Boston,14203,Blue T-shirt,XL,1
+2026-10-18,Boston,14203,Blue T-shirt,XL,1
+2026-10-19,Boston,14203,Blue T-shirt,XL,0
+2026-10-20,Boston,14203,Blue T-shirt,XL,1
+2026-10-21,Boston,14203,Blue T-shirt,XL,2
+2026-10-22,Boston,14203,Blue T-shirt,XL,2
+2026-10-23,Boston,14203,Blue T-shirt,XL,1
+2026-10-24,Boston,14203,Blue T-shirt,XL,2
+2026-10-25,Boston,14203,Blue T-shirt,XL,1
+2026-10-26,Boston,14203,Blue T-shirt,XL,2
+2026-10-27,Boston,14203,Blue T-shirt,XL,1
+2026-10-28,Boston,14203,Blue T-shirt,XL,2
+2026-10-29,Boston,14203,Blue T-shirt,XL,0
+2026-10-30,Boston,14203,Blue T-shirt,XL,2
+2026-10-31,Boston,14203,Blue T-shirt,XL,1
+2026-11-01,Boston,14203,Blue T-shirt,XL,3
+2026-11-02,Boston,14203,Blue T-shirt,XL,1
+2026-11-03,Boston,14203,Blue T-shirt,XL,0
+2026-11-04,Boston,14203,Blue T-shirt,XL,1
+2026-08-07,Boston,15500,Red Jeans,S,1
+2026-08-08,Boston,15500,Red Jeans,S,1
+2026-08-09,Boston,15500,Red Jeans,S,1
+2026-08-10,Boston,15500,Red Jeans,S,1
+2026-08-11,Boston,15500,Red Jeans,S,0
+2026-08-12,Boston,15500,Red Jeans,S,1
+2026-08-13,Boston,15500,Red Jeans,S,0
+2026-08-14,Boston,15500,Red Jeans,S,1
+2026-08-15,Boston,15500,Red Jeans,S,0
+2026-08-16,Boston,15500,Red Jeans,S,2
+2026-08-17,Boston,15500,Red Jeans,S,1
+2026-08-18,Boston,15500,Red Jeans,S,1
+2026-08-19,Boston,15500,Red Jeans,S,1
+2026-08-20,Boston,15500,Red Jeans,S,1
+2026-08-21,Boston,15500,Red Jeans,S,0
+2026-08-22,Boston,15500,Red Jeans,S,0
+2026-08-23,Boston,15500,Red Jeans,S,1
+2026-08-24,Boston,15500,Red Jeans,S,0
+2026-08-25,Boston,15500,Red Jeans,S,0
+2026-08-26,Boston,15500,Red Jeans,S,1
+2026-08-27,Boston,15500,Red Jeans,S,1
+2026-08-28,Boston,15500,Red Jeans,S,0
+2026-08-29,Boston,15500,Red Jeans,S,1
+2026-08-30,Boston,15500,Red Jeans,S,1
+2026-08-31,Boston,15500,Red Jeans,S,0
+2026-09-01,Boston,15500,Red Jeans,S,0
+2026-09-02,Boston,15500,Red Jeans,S,0
+2026-09-03,Boston,15500,Red Jeans,S,0
+2026-09-04,Boston,15500,Red Jeans,S,1
+2026-09-05,Boston,15500,Red Jeans,S,1
+2026-09-06,Boston,15500,Red Jeans,S,2
+2026-09-07,Boston,15500,Red Jeans,S,1
+2026-09-08,Boston,15500,Red Jeans,S,0
+2026-09-09,Boston,15500,Red Jeans,S,1
+2026-09-10,Boston,15500,Red Jeans,S,0
+2026-09-11,Boston,15500,Red Jeans,S,0
+2026-09-12,Boston,15500,Red Jeans,S,1
+2026-09-13,Boston,15500,Red Jeans,S,1
+2026-09-14,Boston,15500,Red Jeans,S,1
+2026-09-15,Boston,15500,Red Jeans,S,1
+2026-09-16,Boston,15500,Red Jeans,S,0
+2026-09-17,Boston,15500,Red Jeans,S,0
+2026-09-18,Boston,15500,Red Jeans,S,1
+2026-09-19,Boston,15500,Red Jeans,S,2
+2026-09-20,Boston,15500,Red Jeans,S,2
+2026-09-21,Boston,15500,Red Jeans,S,0
+2026-09-22,Boston,15500,Red Jeans,S,0
+2026-09-23,Boston,15500,Red Jeans,S,1
+2026-09-24,Boston,15500,Red Jeans,S,1
+2026-09-25,Boston,15500,Red Jeans,S,0
+2026-09-26,Boston,15500,Red Jeans,S,2
+2026-09-27,Boston,15500,Red Jeans,S,1
+2026-09-28,Boston,15500,Red Jeans,S,1
+2026-09-29,Boston,15500,Red Jeans,S,0
+2026-09-30,Boston,15500,Red Jeans,S,0
+2026-10-01,Boston,15500,Red Jeans,S,0
+2026-10-02,Boston,15500,Red Jeans,S,0
+2026-10-03,Boston,15500,Red Jeans,S,1
+2026-10-04,Boston,15500,Red Jeans,S,2
+2026-10-05,Boston,15500,Red Jeans,S,0
+2026-10-06,Boston,15500,Red Jeans,S,0
+2026-10-07,Boston,15500,Red Jeans,S,1
+2026-10-08,Boston,15500,Red Jeans,S,0
+2026-10-09,Boston,15500,Red Jeans,S,1
+2026-10-10,Boston,15500,Red Jeans,S,1
+2026-10-11,Boston,15500,Red Jeans,S,0
+2026-10-12,Boston,15500,Red Jeans,S,1
+2026-10-13,Boston,15500,Red Jeans,S,0
+2026-10-14,Boston,15500,Red Jeans,S,1
+2026-10-15,Boston,15500,Red Jeans,S,1
+2026-10-16,Boston,15500,Red Jeans,S,0
+2026-10-17,Boston,15500,Red Jeans,S,1
+2026-10-18,Boston,15500,Red Jeans,S,0
+2026-10-19,Boston,15500,Red Jeans,S,2
+2026-10-20,Boston,15500,Red Jeans,S,1
+2026-10-21,Boston,15500,Red Jeans,S,0
+2026-10-22,Boston,15500,Red Jeans,S,0
+2026-10-23,Boston,15500,Red Jeans,S,1
+2026-10-24,Boston,15500,Red Jeans,S,1
+2026-10-25,Boston,15500,Red Jeans,S,2
+2026-10-26,Boston,15500,Red Jeans,S,1
+2026-10-27,Boston,15500,Red Jeans,S,2
+2026-10-28,Boston,15500,Red Jeans,S,1
+2026-10-29,Boston,15500,Red Jeans,S,2
+2026-10-30,Boston,15500,Red Jeans,S,1
+2026-10-31,Boston,15500,Red Jeans,S,1
+2026-11-01,Boston,15500,Red Jeans,S,1
+2026-11-02,Boston,15500,Red Jeans,S,1
+2026-11-03,Boston,15500,Red Jeans,S,1
+2026-11-04,Boston,15500,Red Jeans,S,1
+2026-08-07,Boston,15500,Red Jeans,M,2
+2026-08-08,Boston,15500,Red Jeans,M,2
+2026-08-09,Boston,15500,Red Jeans,M,2
+2026-08-10,Boston,15500,Red Jeans,M,1
+2026-08-11,Boston,15500,Red Jeans,M,1
+2026-08-12,Boston,15500,Red Jeans,M,1
+2026-08-13,Boston,15500,Red Jeans,M,2
+2026-08-14,Boston,15500,Red Jeans,M,1
+2026-08-15,Boston,15500,Red Jeans,M,2
+2026-08-16,Boston,15500,Red Jeans,M,1
+2026-08-17,Boston,15500,Red Jeans,M,0
+2026-08-18,Boston,15500,Red Jeans,M,1
+2026-08-19,Boston,15500,Red Jeans,M,1
+2026-08-20,Boston,15500,Red Jeans,M,1
+2026-08-21,Boston,15500,Red Jeans,M,1
+2026-08-22,Boston,15500,Red Jeans,M,1
+2026-08-23,Boston,15500,Red Jeans,M,1
+2026-08-24,Boston,15500,Red Jeans,M,2
+2026-08-25,Boston,15500,Red Jeans,M,2
+2026-08-26,Boston,15500,Red Jeans,M,0
+2026-08-27,Boston,15500,Red Jeans,M,1
+2026-08-28,Boston,15500,Red Jeans,M,1
+2026-08-29,Boston,15500,Red Jeans,M,2
+2026-08-30,Boston,15500,Red Jeans,M,1
+2026-08-31,Boston,15500,Red Jeans,M,1
+2026-09-01,Boston,15500,Red Jeans,M,2
+2026-09-02,Boston,15500,Red Jeans,M,1
+2026-09-03,Boston,15500,Red Jeans,M,2
+2026-09-04,Boston,15500,Red Jeans,M,2
+2026-09-05,Boston,15500,Red Jeans,M,2
+2026-09-06,Boston,15500,Red Jeans,M,2
+2026-09-07,Boston,15500,Red Jeans,M,0
+2026-09-08,Boston,15500,Red Jeans,M,1
+2026-09-09,Boston,15500,Red Jeans,M,2
+2026-09-10,Boston,15500,Red Jeans,M,2
+2026-09-11,Boston,15500,Red Jeans,M,2
+2026-09-12,Boston,15500,Red Jeans,M,2
+2026-09-13,Boston,15500,Red Jeans,M,2
+2026-09-14,Boston,15500,Red Jeans,M,1
+2026-09-15,Boston,15500,Red Jeans,M,1
+2026-09-16,Boston,15500,Red Jeans,M,1
+2026-09-17,Boston,15500,Red Jeans,M,1
+2026-09-18,Boston,15500,Red Jeans,M,1
+2026-09-19,Boston,15500,Red Jeans,M,1
+2026-09-20,Boston,15500,Red Jeans,M,2
+2026-09-21,Boston,15500,Red Jeans,M,2
+2026-09-22,Boston,15500,Red Jeans,M,1
+2026-09-23,Boston,15500,Red Jeans,M,1
+2026-09-24,Boston,15500,Red Jeans,M,1
+2026-09-25,Boston,15500,Red Jeans,M,0
+2026-09-26,Boston,15500,Red Jeans,M,2
+2026-09-27,Boston,15500,Red Jeans,M,1
+2026-09-28,Boston,15500,Red Jeans,M,1
+2026-09-29,Boston,15500,Red Jeans,M,1
+2026-09-30,Boston,15500,Red Jeans,M,0
+2026-10-01,Boston,15500,Red Jeans,M,1
+2026-10-02,Boston,15500,Red Jeans,M,0
+2026-10-03,Boston,15500,Red Jeans,M,2
+2026-10-04,Boston,15500,Red Jeans,M,1
+2026-10-05,Boston,15500,Red Jeans,M,1
+2026-10-06,Boston,15500,Red Jeans,M,1
+2026-10-07,Boston,15500,Red Jeans,M,1
+2026-10-08,Boston,15500,Red Jeans,M,2
+2026-10-09,Boston,15500,Red Jeans,M,1
+2026-10-10,Boston,15500,Red Jeans,M,2
+2026-10-11,Boston,15500,Red Jeans,M,3
+2026-10-12,Boston,15500,Red Jeans,M,1
+2026-10-13,Boston,15500,Red Jeans,M,0
+2026-10-14,Boston,15500,Red Jeans,M,0
+2026-10-15,Boston,15500,Red Jeans,M,1
+2026-10-16,Boston,15500,Red Jeans,M,2
+2026-10-17,Boston,15500,Red Jeans,M,2
+2026-10-18,Boston,15500,Red Jeans,M,2
+2026-10-19,Boston,15500,Red Jeans,M,2
+2026-10-20,Boston,15500,Red Jeans,M,2
+2026-10-21,Boston,15500,Red Jeans,M,2
+2026-10-22,Boston,15500,Red Jeans,M,2
+2026-10-23,Boston,15500,Red Jeans,M,1
+2026-10-24,Boston,15500,Red Jeans,M,1
+2026-10-25,Boston,15500,Red Jeans,M,1
+2026-10-26,Boston,15500,Red Jeans,M,0
+2026-10-27,Boston,15500,Red Jeans,M,2
+2026-10-28,Boston,15500,Red Jeans,M,1
+2026-10-29,Boston,15500,Red Jeans,M,1
+2026-10-30,Boston,15500,Red Jeans,M,2
+2026-10-31,Boston,15500,Red Jeans,M,2
+2026-11-01,Boston,15500,Red Jeans,M,1
+2026-11-02,Boston,15500,Red Jeans,M,1
+2026-11-03,Boston,15500,Red Jeans,M,2
+2026-11-04,Boston,15500,Red Jeans,M,0
+2026-08-07,Boston,15500,Red Jeans,L,2
+2026-08-08,Boston,15500,Red Jeans,L,3
+2026-08-09,Boston,15500,Red Jeans,L,1
+2026-08-10,Boston,15500,Red Jeans,L,0
+2026-08-11,Boston,15500,Red Jeans,L,1
+2026-08-12,Boston,15500,Red Jeans,L,2
+2026-08-13,Boston,15500,Red Jeans,L,2
+2026-08-14,Boston,15500,Red Jeans,L,1
+2026-08-15,Boston,15500,Red Jeans,L,2
+2026-08-16,Boston,15500,Red Jeans,L,1
+2026-08-17,Boston,15500,Red Jeans,L,2
+2026-08-18,Boston,15500,Red Jeans,L,1
+2026-08-19,Boston,15500,Red Jeans,L,0
+2026-08-20,Boston,15500,Red Jeans,L,2
+2026-08-21,Boston,15500,Red Jeans,L,2
+2026-08-22,Boston,15500,Red Jeans,L,2
+2026-08-23,Boston,15500,Red Jeans,L,1
+2026-08-24,Boston,15500,Red Jeans,L,2
+2026-08-25,Boston,15500,Red Jeans,L,2
+2026-08-26,Boston,15500,Red Jeans,L,1
+2026-08-27,Boston,15500,Red Jeans,L,1
+2026-08-28,Boston,15500,Red Jeans,L,1
+2026-08-29,Boston,15500,Red Jeans,L,2
+2026-08-30,Boston,15500,Red Jeans,L,2
+2026-08-31,Boston,15500,Red Jeans,L,2
+2026-09-01,Boston,15500,Red Jeans,L,2
+2026-09-02,Boston,15500,Red Jeans,L,0
+2026-09-03,Boston,15500,Red Jeans,L,2
+2026-09-04,Boston,15500,Red Jeans,L,1
+2026-09-05,Boston,15500,Red Jeans,L,3
+2026-09-06,Boston,15500,Red Jeans,L,2
+2026-09-07,Boston,15500,Red Jeans,L,1
+2026-09-08,Boston,15500,Red Jeans,L,2
+2026-09-09,Boston,15500,Red Jeans,L,2
+2026-09-10,Boston,15500,Red Jeans,L,1
+2026-09-11,Boston,15500,Red Jeans,L,2
+2026-09-12,Boston,15500,Red Jeans,L,2
+2026-09-13,Boston,15500,Red Jeans,L,2
+2026-09-14,Boston,15500,Red Jeans,L,1
+2026-09-15,Boston,15500,Red Jeans,L,2
+2026-09-16,Boston,15500,Red Jeans,L,1
+2026-09-17,Boston,15500,Red Jeans,L,2
+2026-09-18,Boston,15500,Red Jeans,L,2
+2026-09-19,Boston,15500,Red Jeans,L,1
+2026-09-20,Boston,15500,Red Jeans,L,3
+2026-09-21,Boston,15500,Red Jeans,L,1
+2026-09-22,Boston,15500,Red Jeans,L,1
+2026-09-23,Boston,15500,Red Jeans,L,1
+2026-09-24,Boston,15500,Red Jeans,L,1
+2026-09-25,Boston,15500,Red Jeans,L,0
+2026-09-26,Boston,15500,Red Jeans,L,3
+2026-09-27,Boston,15500,Red Jeans,L,1
+2026-09-28,Boston,15500,Red Jeans,L,1
+2026-09-29,Boston,15500,Red Jeans,L,2
+2026-09-30,Boston,15500,Red Jeans,L,1
+2026-10-01,Boston,15500,Red Jeans,L,2
+2026-10-02,Boston,15500,Red Jeans,L,2
+2026-10-03,Boston,15500,Red Jeans,L,1
+2026-10-04,Boston,15500,Red Jeans,L,1
+2026-10-05,Boston,15500,Red Jeans,L,2
+2026-10-06,Boston,15500,Red Jeans,L,0
+2026-10-07,Boston,15500,Red Jeans,L,2
+2026-10-08,Boston,15500,Red Jeans,L,1
+2026-10-09,Boston,15500,Red Jeans,L,2
+2026-10-10,Boston,15500,Red Jeans,L,2
+2026-10-11,Boston,15500,Red Jeans,L,2
+2026-10-12,Boston,15500,Red Jeans,L,1
+2026-10-13,Boston,15500,Red Jeans,L,2
+2026-10-14,Boston,15500,Red Jeans,L,0
+2026-10-15,Boston,15500,Red Jeans,L,1
+2026-10-16,Boston,15500,Red Jeans,L,2
+2026-10-17,Boston,15500,Red Jeans,L,2
+2026-10-18,Boston,15500,Red Jeans,L,2
+2026-10-19,Boston,15500,Red Jeans,L,1
+2026-10-20,Boston,15500,Red Jeans,L,1
+2026-10-21,Boston,15500,Red Jeans,L,1
+2026-10-22,Boston,15500,Red Jeans,L,2
+2026-10-23,Boston,15500,Red Jeans,L,1
+2026-10-24,Boston,15500,Red Jeans,L,2
+2026-10-25,Boston,15500,Red Jeans,L,1
+2026-10-26,Boston,15500,Red Jeans,L,1
+2026-10-27,Boston,15500,Red Jeans,L,0
+2026-10-28,Boston,15500,Red Jeans,L,1
+2026-10-29,Boston,15500,Red Jeans,L,0
+2026-10-30,Boston,15500,Red Jeans,L,1
+2026-10-31,Boston,15500,Red Jeans,L,2
+2026-11-01,Boston,15500,Red Jeans,L,1
+2026-11-02,Boston,15500,Red Jeans,L,1
+2026-11-03,Boston,15500,Red Jeans,L,1
+2026-11-04,Boston,15500,Red Jeans,L,2
+2026-08-07,Boston,15500,Red Jeans,XL,2
+2026-08-08,Boston,15500,Red Jeans,XL,1
+2026-08-09,Boston,15500,Red Jeans,XL,1
+2026-08-10,Boston,15500,Red Jeans,XL,0
+2026-08-11,Boston,15500,Red Jeans,XL,0
+2026-08-12,Boston,15500,Red Jeans,XL,0
+2026-08-13,Boston,15500,Red Jeans,XL,0
+2026-08-14,Boston,15500,Red Jeans,XL,0
+2026-08-15,Boston,15500,Red Jeans,XL,1
+2026-08-16,Boston,15500,Red Jeans,XL,1
+2026-08-17,Boston,15500,Red Jeans,XL,2
+2026-08-18,Boston,15500,Red Jeans,XL,1
+2026-08-19,Boston,15500,Red Jeans,XL,1
+2026-08-20,Boston,15500,Red Jeans,XL,0
+2026-08-21,Boston,15500,Red Jeans,XL,1
+2026-08-22,Boston,15500,Red Jeans,XL,1
+2026-08-23,Boston,15500,Red Jeans,XL,2
+2026-08-24,Boston,15500,Red Jeans,XL,1
+2026-08-25,Boston,15500,Red Jeans,XL,1
+2026-08-26,Boston,15500,Red Jeans,XL,0
+2026-08-27,Boston,15500,Red Jeans,XL,0
+2026-08-28,Boston,15500,Red Jeans,XL,0
+2026-08-29,Boston,15500,Red Jeans,XL,2
+2026-08-30,Boston,15500,Red Jeans,XL,1
+2026-08-31,Boston,15500,Red Jeans,XL,1
+2026-09-01,Boston,15500,Red Jeans,XL,0
+2026-09-02,Boston,15500,Red Jeans,XL,0
+2026-09-03,Boston,15500,Red Jeans,XL,1
+2026-09-04,Boston,15500,Red Jeans,XL,0
+2026-09-05,Boston,15500,Red Jeans,XL,0
+2026-09-06,Boston,15500,Red Jeans,XL,1
+2026-09-07,Boston,15500,Red Jeans,XL,0
+2026-09-08,Boston,15500,Red Jeans,XL,2
+2026-09-09,Boston,15500,Red Jeans,XL,0
+2026-09-10,Boston,15500,Red Jeans,XL,1
+2026-09-11,Boston,15500,Red Jeans,XL,1
+2026-09-12,Boston,15500,Red Jeans,XL,2
+2026-09-13,Boston,15500,Red Jeans,XL,0
+2026-09-14,Boston,15500,Red Jeans,XL,1
+2026-09-15,Boston,15500,Red Jeans,XL,1
+2026-09-16,Boston,15500,Red Jeans,XL,0
+2026-09-17,Boston,15500,Red Jeans,XL,1
+2026-09-18,Boston,15500,Red Jeans,XL,2
+2026-09-19,Boston,15500,Red Jeans,XL,1
+2026-09-20,Boston,15500,Red Jeans,XL,1
+2026-09-21,Boston,15500,Red Jeans,XL,1
+2026-09-22,Boston,15500,Red Jeans,XL,1
+2026-09-23,Boston,15500,Red Jeans,XL,1
+2026-09-24,Boston,15500,Red Jeans,XL,0
+2026-09-25,Boston,15500,Red Jeans,XL,0
+2026-09-26,Boston,15500,Red Jeans,XL,1
+2026-09-27,Boston,15500,Red Jeans,XL,0
+2026-09-28,Boston,15500,Red Jeans,XL,0
+2026-09-29,Boston,15500,Red Jeans,XL,0
+2026-09-30,Boston,15500,Red Jeans,XL,0
+2026-10-01,Boston,15500,Red Jeans,XL,1
+2026-10-02,Boston,15500,Red Jeans,XL,1
+2026-10-03,Boston,15500,Red Jeans,XL,1
+2026-10-04,Boston,15500,Red Jeans,XL,0
+2026-10-05,Boston,15500,Red Jeans,XL,1
+2026-10-06,Boston,15500,Red Jeans,XL,1
+2026-10-07,Boston,15500,Red Jeans,XL,1
+2026-10-08,Boston,15500,Red Jeans,XL,1
+2026-10-09,Boston,15500,Red Jeans,XL,1
+2026-10-10,Boston,15500,Red Jeans,XL,2
+2026-10-11,Boston,15500,Red Jeans,XL,1
+2026-10-12,Boston,15500,Red Jeans,XL,1
+2026-10-13,Boston,15500,Red Jeans,XL,1
+2026-10-14,Boston,15500,Red Jeans,XL,0
+2026-10-15,Boston,15500,Red Jeans,XL,1
+2026-10-16,Boston,15500,Red Jeans,XL,1
+2026-10-17,Boston,15500,Red Jeans,XL,2
+2026-10-18,Boston,15500,Red Jeans,XL,2
+2026-10-19,Boston,15500,Red Jeans,XL,0
+2026-10-20,Boston,15500,Red Jeans,XL,0
+2026-10-21,Boston,15500,Red Jeans,XL,0
+2026-10-22,Boston,15500,Red Jeans,XL,1
+2026-10-23,Boston,15500,Red Jeans,XL,1
+2026-10-24,Boston,15500,Red Jeans,XL,1
+2026-10-25,Boston,15500,Red Jeans,XL,0
+2026-10-26,Boston,15500,Red Jeans,XL,1
+2026-10-27,Boston,15500,Red Jeans,XL,1
+2026-10-28,Boston,15500,Red Jeans,XL,1
+2026-10-29,Boston,15500,Red Jeans,XL,1
+2026-10-30,Boston,15500,Red Jeans,XL,1
+2026-10-31,Boston,15500,Red Jeans,XL,0
+2026-11-01,Boston,15500,Red Jeans,XL,0
+2026-11-02,Boston,15500,Red Jeans,XL,0
+2026-11-03,Boston,15500,Red Jeans,XL,0
+2026-11-04,Boston,15500,Red Jeans,XL,0
+2026-08-07,Boston,16010,Black Hoodie,S,0
+2026-08-08,Boston,16010,Black Hoodie,S,3
+2026-08-09,Boston,16010,Black Hoodie,S,2
+2026-08-10,Boston,16010,Black Hoodie,S,1
+2026-08-11,Boston,16010,Black Hoodie,S,2
+2026-08-12,Boston,16010,Black Hoodie,S,2
+2026-08-13,Boston,16010,Black Hoodie,S,1
+2026-08-14,Boston,16010,Black Hoodie,S,1
+2026-08-15,Boston,16010,Black Hoodie,S,1
+2026-08-16,Boston,16010,Black Hoodie,S,2
+2026-08-17,Boston,16010,Black Hoodie,S,1
+2026-08-18,Boston,16010,Black Hoodie,S,1
+2026-08-19,Boston,16010,Black Hoodie,S,2
+2026-08-20,Boston,16010,Black Hoodie,S,0
+2026-08-21,Boston,16010,Black Hoodie,S,1
+2026-08-22,Boston,16010,Black Hoodie,S,2
+2026-08-23,Boston,16010,Black Hoodie,S,2
+2026-08-24,Boston,16010,Black Hoodie,S,0
+2026-08-25,Boston,16010,Black Hoodie,S,1
+2026-08-26,Boston,16010,Black Hoodie,S,1
+2026-08-27,Boston,16010,Black Hoodie,S,1
+2026-08-28,Boston,16010,Black Hoodie,S,2
+2026-08-29,Boston,16010,Black Hoodie,S,1
+2026-08-30,Boston,16010,Black Hoodie,S,2
+2026-08-31,Boston,16010,Black Hoodie,S,1
+2026-09-01,Boston,16010,Black Hoodie,S,2
+2026-09-02,Boston,16010,Black Hoodie,S,2
+2026-09-03,Boston,16010,Black Hoodie,S,1
+2026-09-04,Boston,16010,Black Hoodie,S,1
+2026-09-05,Boston,16010,Black Hoodie,S,1
+2026-09-06,Boston,16010,Black Hoodie,S,1
+2026-09-07,Boston,16010,Black Hoodie,S,2
+2026-09-08,Boston,16010,Black Hoodie,S,1
+2026-09-09,Boston,16010,Black Hoodie,S,1
+2026-09-10,Boston,16010,Black Hoodie,S,2
+2026-09-11,Boston,16010,Black Hoodie,S,1
+2026-09-12,Boston,16010,Black Hoodie,S,2
+2026-09-13,Boston,16010,Black Hoodie,S,2
+2026-09-14,Boston,16010,Black Hoodie,S,0
+2026-09-15,Boston,16010,Black Hoodie,S,1
+2026-09-16,Boston,16010,Black Hoodie,S,2
+2026-09-17,Boston,16010,Black Hoodie,S,1
+2026-09-18,Boston,16010,Black Hoodie,S,2
+2026-09-19,Boston,16010,Black Hoodie,S,1
+2026-09-20,Boston,16010,Black Hoodie,S,2
+2026-09-21,Boston,16010,Black Hoodie,S,2
+2026-09-22,Boston,16010,Black Hoodie,S,1
+2026-09-23,Boston,16010,Black Hoodie,S,1
+2026-09-24,Boston,16010,Black Hoodie,S,0
+2026-09-25,Boston,16010,Black Hoodie,S,2
+2026-09-26,Boston,16010,Black Hoodie,S,2
+2026-09-27,Boston,16010,Black Hoodie,S,1
+2026-09-28,Boston,16010,Black Hoodie,S,0
+2026-09-29,Boston,16010,Black Hoodie,S,1
+2026-09-30,Boston,16010,Black Hoodie,S,1
+2026-10-01,Boston,16010,Black Hoodie,S,0
+2026-10-02,Boston,16010,Black Hoodie,S,2
+2026-10-03,Boston,16010,Black Hoodie,S,3
+2026-10-04,Boston,16010,Black Hoodie,S,2
+2026-10-05,Boston,16010,Black Hoodie,S,0
+2026-10-06,Boston,16010,Black Hoodie,S,2
+2026-10-07,Boston,16010,Black Hoodie,S,1
+2026-10-08,Boston,16010,Black Hoodie,S,1
+2026-10-09,Boston,16010,Black Hoodie,S,1
+2026-10-10,Boston,16010,Black Hoodie,S,1
+2026-10-11,Boston,16010,Black Hoodie,S,2
+2026-10-12,Boston,16010,Black Hoodie,S,2
+2026-10-13,Boston,16010,Black Hoodie,S,1
+2026-10-14,Boston,16010,Black Hoodie,S,1
+2026-10-15,Boston,16010,Black Hoodie,S,1
+2026-10-16,Boston,16010,Black Hoodie,S,2
+2026-10-17,Boston,16010,Black Hoodie,S,2
+2026-10-18,Boston,16010,Black Hoodie,S,2
+2026-10-19,Boston,16010,Black Hoodie,S,2
+2026-10-20,Boston,16010,Black Hoodie,S,1
+2026-10-21,Boston,16010,Black Hoodie,S,2
+2026-10-22,Boston,16010,Black Hoodie,S,1
+2026-10-23,Boston,16010,Black Hoodie,S,2
+2026-10-24,Boston,16010,Black Hoodie,S,2
+2026-10-25,Boston,16010,Black Hoodie,S,2
+2026-10-26,Boston,16010,Black Hoodie,S,1
+2026-10-27,Boston,16010,Black Hoodie,S,1
+2026-10-28,Boston,16010,Black Hoodie,S,1
+2026-10-29,Boston,16010,Black Hoodie,S,2
+2026-10-30,Boston,16010,Black Hoodie,S,1
+2026-10-31,Boston,16010,Black Hoodie,S,1
+2026-11-01,Boston,16010,Black Hoodie,S,2
+2026-11-02,Boston,16010,Black Hoodie,S,1
+2026-11-03,Boston,16010,Black Hoodie,S,1
+2026-11-04,Boston,16010,Black Hoodie,S,1
+2026-08-07,Boston,16010,Black Hoodie,M,2
+2026-08-08,Boston,16010,Black Hoodie,M,3
+2026-08-09,Boston,16010,Black Hoodie,M,3
+2026-08-10,Boston,16010,Black Hoodie,M,2
+2026-08-11,Boston,16010,Black Hoodie,M,2
+2026-08-12,Boston,16010,Black Hoodie,M,2
+2026-08-13,Boston,16010,Black Hoodie,M,3
+2026-08-14,Boston,16010,Black Hoodie,M,1
+2026-08-15,Boston,16010,Black Hoodie,M,4
+2026-08-16,Boston,16010,Black Hoodie,M,4
+2026-08-17,Boston,16010,Black Hoodie,M,3
+2026-08-18,Boston,16010,Black Hoodie,M,2
+2026-08-19,Boston,16010,Black Hoodie,M,2
+2026-08-20,Boston,16010,Black Hoodie,M,3
+2026-08-21,Boston,16010,Black Hoodie,M,3
+2026-08-22,Boston,16010,Black Hoodie,M,3
+2026-08-23,Boston,16010,Black Hoodie,M,2
+2026-08-24,Boston,16010,Black Hoodie,M,2
+2026-08-25,Boston,16010,Black Hoodie,M,2
+2026-08-26,Boston,16010,Black Hoodie,M,3
+2026-08-27,Boston,16010,Black Hoodie,M,3
+2026-08-28,Boston,16010,Black Hoodie,M,2
+2026-08-29,Boston,16010,Black Hoodie,M,3
+2026-08-30,Boston,16010,Black Hoodie,M,3
+2026-08-31,Boston,16010,Black Hoodie,M,3
+2026-09-01,Boston,16010,Black Hoodie,M,2
+2026-09-02,Boston,16010,Black Hoodie,M,2
+2026-09-03,Boston,16010,Black Hoodie,M,1
+2026-09-04,Boston,16010,Black Hoodie,M,2
+2026-09-05,Boston,16010,Black Hoodie,M,4
+2026-09-06,Boston,16010,Black Hoodie,M,3
+2026-09-07,Boston,16010,Black Hoodie,M,2
+2026-09-08,Boston,16010,Black Hoodie,M,2
+2026-09-09,Boston,16010,Black Hoodie,M,3
+2026-09-10,Boston,16010,Black Hoodie,M,3
+2026-09-11,Boston,16010,Black Hoodie,M,3
+2026-09-12,Boston,16010,Black Hoodie,M,3
+2026-09-13,Boston,16010,Black Hoodie,M,3
+2026-09-14,Boston,16010,Black Hoodie,M,3
+2026-09-15,Boston,16010,Black Hoodie,M,3
+2026-09-16,Boston,16010,Black Hoodie,M,3
+2026-09-17,Boston,16010,Black Hoodie,M,1
+2026-09-18,Boston,16010,Black Hoodie,M,1
+2026-09-19,Boston,16010,Black Hoodie,M,4
+2026-09-20,Boston,16010,Black Hoodie,M,4
+2026-09-21,Boston,16010,Black Hoodie,M,3
+2026-09-22,Boston,16010,Black Hoodie,M,3
+2026-09-23,Boston,16010,Black Hoodie,M,2
+2026-09-24,Boston,16010,Black Hoodie,M,1
+2026-09-25,Boston,16010,Black Hoodie,M,2
+2026-09-26,Boston,16010,Black Hoodie,M,4
+2026-09-27,Boston,16010,Black Hoodie,M,3
+2026-09-28,Boston,16010,Black Hoodie,M,2
+2026-09-29,Boston,16010,Black Hoodie,M,3
+2026-09-30,Boston,16010,Black Hoodie,M,1
+2026-10-01,Boston,16010,Black Hoodie,M,3
+2026-10-02,Boston,16010,Black Hoodie,M,2
+2026-10-03,Boston,16010,Black Hoodie,M,3
+2026-10-04,Boston,16010,Black Hoodie,M,3
+2026-10-05,Boston,16010,Black Hoodie,M,2
+2026-10-06,Boston,16010,Black Hoodie,M,2
+2026-10-07,Boston,16010,Black Hoodie,M,3
+2026-10-08,Boston,16010,Black Hoodie,M,1
+2026-10-09,Boston,16010,Black Hoodie,M,1
+2026-10-10,Boston,16010,Black Hoodie,M,4
+2026-10-11,Boston,16010,Black Hoodie,M,4
+2026-10-12,Boston,16010,Black Hoodie,M,2
+2026-10-13,Boston,16010,Black Hoodie,M,3
+2026-10-14,Boston,16010,Black Hoodie,M,1
+2026-10-15,Boston,16010,Black Hoodie,M,2
+2026-10-16,Boston,16010,Black Hoodie,M,2
+2026-10-17,Boston,16010,Black Hoodie,M,3
+2026-10-18,Boston,16010,Black Hoodie,M,2
+2026-10-19,Boston,16010,Black Hoodie,M,3
+2026-10-20,Boston,16010,Black Hoodie,M,3
+2026-10-21,Boston,16010,Black Hoodie,M,2
+2026-10-22,Boston,16010,Black Hoodie,M,1
+2026-10-23,Boston,16010,Black Hoodie,M,2
+2026-10-24,Boston,16010,Black Hoodie,M,3
+2026-10-25,Boston,16010,Black Hoodie,M,4
+2026-10-26,Boston,16010,Black Hoodie,M,2
+2026-10-27,Boston,16010,Black Hoodie,M,2
+2026-10-28,Boston,16010,Black Hoodie,M,2
+2026-10-29,Boston,16010,Black Hoodie,M,3
+2026-10-30,Boston,16010,Black Hoodie,M,1
+2026-10-31,Boston,16010,Black Hoodie,M,3
+2026-11-01,Boston,16010,Black Hoodie,M,3
+2026-11-02,Boston,16010,Black Hoodie,M,2
+2026-11-03,Boston,16010,Black Hoodie,M,2
+2026-11-04,Boston,16010,Black Hoodie,M,2
+2026-08-07,Boston,16010,Black Hoodie,L,3
+2026-08-08,Boston,16010,Black Hoodie,L,3
+2026-08-09,Boston,16010,Black Hoodie,L,4
+2026-08-10,Boston,16010,Black Hoodie,L,2
+2026-08-11,Boston,16010,Black Hoodie,L,2
+2026-08-12,Boston,16010,Black Hoodie,L,2
+2026-08-13,Boston,16010,Black Hoodie,L,2
+2026-08-14,Boston,16010,Black Hoodie,L,3
+2026-08-15,Boston,16010,Black Hoodie,L,2
+2026-08-16,Boston,16010,Black Hoodie,L,4
+2026-08-17,Boston,16010,Black Hoodie,L,2
+2026-08-18,Boston,16010,Black Hoodie,L,3
+2026-08-19,Boston,16010,Black Hoodie,L,2
+2026-08-20,Boston,16010,Black Hoodie,L,3
+2026-08-21,Boston,16010,Black Hoodie,L,2
+2026-08-22,Boston,16010,Black Hoodie,L,3
+2026-08-23,Boston,16010,Black Hoodie,L,4
+2026-08-24,Boston,16010,Black Hoodie,L,2
+2026-08-25,Boston,16010,Black Hoodie,L,2
+2026-08-26,Boston,16010,Black Hoodie,L,3
+2026-08-27,Boston,16010,Black Hoodie,L,2
+2026-08-28,Boston,16010,Black Hoodie,L,3
+2026-08-29,Boston,16010,Black Hoodie,L,4
+2026-08-30,Boston,16010,Black Hoodie,L,4
+2026-08-31,Boston,16010,Black Hoodie,L,2
+2026-09-01,Boston,16010,Black Hoodie,L,2
+2026-09-02,Boston,16010,Black Hoodie,L,2
+2026-09-03,Boston,16010,Black Hoodie,L,2
+2026-09-04,Boston,16010,Black Hoodie,L,3
+2026-09-05,Boston,16010,Black Hoodie,L,3
+2026-09-06,Boston,16010,Black Hoodie,L,3
+2026-09-07,Boston,16010,Black Hoodie,L,3
+2026-09-08,Boston,16010,Black Hoodie,L,1
+2026-09-09,Boston,16010,Black Hoodie,L,1
+2026-09-10,Boston,16010,Black Hoodie,L,2
+2026-09-11,Boston,16010,Black Hoodie,L,3
+2026-09-12,Boston,16010,Black Hoodie,L,3
+2026-09-13,Boston,16010,Black Hoodie,L,4
+2026-09-14,Boston,16010,Black Hoodie,L,3
+2026-09-15,Boston,16010,Black Hoodie,L,2
+2026-09-16,Boston,16010,Black Hoodie,L,3
+2026-09-17,Boston,16010,Black Hoodie,L,2
+2026-09-18,Boston,16010,Black Hoodie,L,3
+2026-09-19,Boston,16010,Black Hoodie,L,4
+2026-09-20,Boston,16010,Black Hoodie,L,3
+2026-09-21,Boston,16010,Black Hoodie,L,1
+2026-09-22,Boston,16010,Black Hoodie,L,3
+2026-09-23,Boston,16010,Black Hoodie,L,1
+2026-09-24,Boston,16010,Black Hoodie,L,3
+2026-09-25,Boston,16010,Black Hoodie,L,3
+2026-09-26,Boston,16010,Black Hoodie,L,4
+2026-09-27,Boston,16010,Black Hoodie,L,4
+2026-09-28,Boston,16010,Black Hoodie,L,3
+2026-09-29,Boston,16010,Black Hoodie,L,3
+2026-09-30,Boston,16010,Black Hoodie,L,2
+2026-10-01,Boston,16010,Black Hoodie,L,3
+2026-10-02,Boston,16010,Black Hoodie,L,1
+2026-10-03,Boston,16010,Black Hoodie,L,3
+2026-10-04,Boston,16010,Black Hoodie,L,3
+2026-10-05,Boston,16010,Black Hoodie,L,2
+2026-10-06,Boston,16010,Black Hoodie,L,2
+2026-10-07,Boston,16010,Black Hoodie,L,2
+2026-10-08,Boston,16010,Black Hoodie,L,3
+2026-10-09,Boston,16010,Black Hoodie,L,3
+2026-10-10,Boston,16010,Black Hoodie,L,3
+2026-10-11,Boston,16010,Black Hoodie,L,3
+2026-10-12,Boston,16010,Black Hoodie,L,1
+2026-10-13,Boston,16010,Black Hoodie,L,3
+2026-10-14,Boston,16010,Black Hoodie,L,2
+2026-10-15,Boston,16010,Black Hoodie,L,3
+2026-10-16,Boston,16010,Black Hoodie,L,2
+2026-10-17,Boston,16010,Black Hoodie,L,2
+2026-10-18,Boston,16010,Black Hoodie,L,4
+2026-10-19,Boston,16010,Black Hoodie,L,3
+2026-10-20,Boston,16010,Black Hoodie,L,2
+2026-10-21,Boston,16010,Black Hoodie,L,2
+2026-10-22,Boston,16010,Black Hoodie,L,1
+2026-10-23,Boston,16010,Black Hoodie,L,3
+2026-10-24,Boston,16010,Black Hoodie,L,3
+2026-10-25,Boston,16010,Black Hoodie,L,3
+2026-10-26,Boston,16010,Black Hoodie,L,1
+2026-10-27,Boston,16010,Black Hoodie,L,3
+2026-10-28,Boston,16010,Black Hoodie,L,1
+2026-10-29,Boston,16010,Black Hoodie,L,2
+2026-10-30,Boston,16010,Black Hoodie,L,2
+2026-10-31,Boston,16010,Black Hoodie,L,4
+2026-11-01,Boston,16010,Black Hoodie,L,4
+2026-11-02,Boston,16010,Black Hoodie,L,2
+2026-11-03,Boston,16010,Black Hoodie,L,3
+2026-11-04,Boston,16010,Black Hoodie,L,1
+2026-08-07,Boston,16010,Black Hoodie,XL,1
+2026-08-08,Boston,16010,Black Hoodie,XL,1
+2026-08-09,Boston,16010,Black Hoodie,XL,2
+2026-08-10,Boston,16010,Black Hoodie,XL,1
+2026-08-11,Boston,16010,Black Hoodie,XL,2
+2026-08-12,Boston,16010,Black Hoodie,XL,0
+2026-08-13,Boston,16010,Black Hoodie,XL,1
+2026-08-14,Boston,16010,Black Hoodie,XL,1
+2026-08-15,Boston,16010,Black Hoodie,XL,3
+2026-08-16,Boston,16010,Black Hoodie,XL,2
+2026-08-17,Boston,16010,Black Hoodie,XL,0
+2026-08-18,Boston,16010,Black Hoodie,XL,1
+2026-08-19,Boston,16010,Black Hoodie,XL,1
+2026-08-20,Boston,16010,Black Hoodie,XL,2
+2026-08-21,Boston,16010,Black Hoodie,XL,1
+2026-08-22,Boston,16010,Black Hoodie,XL,1
+2026-08-23,Boston,16010,Black Hoodie,XL,1
+2026-08-24,Boston,16010,Black Hoodie,XL,0
+2026-08-25,Boston,16010,Black Hoodie,XL,2
+2026-08-26,Boston,16010,Black Hoodie,XL,1
+2026-08-27,Boston,16010,Black Hoodie,XL,1
+2026-08-28,Boston,16010,Black Hoodie,XL,1
+2026-08-29,Boston,16010,Black Hoodie,XL,2
+2026-08-30,Boston,16010,Black Hoodie,XL,1
+2026-08-31,Boston,16010,Black Hoodie,XL,2
+2026-09-01,Boston,16010,Black Hoodie,XL,1
+2026-09-02,Boston,16010,Black Hoodie,XL,0
+2026-09-03,Boston,16010,Black Hoodie,XL,1
+2026-09-04,Boston,16010,Black Hoodie,XL,0
+2026-09-05,Boston,16010,Black Hoodie,XL,2
+2026-09-06,Boston,16010,Black Hoodie,XL,1
+2026-09-07,Boston,16010,Black Hoodie,XL,0
+2026-09-08,Boston,16010,Black Hoodie,XL,2
+2026-09-09,Boston,16010,Black Hoodie,XL,1
+2026-09-10,Boston,16010,Black Hoodie,XL,0
+2026-09-11,Boston,16010,Black Hoodie,XL,2
+2026-09-12,Boston,16010,Black Hoodie,XL,1
+2026-09-13,Boston,16010,Black Hoodie,XL,2
+2026-09-14,Boston,16010,Black Hoodie,XL,0
+2026-09-15,Boston,16010,Black Hoodie,XL,0
+2026-09-16,Boston,16010,Black Hoodie,XL,1
+2026-09-17,Boston,16010,Black Hoodie,XL,0
+2026-09-18,Boston,16010,Black Hoodie,XL,1
+2026-09-19,Boston,16010,Black Hoodie,XL,1
+2026-09-20,Boston,16010,Black Hoodie,XL,1
+2026-09-21,Boston,16010,Black Hoodie,XL,2
+2026-09-22,Boston,16010,Black Hoodie,XL,1
+2026-09-23,Boston,16010,Black Hoodie,XL,1
+2026-09-24,Boston,16010,Black Hoodie,XL,0
+2026-09-25,Boston,16010,Black Hoodie,XL,0
+2026-09-26,Boston,16010,Black Hoodie,XL,2
+2026-09-27,Boston,16010,Black Hoodie,XL,2
+2026-09-28,Boston,16010,Black Hoodie,XL,2
+2026-09-29,Boston,16010,Black Hoodie,XL,1
+2026-09-30,Boston,16010,Black Hoodie,XL,2
+2026-10-01,Boston,16010,Black Hoodie,XL,1
+2026-10-02,Boston,16010,Black Hoodie,XL,0
+2026-10-03,Boston,16010,Black Hoodie,XL,2
+2026-10-04,Boston,16010,Black Hoodie,XL,3
+2026-10-05,Boston,16010,Black Hoodie,XL,0
+2026-10-06,Boston,16010,Black Hoodie,XL,2
+2026-10-07,Boston,16010,Black Hoodie,XL,2
+2026-10-08,Boston,16010,Black Hoodie,XL,1
+2026-10-09,Boston,16010,Black Hoodie,XL,1
+2026-10-10,Boston,16010,Black Hoodie,XL,3
+2026-10-11,Boston,16010,Black Hoodie,XL,1
+2026-10-12,Boston,16010,Black Hoodie,XL,1
+2026-10-13,Boston,16010,Black Hoodie,XL,1
+2026-10-14,Boston,16010,Black Hoodie,XL,1
+2026-10-15,Boston,16010,Black Hoodie,XL,1
+2026-10-16,Boston,16010,Black Hoodie,XL,2
+2026-10-17,Boston,16010,Black Hoodie,XL,1
+2026-10-18,Boston,16010,Black Hoodie,XL,1
+2026-10-19,Boston,16010,Black Hoodie,XL,1
+2026-10-20,Boston,16010,Black Hoodie,XL,0
+2026-10-21,Boston,16010,Black Hoodie,XL,1
+2026-10-22,Boston,16010,Black Hoodie,XL,1
+2026-10-23,Boston,16010,Black Hoodie,XL,1
+2026-10-24,Boston,16010,Black Hoodie,XL,1
+2026-10-25,Boston,16010,Black Hoodie,XL,3
+2026-10-26,Boston,16010,Black Hoodie,XL,1
+2026-10-27,Boston,16010,Black Hoodie,XL,1
+2026-10-28,Boston,16010,Black Hoodie,XL,1
+2026-10-29,Boston,16010,Black Hoodie,XL,0
+2026-10-30,Boston,16010,Black Hoodie,XL,1
+2026-10-31,Boston,16010,Black Hoodie,XL,2
+2026-11-01,Boston,16010,Black Hoodie,XL,2
+2026-11-02,Boston,16010,Black Hoodie,XL,2
+2026-11-03,Boston,16010,Black Hoodie,XL,1
+2026-11-04,Boston,16010,Black Hoodie,XL,0
+2026-08-07,New York,14203,Blue T-shirt,S,2
+2026-08-08,New York,14203,Blue T-shirt,S,2
+2026-08-09,New York,14203,Blue T-shirt,S,2
+2026-08-10,New York,14203,Blue T-shirt,S,2
+2026-08-11,New York,14203,Blue T-shirt,S,1
+2026-08-12,New York,14203,Blue T-shirt,S,1
+2026-08-13,New York,14203,Blue T-shirt,S,1
+2026-08-14,New York,14203,Blue T-shirt,S,2
+2026-08-15,New York,14203,Blue T-shirt,S,2
+2026-08-16,New York,14203,Blue T-shirt,S,2
+2026-08-17,New York,14203,Blue T-shirt,S,2
+2026-08-18,New York,14203,Blue T-shirt,S,1
+2026-08-19,New York,14203,Blue T-shirt,S,2
+2026-08-20,New York,14203,Blue T-shirt,S,1
+2026-08-21,New York,14203,Blue T-shirt,S,1
+2026-08-22,New York,14203,Blue T-shirt,S,3
+2026-08-23,New York,14203,Blue T-shirt,S,3
+2026-08-24,New York,14203,Blue T-shirt,S,2
+2026-08-25,New York,14203,Blue T-shirt,S,2
+2026-08-26,New York,14203,Blue T-shirt,S,2
+2026-08-27,New York,14203,Blue T-shirt,S,1
+2026-08-28,New York,14203,Blue T-shirt,S,1
+2026-08-29,New York,14203,Blue T-shirt,S,2
+2026-08-30,New York,14203,Blue T-shirt,S,3
+2026-08-31,New York,14203,Blue T-shirt,S,2
+2026-09-01,New York,14203,Blue T-shirt,S,2
+2026-09-02,New York,14203,Blue T-shirt,S,2
+2026-09-03,New York,14203,Blue T-shirt,S,3
+2026-09-04,New York,14203,Blue T-shirt,S,2
+2026-09-05,New York,14203,Blue T-shirt,S,2
+2026-09-06,New York,14203,Blue T-shirt,S,3
+2026-09-07,New York,14203,Blue T-shirt,S,1
+2026-09-08,New York,14203,Blue T-shirt,S,2
+2026-09-09,New York,14203,Blue T-shirt,S,1
+2026-09-10,New York,14203,Blue T-shirt,S,1
+2026-09-11,New York,14203,Blue T-shirt,S,2
+2026-09-12,New York,14203,Blue T-shirt,S,2
+2026-09-13,New York,14203,Blue T-shirt,S,3
+2026-09-14,New York,14203,Blue T-shirt,S,2
+2026-09-15,New York,14203,Blue T-shirt,S,2
+2026-09-16,New York,14203,Blue T-shirt,S,2
+2026-09-17,New York,14203,Blue T-shirt,S,3
+2026-09-18,New York,14203,Blue T-shirt,S,2
+2026-09-19,New York,14203,Blue T-shirt,S,3
+2026-09-20,New York,14203,Blue T-shirt,S,3
+2026-09-21,New York,14203,Blue T-shirt,S,1
+2026-09-22,New York,14203,Blue T-shirt,S,2
+2026-09-23,New York,14203,Blue T-shirt,S,2
+2026-09-24,New York,14203,Blue T-shirt,S,1
+2026-09-25,New York,14203,Blue T-shirt,S,1
+2026-09-26,New York,14203,Blue T-shirt,S,3
+2026-09-27,New York,14203,Blue T-shirt,S,2
+2026-09-28,New York,14203,Blue T-shirt,S,1
+2026-09-29,New York,14203,Blue T-shirt,S,1
+2026-09-30,New York,14203,Blue T-shirt,S,2
+2026-10-01,New York,14203,Blue T-shirt,S,2
+2026-10-02,New York,14203,Blue T-shirt,S,1
+2026-10-03,New York,14203,Blue T-shirt,S,2
+2026-10-04,New York,14203,Blue T-shirt,S,3
+2026-10-05,New York,14203,Blue T-shirt,S,1
+2026-10-06,New York,14203,Blue T-shirt,S,2
+2026-10-07,New York,14203,Blue T-shirt,S,1
+2026-10-08,New York,14203,Blue T-shirt,S,1
+2026-10-09,New York,14203,Blue T-shirt,S,1
+2026-10-10,New York,14203,Blue T-shirt,S,2
+2026-10-11,New York,14203,Blue T-shirt,S,3
+2026-10-12,New York,14203,Blue T-shirt,S,2
+2026-10-13,New York,14203,Blue T-shirt,S,2
+2026-10-14,New York,14203,Blue T-shirt,S,1
+2026-10-15,New York,14203,Blue T-shirt,S,1
+2026-10-16,New York,14203,Blue T-shirt,S,1
+2026-10-17,New York,14203,Blue T-shirt,S,3
+2026-10-18,New York,14203,Blue T-shirt,S,3
+2026-10-19,New York,14203,Blue T-shirt,S,1
+2026-10-20,New York,14203,Blue T-shirt,S,2
+2026-10-21,New York,14203,Blue T-shirt,S,2
+2026-10-22,New York,14203,Blue T-shirt,S,1
+2026-10-23,New York,14203,Blue T-shirt,S,1
+2026-10-24,New York,14203,Blue T-shirt,S,3
+2026-10-25,New York,14203,Blue T-shirt,S,2
+2026-10-26,New York,14203,Blue T-shirt,S,1
+2026-10-27,New York,14203,Blue T-shirt,S,1
+2026-10-28,New York,14203,Blue T-shirt,S,2
+2026-10-29,New York,14203,Blue T-shirt,S,2
+2026-10-30,New York,14203,Blue T-shirt,S,2
+2026-10-31,New York,14203,Blue T-shirt,S,2
+2026-11-01,New York,14203,Blue T-shirt,S,2
+2026-11-02,New York,14203,Blue T-shirt,S,2
+2026-11-03,New York,14203,Blue T-shirt,S,1
+2026-11-04,New York,14203,Blue T-shirt,S,1
+2026-08-07,New York,14203,Blue T-shirt,M,3
+2026-08-08,New York,14203,Blue T-shirt,M,4
+2026-08-09,New York,14203,Blue T-shirt,M,5
+2026-08-10,New York,14203,Blue T-shirt,M,3
+2026-08-11,New York,14203,Blue T-shirt,M,2
+2026-08-12,New York,14203,Blue T-shirt,M,4
+2026-08-13,New York,14203,Blue T-shirt,M,3
+2026-08-14,New York,14203,Blue T-shirt,M,3
+2026-08-15,New York,14203,Blue T-shirt,M,6
+2026-08-16,New York,14203,Blue T-shirt,M,5
+2026-08-17,New York,14203,Blue T-shirt,M,4
+2026-08-18,New York,14203,Blue T-shirt,M,4
+2026-08-19,New York,14203,Blue T-shirt,M,2
+2026-08-20,New York,14203,Blue T-shirt,M,4
+2026-08-21,New York,14203,Blue T-shirt,M,2
+2026-08-22,New York,14203,Blue T-shirt,M,4
+2026-08-23,New York,14203,Blue T-shirt,M,6
+2026-08-24,New York,14203,Blue T-shirt,M,4
+2026-08-25,New York,14203,Blue T-shirt,M,3
+2026-08-26,New York,14203,Blue T-shirt,M,3
+2026-08-27,New York,14203,Blue T-shirt,M,4
+2026-08-28,New York,14203,Blue T-shirt,M,3
+2026-08-29,New York,14203,Blue T-shirt,M,4
+2026-08-30,New York,14203,Blue T-shirt,M,4
+2026-08-31,New York,14203,Blue T-shirt,M,3
+2026-09-01,New York,14203,Blue T-shirt,M,4
+2026-09-02,New York,14203,Blue T-shirt,M,3
+2026-09-03,New York,14203,Blue T-shirt,M,4
+2026-09-04,New York,14203,Blue T-shirt,M,4
+2026-09-05,New York,14203,Blue T-shirt,M,4
+2026-09-06,New York,14203,Blue T-shirt,M,6
+2026-09-07,New York,14203,Blue T-shirt,M,3
+2026-09-08,New York,14203,Blue T-shirt,M,3
+2026-09-09,New York,14203,Blue T-shirt,M,3
+2026-09-10,New York,14203,Blue T-shirt,M,3
+2026-09-11,New York,14203,Blue T-shirt,M,3
+2026-09-12,New York,14203,Blue T-shirt,M,5
+2026-09-13,New York,14203,Blue T-shirt,M,5
+2026-09-14,New York,14203,Blue T-shirt,M,3
+2026-09-15,New York,14203,Blue T-shirt,M,3
+2026-09-16,New York,14203,Blue T-shirt,M,2
+2026-09-17,New York,14203,Blue T-shirt,M,3
+2026-09-18,New York,14203,Blue T-shirt,M,4
+2026-09-19,New York,14203,Blue T-shirt,M,5
+2026-09-20,New York,14203,Blue T-shirt,M,6
+2026-09-21,New York,14203,Blue T-shirt,M,4
+2026-09-22,New York,14203,Blue T-shirt,M,4
+2026-09-23,New York,14203,Blue T-shirt,M,3
+2026-09-24,New York,14203,Blue T-shirt,M,2
+2026-09-25,New York,14203,Blue T-shirt,M,3
+2026-09-26,New York,14203,Blue T-shirt,M,5
+2026-09-27,New York,14203,Blue T-shirt,M,6
+2026-09-28,New York,14203,Blue T-shirt,M,4
+2026-09-29,New York,14203,Blue T-shirt,M,3
+2026-09-30,New York,14203,Blue T-shirt,M,4
+2026-10-01,New York,14203,Blue T-shirt,M,3
+2026-10-02,New York,14203,Blue T-shirt,M,4
+2026-10-03,New York,14203,Blue T-shirt,M,6
+2026-10-04,New York,14203,Blue T-shirt,M,5
+2026-10-05,New York,14203,Blue T-shirt,M,4
+2026-10-06,New York,14203,Blue T-shirt,M,3
+2026-10-07,New York,14203,Blue T-shirt,M,3
+2026-10-08,New York,14203,Blue T-shirt,M,3
+2026-10-09,New York,14203,Blue T-shirt,M,4
+2026-10-10,New York,14203,Blue T-shirt,M,5
+2026-10-11,New York,14203,Blue T-shirt,M,4
+2026-10-12,New York,14203,Blue T-shirt,M,2
+2026-10-13,New York,14203,Blue T-shirt,M,3
+2026-10-14,New York,14203,Blue T-shirt,M,3
+2026-10-15,New York,14203,Blue T-shirt,M,3
+2026-10-16,New York,14203,Blue T-shirt,M,2
+2026-10-17,New York,14203,Blue T-shirt,M,5
+2026-10-18,New York,14203,Blue T-shirt,M,5
+2026-10-19,New York,14203,Blue T-shirt,M,3
+2026-10-20,New York,14203,Blue T-shirt,M,2
+2026-10-21,New York,14203,Blue T-shirt,M,4
+2026-10-22,New York,14203,Blue T-shirt,M,2
+2026-10-23,New York,14203,Blue T-shirt,M,4
+2026-10-24,New York,14203,Blue T-shirt,M,6
+2026-10-25,New York,14203,Blue T-shirt,M,5
+2026-10-26,New York,14203,Blue T-shirt,M,3
+2026-10-27,New York,14203,Blue T-shirt,M,3
+2026-10-28,New York,14203,Blue T-shirt,M,3
+2026-10-29,New York,14203,Blue T-shirt,M,4
+2026-10-30,New York,14203,Blue T-shirt,M,4
+2026-10-31,New York,14203,Blue T-shirt,M,5
+2026-11-01,New York,14203,Blue T-shirt,M,6
+2026-11-02,New York,14203,Blue T-shirt,M,4
+2026-11-03,New York,14203,Blue T-shirt,M,3
+2026-11-04,New York,14203,Blue T-shirt,M,3
+2026-08-07,New York,14203,Blue T-shirt,L,3
+2026-08-08,New York,14203,Blue T-shirt,L,4
+2026-08-09,New York,14203,Blue T-shirt,L,4
+2026-08-10,New York,14203,Blue T-shirt,L,4
+2026-08-11,New York,14203,Blue T-shirt,L,3
+2026-08-12,New York,14203,Blue T-shirt,L,4
+2026-08-13,New York,14203,Blue T-shirt,L,3
+2026-08-14,New York,14203,Blue T-shirt,L,3
+2026-08-15,New York,14203,Blue T-shirt,L,5
+2026-08-16,New York,14203,Blue T-shirt,L,5
+2026-08-17,New York,14203,Blue T-shirt,L,3
+2026-08-18,New York,14203,Blue T-shirt,L,3
+2026-08-19,New York,14203,Blue T-shirt,L,3
+2026-08-20,New York,14203,Blue T-shirt,L,3
+2026-08-21,New York,14203,Blue T-shirt,L,3
+2026-08-22,New York,14203,Blue T-shirt,L,5
+2026-08-23,New York,14203,Blue T-shirt,L,5
+2026-08-24,New York,14203,Blue T-shirt,L,3
+2026-08-25,New York,14203,Blue T-shirt,L,4
+2026-08-26,New York,14203,Blue T-shirt,L,3
+2026-08-27,New York,14203,Blue T-shirt,L,2
+2026-08-28,New York,14203,Blue T-shirt,L,2
+2026-08-29,New York,14203,Blue T-shirt,L,5
+2026-08-30,New York,14203,Blue T-shirt,L,5
+2026-08-31,New York,14203,Blue T-shirt,L,4
+2026-09-01,New York,14203,Blue T-shirt,L,4
+2026-09-02,New York,14203,Blue T-shirt,L,4
+2026-09-03,New York,14203,Blue T-shirt,L,4
+2026-09-04,New York,14203,Blue T-shirt,L,3
+2026-09-05,New York,14203,Blue T-shirt,L,5
+2026-09-06,New York,14203,Blue T-shirt,L,4
+2026-09-07,New York,14203,Blue T-shirt,L,3
+2026-09-08,New York,14203,Blue T-shirt,L,4
+2026-09-09,New York,14203,Blue T-shirt,L,4
+2026-09-10,New York,14203,Blue T-shirt,L,3
+2026-09-11,New York,14203,Blue T-shirt,L,3
+2026-09-12,New York,14203,Blue T-shirt,L,6
+2026-09-13,New York,14203,Blue T-shirt,L,5
+2026-09-14,New York,14203,Blue T-shirt,L,3
+2026-09-15,New York,14203,Blue T-shirt,L,4
+2026-09-16,New York,14203,Blue T-shirt,L,4
+2026-09-17,New York,14203,Blue T-shirt,L,4
+2026-09-18,New York,14203,Blue T-shirt,L,4
+2026-09-19,New York,14203,Blue T-shirt,L,6
+2026-09-20,New York,14203,Blue T-shirt,L,5
+2026-09-21,New York,14203,Blue T-shirt,L,3
+2026-09-22,New York,14203,Blue T-shirt,L,3
+2026-09-23,New York,14203,Blue T-shirt,L,3
+2026-09-24,New York,14203,Blue T-shirt,L,3
+2026-09-25,New York,14203,Blue T-shirt,L,3
+2026-09-26,New York,14203,Blue T-shirt,L,4
+2026-09-27,New York,14203,Blue T-shirt,L,5
+2026-09-28,New York,14203,Blue T-shirt,L,4
+2026-09-29,New York,14203,Blue T-shirt,L,3
+2026-09-30,New York,14203,Blue T-shirt,L,3
+2026-10-01,New York,14203,Blue T-shirt,L,2
+2026-10-02,New York,14203,Blue T-shirt,L,2
+2026-10-03,New York,14203,Blue T-shirt,L,6
+2026-10-04,New York,14203,Blue T-shirt,L,4
+2026-10-05,New York,14203,Blue T-shirt,L,4
+2026-10-06,New York,14203,Blue T-shirt,L,4
+2026-10-07,New York,14203,Blue T-shirt,L,4
+2026-10-08,New York,14203,Blue T-shirt,L,2
+2026-10-09,New York,14203,Blue T-shirt,L,3
+2026-10-10,New York,14203,Blue T-shirt,L,6
+2026-10-11,New York,14203,Blue T-shirt,L,4
+2026-10-12,New York,14203,Blue T-shirt,L,3
+2026-10-13,New York,14203,Blue T-shirt,L,3
+2026-10-14,New York,14203,Blue T-shirt,L,4
+2026-10-15,New York,14203,Blue T-shirt,L,4
+2026-10-16,New York,14203,Blue T-shirt,L,4
+2026-10-17,New York,14203,Blue T-shirt,L,4
+2026-10-18,New York,14203,Blue T-shirt,L,5
+2026-10-19,New York,14203,Blue T-shirt,L,3
+2026-10-20,New York,14203,Blue T-shirt,L,4
+2026-10-21,New York,14203,Blue T-shirt,L,3
+2026-10-22,New York,14203,Blue T-shirt,L,3
+2026-10-23,New York,14203,Blue T-shirt,L,3
+2026-10-24,New York,14203,Blue T-shirt,L,6
+2026-10-25,New York,14203,Blue T-shirt,L,5
+2026-10-26,New York,14203,Blue T-shirt,L,3
+2026-10-27,New York,14203,Blue T-shirt,L,3
+2026-10-28,New York,14203,Blue T-shirt,L,4
+2026-10-29,New York,14203,Blue T-shirt,L,3
+2026-10-30,New York,14203,Blue T-shirt,L,4
+2026-10-31,New York,14203,Blue T-shirt,L,5
+2026-11-01,New York,14203,Blue T-shirt,L,6
+2026-11-02,New York,14203,Blue T-shirt,L,4
+2026-11-03,New York,14203,Blue T-shirt,L,3
+2026-11-04,New York,14203,Blue T-shirt,L,3
+2026-08-07,New York,14203,Blue T-shirt,XL,1
+2026-08-08,New York,14203,Blue T-shirt,XL,3
+2026-08-09,New York,14203,Blue T-shirt,XL,3
+2026-08-10,New York,14203,Blue T-shirt,XL,2
+2026-08-11,New York,14203,Blue T-shirt,XL,2
+2026-08-12,New York,14203,Blue T-shirt,XL,1
+2026-08-13,New York,14203,Blue T-shirt,XL,1
+2026-08-14,New York,14203,Blue T-shirt,XL,2
+2026-08-15,New York,14203,Blue T-shirt,XL,3
+2026-08-16,New York,14203,Blue T-shirt,XL,3
+2026-08-17,New York,14203,Blue T-shirt,XL,1
+2026-08-18,New York,14203,Blue T-shirt,XL,2
+2026-08-19,New York,14203,Blue T-shirt,XL,2
+2026-08-20,New York,14203,Blue T-shirt,XL,1
+2026-08-21,New York,14203,Blue T-shirt,XL,2
+2026-08-22,New York,14203,Blue T-shirt,XL,2
+2026-08-23,New York,14203,Blue T-shirt,XL,3
+2026-08-24,New York,14203,Blue T-shirt,XL,1
+2026-08-25,New York,14203,Blue T-shirt,XL,1
+2026-08-26,New York,14203,Blue T-shirt,XL,2
+2026-08-27,New York,14203,Blue T-shirt,XL,1
+2026-08-28,New York,14203,Blue T-shirt,XL,2
+2026-08-29,New York,14203,Blue T-shirt,XL,2
+2026-08-30,New York,14203,Blue T-shirt,XL,2
+2026-08-31,New York,14203,Blue T-shirt,XL,1
+2026-09-01,New York,14203,Blue T-shirt,XL,2
+2026-09-02,New York,14203,Blue T-shirt,XL,1
+2026-09-03,New York,14203,Blue T-shirt,XL,3
+2026-09-04,New York,14203,Blue T-shirt,XL,1
+2026-09-05,New York,14203,Blue T-shirt,XL,2
+2026-09-06,New York,14203,Blue T-shirt,XL,3
+2026-09-07,New York,14203,Blue T-shirt,XL,2
+2026-09-08,New York,14203,Blue T-shirt,XL,2
+2026-09-09,New York,14203,Blue T-shirt,XL,2
+2026-09-10,New York,14203,Blue T-shirt,XL,1
+2026-09-11,New York,14203,Blue T-shirt,XL,1
+2026-09-12,New York,14203,Blue T-shirt,XL,3
+2026-09-13,New York,14203,Blue T-shirt,XL,3
+2026-09-14,New York,14203,Blue T-shirt,XL,1
+2026-09-15,New York,14203,Blue T-shirt,XL,2
+2026-09-16,New York,14203,Blue T-shirt,XL,1
+2026-09-17,New York,14203,Blue T-shirt,XL,1
+2026-09-18,New York,14203,Blue T-shirt,XL,1
+2026-09-19,New York,14203,Blue T-shirt,XL,2
+2026-09-20,New York,14203,Blue T-shirt,XL,3
+2026-09-21,New York,14203,Blue T-shirt,XL,2
+2026-09-22,New York,14203,Blue T-shirt,XL,2
+2026-09-23,New York,14203,Blue T-shirt,XL,2
+2026-09-24,New York,14203,Blue T-shirt,XL,1
+2026-09-25,New York,14203,Blue T-shirt,XL,1
+2026-09-26,New York,14203,Blue T-shirt,XL,2
+2026-09-27,New York,14203,Blue T-shirt,XL,2
+2026-09-28,New York,14203,Blue T-shirt,XL,1
+2026-09-29,New York,14203,Blue T-shirt,XL,2
+2026-09-30,New York,14203,Blue T-shirt,XL,2
+2026-10-01,New York,14203,Blue T-shirt,XL,1
+2026-10-02,New York,14203,Blue T-shirt,XL,2
+2026-10-03,New York,14203,Blue T-shirt,XL,3
+2026-10-04,New York,14203,Blue T-shirt,XL,2
+2026-10-05,New York,14203,Blue T-shirt,XL,2
+2026-10-06,New York,14203,Blue T-shirt,XL,1
+2026-10-07,New York,14203,Blue T-shirt,XL,1
+2026-10-08,New York,14203,Blue T-shirt,XL,1
+2026-10-09,New York,14203,Blue T-shirt,XL,2
+2026-10-10,New York,14203,Blue T-shirt,XL,2
+2026-10-11,New York,14203,Blue T-shirt,XL,2
+2026-10-12,New York,14203,Blue T-shirt,XL,2
+2026-10-13,New York,14203,Blue T-shirt,XL,1
+2026-10-14,New York,14203,Blue T-shirt,XL,3
+2026-10-15,New York,14203,Blue T-shirt,XL,1
+2026-10-16,New York,14203,Blue T-shirt,XL,2
+2026-10-17,New York,14203,Blue T-shirt,XL,3
+2026-10-18,New York,14203,Blue T-shirt,XL,4
+2026-10-19,New York,14203,Blue T-shirt,XL,2
+2026-10-20,New York,14203,Blue T-shirt,XL,1
+2026-10-21,New York,14203,Blue T-shirt,XL,2
+2026-10-22,New York,14203,Blue T-shirt,XL,2
+2026-10-23,New York,14203,Blue T-shirt,XL,3
+2026-10-24,New York,14203,Blue T-shirt,XL,2
+2026-10-25,New York,14203,Blue T-shirt,XL,2
+2026-10-26,New York,14203,Blue T-shirt,XL,2
+2026-10-27,New York,14203,Blue T-shirt,XL,1
+2026-10-28,New York,14203,Blue T-shirt,XL,2
+2026-10-29,New York,14203,Blue T-shirt,XL,2
+2026-10-30,New York,14203,Blue T-shirt,XL,2
+2026-10-31,New York,14203,Blue T-shirt,XL,3
+2026-11-01,New York,14203,Blue T-shirt,XL,2
+2026-11-02,New York,14203,Blue T-shirt,XL,1
+2026-11-03,New York,14203,Blue T-shirt,XL,2
+2026-11-04,New York,14203,Blue T-shirt,XL,2
+2026-08-07,New York,15500,Red Jeans,S,0
+2026-08-08,New York,15500,Red Jeans,S,2
+2026-08-09,New York,15500,Red Jeans,S,1
+2026-08-10,New York,15500,Red Jeans,S,1
+2026-08-11,New York,15500,Red Jeans,S,1
+2026-08-12,New York,15500,Red Jeans,S,2
+2026-08-13,New York,15500,Red Jeans,S,0
+2026-08-14,New York,15500,Red Jeans,S,2
+2026-08-15,New York,15500,Red Jeans,S,1
+2026-08-16,New York,15500,Red Jeans,S,1
+2026-08-17,New York,15500,Red Jeans,S,0
+2026-08-18,New York,15500,Red Jeans,S,0
+2026-08-19,New York,15500,Red Jeans,S,0
+2026-08-20,New York,15500,Red Jeans,S,2
+2026-08-21,New York,15500,Red Jeans,S,1
+2026-08-22,New York,15500,Red Jeans,S,3
+2026-08-23,New York,15500,Red Jeans,S,2
+2026-08-24,New York,15500,Red Jeans,S,0
+2026-08-25,New York,15500,Red Jeans,S,1
+2026-08-26,New York,15500,Red Jeans,S,0
+2026-08-27,New York,15500,Red Jeans,S,1
+2026-08-28,New York,15500,Red Jeans,S,2
+2026-08-29,New York,15500,Red Jeans,S,2
+2026-08-30,New York,15500,Red Jeans,S,1
+2026-08-31,New York,15500,Red Jeans,S,0
+2026-09-01,New York,15500,Red Jeans,S,1
+2026-09-02,New York,15500,Red Jeans,S,2
+2026-09-03,New York,15500,Red Jeans,S,1
+2026-09-04,New York,15500,Red Jeans,S,2
+2026-09-05,New York,15500,Red Jeans,S,1
+2026-09-06,New York,15500,Red Jeans,S,2
+2026-09-07,New York,15500,Red Jeans,S,1
+2026-09-08,New York,15500,Red Jeans,S,1
+2026-09-09,New York,15500,Red Jeans,S,2
+2026-09-10,New York,15500,Red Jeans,S,1
+2026-09-11,New York,15500,Red Jeans,S,2
+2026-09-12,New York,15500,Red Jeans,S,2
+2026-09-13,New York,15500,Red Jeans,S,1
+2026-09-14,New York,15500,Red Jeans,S,1
+2026-09-15,New York,15500,Red Jeans,S,2
+2026-09-16,New York,15500,Red Jeans,S,1
+2026-09-17,New York,15500,Red Jeans,S,1
+2026-09-18,New York,15500,Red Jeans,S,0
+2026-09-19,New York,15500,Red Jeans,S,2
+2026-09-20,New York,15500,Red Jeans,S,1
+2026-09-21,New York,15500,Red Jeans,S,1
+2026-09-22,New York,15500,Red Jeans,S,1
+2026-09-23,New York,15500,Red Jeans,S,1
+2026-09-24,New York,15500,Red Jeans,S,1
+2026-09-25,New York,15500,Red Jeans,S,0
+2026-09-26,New York,15500,Red Jeans,S,2
+2026-09-27,New York,15500,Red Jeans,S,1
+2026-09-28,New York,15500,Red Jeans,S,2
+2026-09-29,New York,15500,Red Jeans,S,1
+2026-09-30,New York,15500,Red Jeans,S,2
+2026-10-01,New York,15500,Red Jeans,S,2
+2026-10-02,New York,15500,Red Jeans,S,0
+2026-10-03,New York,15500,Red Jeans,S,2
+2026-10-04,New York,15500,Red Jeans,S,1
+2026-10-05,New York,15500,Red Jeans,S,2
+2026-10-06,New York,15500,Red Jeans,S,1
+2026-10-07,New York,15500,Red Jeans,S,2
+2026-10-08,New York,15500,Red Jeans,S,0
+2026-10-09,New York,15500,Red Jeans,S,1
+2026-10-10,New York,15500,Red Jeans,S,2
+2026-10-11,New York,15500,Red Jeans,S,1
+2026-10-12,New York,15500,Red Jeans,S,0
+2026-10-13,New York,15500,Red Jeans,S,2
+2026-10-14,New York,15500,Red Jeans,S,1
+2026-10-15,New York,15500,Red Jeans,S,1
+2026-10-16,New York,15500,Red Jeans,S,1
+2026-10-17,New York,15500,Red Jeans,S,2
+2026-10-18,New York,15500,Red Jeans,S,2
+2026-10-19,New York,15500,Red Jeans,S,2
+2026-10-20,New York,15500,Red Jeans,S,1
+2026-10-21,New York,15500,Red Jeans,S,1
+2026-10-22,New York,15500,Red Jeans,S,1
+2026-10-23,New York,15500,Red Jeans,S,1
+2026-10-24,New York,15500,Red Jeans,S,1
+2026-10-25,New York,15500,Red Jeans,S,2
+2026-10-26,New York,15500,Red Jeans,S,0
+2026-10-27,New York,15500,Red Jeans,S,0
+2026-10-28,New York,15500,Red Jeans,S,1
+2026-10-29,New York,15500,Red Jeans,S,1
+2026-10-30,New York,15500,Red Jeans,S,1
+2026-10-31,New York,15500,Red Jeans,S,2
+2026-11-01,New York,15500,Red Jeans,S,1
+2026-11-02,New York,15500,Red Jeans,S,0
+2026-11-03,New York,15500,Red Jeans,S,1
+2026-11-04,New York,15500,Red Jeans,S,2
+2026-08-07,New York,15500,Red Jeans,M,1
+2026-08-08,New York,15500,Red Jeans,M,4
+2026-08-09,New York,15500,Red Jeans,M,3
+2026-08-10,New York,15500,Red Jeans,M,1
+2026-08-11,New York,15500,Red Jeans,M,3
+2026-08-12,New York,15500,Red Jeans,M,2
+2026-08-13,New York,15500,Red Jeans,M,3
+2026-08-14,New York,15500,Red Jeans,M,2
+2026-08-15,New York,15500,Red Jeans,M,2
+2026-08-16,New York,15500,Red Jeans,M,3
+2026-08-17,New York,15500,Red Jeans,M,3
+2026-08-18,New York,15500,Red Jeans,M,2
+2026-08-19,New York,15500,Red Jeans,M,2
+2026-08-20,New York,15500,Red Jeans,M,1
+2026-08-21,New York,15500,Red Jeans,M,2
+2026-08-22,New York,15500,Red Jeans,M,4
+2026-08-23,New York,15500,Red Jeans,M,4
+2026-08-24,New York,15500,Red Jeans,M,2
+2026-08-25,New York,15500,Red Jeans,M,3
+2026-08-26,New York,15500,Red Jeans,M,2
+2026-08-27,New York,15500,Red Jeans,M,3
+2026-08-28,New York,15500,Red Jeans,M,2
+2026-08-29,New York,15500,Red Jeans,M,2
+2026-08-30,New York,15500,Red Jeans,M,2
+2026-08-31,New York,15500,Red Jeans,M,1
+2026-09-01,New York,15500,Red Jeans,M,3
+2026-09-02,New York,15500,Red Jeans,M,1
+2026-09-03,New York,15500,Red Jeans,M,2
+2026-09-04,New York,15500,Red Jeans,M,2
+2026-09-05,New York,15500,Red Jeans,M,4
+2026-09-06,New York,15500,Red Jeans,M,3
+2026-09-07,New York,15500,Red Jeans,M,2
+2026-09-08,New York,15500,Red Jeans,M,1
+2026-09-09,New York,15500,Red Jeans,M,2
+2026-09-10,New York,15500,Red Jeans,M,3
+2026-09-11,New York,15500,Red Jeans,M,2
+2026-09-12,New York,15500,Red Jeans,M,3
+2026-09-13,New York,15500,Red Jeans,M,4
+2026-09-14,New York,15500,Red Jeans,M,3
+2026-09-15,New York,15500,Red Jeans,M,1
+2026-09-16,New York,15500,Red Jeans,M,3
+2026-09-17,New York,15500,Red Jeans,M,2
+2026-09-18,New York,15500,Red Jeans,M,2
+2026-09-19,New York,15500,Red Jeans,M,3
+2026-09-20,New York,15500,Red Jeans,M,3
+2026-09-21,New York,15500,Red Jeans,M,3
+2026-09-22,New York,15500,Red Jeans,M,2
+2026-09-23,New York,15500,Red Jeans,M,2
+2026-09-24,New York,15500,Red Jeans,M,1
+2026-09-25,New York,15500,Red Jeans,M,3
+2026-09-26,New York,15500,Red Jeans,M,3
+2026-09-27,New York,15500,Red Jeans,M,4
+2026-09-28,New York,15500,Red Jeans,M,1
+2026-09-29,New York,15500,Red Jeans,M,1
+2026-09-30,New York,15500,Red Jeans,M,1
+2026-10-01,New York,15500,Red Jeans,M,1
+2026-10-02,New York,15500,Red Jeans,M,2
+2026-10-03,New York,15500,Red Jeans,M,3
+2026-10-04,New York,15500,Red Jeans,M,3
+2026-10-05,New York,15500,Red Jeans,M,3
+2026-10-06,New York,15500,Red Jeans,M,3
+2026-10-07,New York,15500,Red Jeans,M,3
+2026-10-08,New York,15500,Red Jeans,M,1
+2026-10-09,New York,15500,Red Jeans,M,2
+2026-10-10,New York,15500,Red Jeans,M,3
+2026-10-11,New York,15500,Red Jeans,M,2
+2026-10-12,New York,15500,Red Jeans,M,2
+2026-10-13,New York,15500,Red Jeans,M,2
+2026-10-14,New York,15500,Red Jeans,M,2
+2026-10-15,New York,15500,Red Jeans,M,1
+2026-10-16,New York,15500,Red Jeans,M,3
+2026-10-17,New York,15500,Red Jeans,M,2
+2026-10-18,New York,15500,Red Jeans,M,3
+2026-10-19,New York,15500,Red Jeans,M,2
+2026-10-20,New York,15500,Red Jeans,M,2
+2026-10-21,New York,15500,Red Jeans,M,3
+2026-10-22,New York,15500,Red Jeans,M,2
+2026-10-23,New York,15500,Red Jeans,M,3
+2026-10-24,New York,15500,Red Jeans,M,2
+2026-10-25,New York,15500,Red Jeans,M,2
+2026-10-26,New York,15500,Red Jeans,M,2
+2026-10-27,New York,15500,Red Jeans,M,2
+2026-10-28,New York,15500,Red Jeans,M,2
+2026-10-29,New York,15500,Red Jeans,M,2
+2026-10-30,New York,15500,Red Jeans,M,2
+2026-10-31,New York,15500,Red Jeans,M,3
+2026-11-01,New York,15500,Red Jeans,M,3
+2026-11-02,New York,15500,Red Jeans,M,2
+2026-11-03,New York,15500,Red Jeans,M,1
+2026-11-04,New York,15500,Red Jeans,M,3
+2026-08-07,New York,15500,Red Jeans,L,2
+2026-08-08,New York,15500,Red Jeans,L,4
+2026-08-09,New York,15500,Red Jeans,L,3
+2026-08-10,New York,15500,Red Jeans,L,2
+2026-08-11,New York,15500,Red Jeans,L,1
+2026-08-12,New York,15500,Red Jeans,L,1
+2026-08-13,New York,15500,Red Jeans,L,2
+2026-08-14,New York,15500,Red Jeans,L,2
+2026-08-15,New York,15500,Red Jeans,L,2
+2026-08-16,New York,15500,Red Jeans,L,3
+2026-08-17,New York,15500,Red Jeans,L,2
+2026-08-18,New York,15500,Red Jeans,L,2
+2026-08-19,New York,15500,Red Jeans,L,2
+2026-08-20,New York,15500,Red Jeans,L,3
+2026-08-21,New York,15500,Red Jeans,L,3
+2026-08-22,New York,15500,Red Jeans,L,2
+2026-08-23,New York,15500,Red Jeans,L,3
+2026-08-24,New York,15500,Red Jeans,L,2
+2026-08-25,New York,15500,Red Jeans,L,2
+2026-08-26,New York,15500,Red Jeans,L,2
+2026-08-27,New York,15500,Red Jeans,L,1
+2026-08-28,New York,15500,Red Jeans,L,1
+2026-08-29,New York,15500,Red Jeans,L,2
+2026-08-30,New York,15500,Red Jeans,L,3
+2026-08-31,New York,15500,Red Jeans,L,2
+2026-09-01,New York,15500,Red Jeans,L,2
+2026-09-02,New York,15500,Red Jeans,L,1
+2026-09-03,New York,15500,Red Jeans,L,3
+2026-09-04,New York,15500,Red Jeans,L,1
+2026-09-05,New York,15500,Red Jeans,L,3
+2026-09-06,New York,15500,Red Jeans,L,3
+2026-09-07,New York,15500,Red Jeans,L,2
+2026-09-08,New York,15500,Red Jeans,L,2
+2026-09-09,New York,15500,Red Jeans,L,2
+2026-09-10,New York,15500,Red Jeans,L,2
+2026-09-11,New York,15500,Red Jeans,L,2
+2026-09-12,New York,15500,Red Jeans,L,3
+2026-09-13,New York,15500,Red Jeans,L,2
+2026-09-14,New York,15500,Red Jeans,L,3
+2026-09-15,New York,15500,Red Jeans,L,2
+2026-09-16,New York,15500,Red Jeans,L,3
+2026-09-17,New York,15500,Red Jeans,L,1
+2026-09-18,New York,15500,Red Jeans,L,2
+2026-09-19,New York,15500,Red Jeans,L,2
+2026-09-20,New York,15500,Red Jeans,L,3
+2026-09-21,New York,15500,Red Jeans,L,3
+2026-09-22,New York,15500,Red Jeans,L,2
+2026-09-23,New York,15500,Red Jeans,L,2
+2026-09-24,New York,15500,Red Jeans,L,2
+2026-09-25,New York,15500,Red Jeans,L,3
+2026-09-26,New York,15500,Red Jeans,L,3
+2026-09-27,New York,15500,Red Jeans,L,4
+2026-09-28,New York,15500,Red Jeans,L,2
+2026-09-29,New York,15500,Red Jeans,L,2
+2026-09-30,New York,15500,Red Jeans,L,2
+2026-10-01,New York,15500,Red Jeans,L,2
+2026-10-02,New York,15500,Red Jeans,L,2
+2026-10-03,New York,15500,Red Jeans,L,2
+2026-10-04,New York,15500,Red Jeans,L,3
+2026-10-05,New York,15500,Red Jeans,L,1
+2026-10-06,New York,15500,Red Jeans,L,2
+2026-10-07,New York,15500,Red Jeans,L,2
+2026-10-08,New York,15500,Red Jeans,L,1
+2026-10-09,New York,15500,Red Jeans,L,3
+2026-10-10,New York,15500,Red Jeans,L,3
+2026-10-11,New York,15500,Red Jeans,L,2
+2026-10-12,New York,15500,Red Jeans,L,3
+2026-10-13,New York,15500,Red Jeans,L,2
+2026-10-14,New York,15500,Red Jeans,L,3
+2026-10-15,New York,15500,Red Jeans,L,2
+2026-10-16,New York,15500,Red Jeans,L,3
+2026-10-17,New York,15500,Red Jeans,L,4
+2026-10-18,New York,15500,Red Jeans,L,2
+2026-10-19,New York,15500,Red Jeans,L,2
+2026-10-20,New York,15500,Red Jeans,L,2
+2026-10-21,New York,15500,Red Jeans,L,1
+2026-10-22,New York,15500,Red Jeans,L,1
+2026-10-23,New York,15500,Red Jeans,L,2
+2026-10-24,New York,15500,Red Jeans,L,3
+2026-10-25,New York,15500,Red Jeans,L,3
+2026-10-26,New York,15500,Red Jeans,L,2
+2026-10-27,New York,15500,Red Jeans,L,2
+2026-10-28,New York,15500,Red Jeans,L,2
+2026-10-29,New York,15500,Red Jeans,L,2
+2026-10-30,New York,15500,Red Jeans,L,1
+2026-10-31,New York,15500,Red Jeans,L,4
+2026-11-01,New York,15500,Red Jeans,L,4
+2026-11-02,New York,15500,Red Jeans,L,2
+2026-11-03,New York,15500,Red Jeans,L,2
+2026-11-04,New York,15500,Red Jeans,L,3
+2026-08-07,New York,15500,Red Jeans,XL,1
+2026-08-08,New York,15500,Red Jeans,XL,2
+2026-08-09,New York,15500,Red Jeans,XL,1
+2026-08-10,New York,15500,Red Jeans,XL,2
+2026-08-11,New York,15500,Red Jeans,XL,1
+2026-08-12,New York,15500,Red Jeans,XL,1
+2026-08-13,New York,15500,Red Jeans,XL,2
+2026-08-14,New York,15500,Red Jeans,XL,1
+2026-08-15,New York,15500,Red Jeans,XL,2
+2026-08-16,New York,15500,Red Jeans,XL,2
+2026-08-17,New York,15500,Red Jeans,XL,1
+2026-08-18,New York,15500,Red Jeans,XL,0
+2026-08-19,New York,15500,Red Jeans,XL,1
+2026-08-20,New York,15500,Red Jeans,XL,2
+2026-08-21,New York,15500,Red Jeans,XL,2
+2026-08-22,New York,15500,Red Jeans,XL,2
+2026-08-23,New York,15500,Red Jeans,XL,2
+2026-08-24,New York,15500,Red Jeans,XL,1
+2026-08-25,New York,15500,Red Jeans,XL,1
+2026-08-26,New York,15500,Red Jeans,XL,0
+2026-08-27,New York,15500,Red Jeans,XL,1
+2026-08-28,New York,15500,Red Jeans,XL,1
+2026-08-29,New York,15500,Red Jeans,XL,2
+2026-08-30,New York,15500,Red Jeans,XL,1
+2026-08-31,New York,15500,Red Jeans,XL,1
+2026-09-01,New York,15500,Red Jeans,XL,0
+2026-09-02,New York,15500,Red Jeans,XL,2
+2026-09-03,New York,15500,Red Jeans,XL,0
+2026-09-04,New York,15500,Red Jeans,XL,0
+2026-09-05,New York,15500,Red Jeans,XL,1
+2026-09-06,New York,15500,Red Jeans,XL,1
+2026-09-07,New York,15500,Red Jeans,XL,1
+2026-09-08,New York,15500,Red Jeans,XL,1
+2026-09-09,New York,15500,Red Jeans,XL,2
+2026-09-10,New York,15500,Red Jeans,XL,2
+2026-09-11,New York,15500,Red Jeans,XL,2
+2026-09-12,New York,15500,Red Jeans,XL,2
+2026-09-13,New York,15500,Red Jeans,XL,1
+2026-09-14,New York,15500,Red Jeans,XL,0
+2026-09-15,New York,15500,Red Jeans,XL,0
+2026-09-16,New York,15500,Red Jeans,XL,1
+2026-09-17,New York,15500,Red Jeans,XL,1
+2026-09-18,New York,15500,Red Jeans,XL,1
+2026-09-19,New York,15500,Red Jeans,XL,1
+2026-09-20,New York,15500,Red Jeans,XL,1
+2026-09-21,New York,15500,Red Jeans,XL,2
+2026-09-22,New York,15500,Red Jeans,XL,1
+2026-09-23,New York,15500,Red Jeans,XL,1
+2026-09-24,New York,15500,Red Jeans,XL,2
+2026-09-25,New York,15500,Red Jeans,XL,1
+2026-09-26,New York,15500,Red Jeans,XL,2
+2026-09-27,New York,15500,Red Jeans,XL,2
+2026-09-28,New York,15500,Red Jeans,XL,1
+2026-09-29,New York,15500,Red Jeans,XL,0
+2026-09-30,New York,15500,Red Jeans,XL,0
+2026-10-01,New York,15500,Red Jeans,XL,1
+2026-10-02,New York,15500,Red Jeans,XL,0
+2026-10-03,New York,15500,Red Jeans,XL,2
+2026-10-04,New York,15500,Red Jeans,XL,1
+2026-10-05,New York,15500,Red Jeans,XL,1
+2026-10-06,New York,15500,Red Jeans,XL,0
+2026-10-07,New York,15500,Red Jeans,XL,1
+2026-10-08,New York,15500,Red Jeans,XL,1
+2026-10-09,New York,15500,Red Jeans,XL,1
+2026-10-10,New York,15500,Red Jeans,XL,2
+2026-10-11,New York,15500,Red Jeans,XL,2
+2026-10-12,New York,15500,Red Jeans,XL,1
+2026-10-13,New York,15500,Red Jeans,XL,0
+2026-10-14,New York,15500,Red Jeans,XL,1
+2026-10-15,New York,15500,Red Jeans,XL,1
+2026-10-16,New York,15500,Red Jeans,XL,2
+2026-10-17,New York,15500,Red Jeans,XL,2
+2026-10-18,New York,15500,Red Jeans,XL,2
+2026-10-19,New York,15500,Red Jeans,XL,2
+2026-10-20,New York,15500,Red Jeans,XL,1
+2026-10-21,New York,15500,Red Jeans,XL,1
+2026-10-22,New York,15500,Red Jeans,XL,1
+2026-10-23,New York,15500,Red Jeans,XL,1
+2026-10-24,New York,15500,Red Jeans,XL,1
+2026-10-25,New York,15500,Red Jeans,XL,1
+2026-10-26,New York,15500,Red Jeans,XL,1
+2026-10-27,New York,15500,Red Jeans,XL,0
+2026-10-28,New York,15500,Red Jeans,XL,1
+2026-10-29,New York,15500,Red Jeans,XL,2
+2026-10-30,New York,15500,Red Jeans,XL,1
+2026-10-31,New York,15500,Red Jeans,XL,1
+2026-11-01,New York,15500,Red Jeans,XL,2
+2026-11-02,New York,15500,Red Jeans,XL,1
+2026-11-03,New York,15500,Red Jeans,XL,0
+2026-11-04,New York,15500,Red Jeans,XL,1
+2026-08-07,New York,16010,Black Hoodie,S,2
+2026-08-08,New York,16010,Black Hoodie,S,3
+2026-08-09,New York,16010,Black Hoodie,S,1
+2026-08-10,New York,16010,Black Hoodie,S,1
+2026-08-11,New York,16010,Black Hoodie,S,2
+2026-08-12,New York,16010,Black Hoodie,S,1
+2026-08-13,New York,16010,Black Hoodie,S,2
+2026-08-14,New York,16010,Black Hoodie,S,0
+2026-08-15,New York,16010,Black Hoodie,S,2
+2026-08-16,New York,16010,Black Hoodie,S,3
+2026-08-17,New York,16010,Black Hoodie,S,1
+2026-08-18,New York,16010,Black Hoodie,S,2
+2026-08-19,New York,16010,Black Hoodie,S,2
+2026-08-20,New York,16010,Black Hoodie,S,1
+2026-08-21,New York,16010,Black Hoodie,S,1
+2026-08-22,New York,16010,Black Hoodie,S,3
+2026-08-23,New York,16010,Black Hoodie,S,2
+2026-08-24,New York,16010,Black Hoodie,S,2
+2026-08-25,New York,16010,Black Hoodie,S,2
+2026-08-26,New York,16010,Black Hoodie,S,1
+2026-08-27,New York,16010,Black Hoodie,S,2
+2026-08-28,New York,16010,Black Hoodie,S,2
+2026-08-29,New York,16010,Black Hoodie,S,3
+2026-08-30,New York,16010,Black Hoodie,S,3
+2026-08-31,New York,16010,Black Hoodie,S,2
+2026-09-01,New York,16010,Black Hoodie,S,1
+2026-09-02,New York,16010,Black Hoodie,S,2
+2026-09-03,New York,16010,Black Hoodie,S,1
+2026-09-04,New York,16010,Black Hoodie,S,2
+2026-09-05,New York,16010,Black Hoodie,S,3
+2026-09-06,New York,16010,Black Hoodie,S,2
+2026-09-07,New York,16010,Black Hoodie,S,1
+2026-09-08,New York,16010,Black Hoodie,S,2
+2026-09-09,New York,16010,Black Hoodie,S,2
+2026-09-10,New York,16010,Black Hoodie,S,2
+2026-09-11,New York,16010,Black Hoodie,S,2
+2026-09-12,New York,16010,Black Hoodie,S,1
+2026-09-13,New York,16010,Black Hoodie,S,2
+2026-09-14,New York,16010,Black Hoodie,S,1
+2026-09-15,New York,16010,Black Hoodie,S,2
+2026-09-16,New York,16010,Black Hoodie,S,1
+2026-09-17,New York,16010,Black Hoodie,S,2
+2026-09-18,New York,16010,Black Hoodie,S,2
+2026-09-19,New York,16010,Black Hoodie,S,2
+2026-09-20,New York,16010,Black Hoodie,S,3
+2026-09-21,New York,16010,Black Hoodie,S,2
+2026-09-22,New York,16010,Black Hoodie,S,1
+2026-09-23,New York,16010,Black Hoodie,S,1
+2026-09-24,New York,16010,Black Hoodie,S,1
+2026-09-25,New York,16010,Black Hoodie,S,1
+2026-09-26,New York,16010,Black Hoodie,S,2
+2026-09-27,New York,16010,Black Hoodie,S,2
+2026-09-28,New York,16010,Black Hoodie,S,1
+2026-09-29,New York,16010,Black Hoodie,S,2
+2026-09-30,New York,16010,Black Hoodie,S,2
+2026-10-01,New York,16010,Black Hoodie,S,2
+2026-10-02,New York,16010,Black Hoodie,S,2
+2026-10-03,New York,16010,Black Hoodie,S,2
+2026-10-04,New York,16010,Black Hoodie,S,3
+2026-10-05,New York,16010,Black Hoodie,S,2
+2026-10-06,New York,16010,Black Hoodie,S,2
+2026-10-07,New York,16010,Black Hoodie,S,1
+2026-10-08,New York,16010,Black Hoodie,S,1
+2026-10-09,New York,16010,Black Hoodie,S,2
+2026-10-10,New York,16010,Black Hoodie,S,2
+2026-10-11,New York,16010,Black Hoodie,S,2
+2026-10-12,New York,16010,Black Hoodie,S,1
+2026-10-13,New York,16010,Black Hoodie,S,1
+2026-10-14,New York,16010,Black Hoodie,S,1
+2026-10-15,New York,16010,Black Hoodie,S,1
+2026-10-16,New York,16010,Black Hoodie,S,2
+2026-10-17,New York,16010,Black Hoodie,S,3
+2026-10-18,New York,16010,Black Hoodie,S,2
+2026-10-19,New York,16010,Black Hoodie,S,2
+2026-10-20,New York,16010,Black Hoodie,S,0
+2026-10-21,New York,16010,Black Hoodie,S,2
+2026-10-22,New York,16010,Black Hoodie,S,2
+2026-10-23,New York,16010,Black Hoodie,S,1
+2026-10-24,New York,16010,Black Hoodie,S,2
+2026-10-25,New York,16010,Black Hoodie,S,2
+2026-10-26,New York,16010,Black Hoodie,S,1
+2026-10-27,New York,16010,Black Hoodie,S,1
+2026-10-28,New York,16010,Black Hoodie,S,2
+2026-10-29,New York,16010,Black Hoodie,S,2
+2026-10-30,New York,16010,Black Hoodie,S,1
+2026-10-31,New York,16010,Black Hoodie,S,2
+2026-11-01,New York,16010,Black Hoodie,S,3
+2026-11-02,New York,16010,Black Hoodie,S,1
+2026-11-03,New York,16010,Black Hoodie,S,2
+2026-11-04,New York,16010,Black Hoodie,S,1
+2026-08-07,New York,16010,Black Hoodie,M,2
+2026-08-08,New York,16010,Black Hoodie,M,4
+2026-08-09,New York,16010,Black Hoodie,M,5
+2026-08-10,New York,16010,Black Hoodie,M,3
+2026-08-11,New York,16010,Black Hoodie,M,3
+2026-08-12,New York,16010,Black Hoodie,M,3
+2026-08-13,New York,16010,Black Hoodie,M,3
+2026-08-14,New York,16010,Black Hoodie,M,3
+2026-08-15,New York,16010,Black Hoodie,M,5
+2026-08-16,New York,16010,Black Hoodie,M,4
+2026-08-17,New York,16010,Black Hoodie,M,2
+2026-08-18,New York,16010,Black Hoodie,M,3
+2026-08-19,New York,16010,Black Hoodie,M,4
+2026-08-20,New York,16010,Black Hoodie,M,2
+2026-08-21,New York,16010,Black Hoodie,M,3
+2026-08-22,New York,16010,Black Hoodie,M,5
+2026-08-23,New York,16010,Black Hoodie,M,4
+2026-08-24,New York,16010,Black Hoodie,M,3
+2026-08-25,New York,16010,Black Hoodie,M,2
+2026-08-26,New York,16010,Black Hoodie,M,3
+2026-08-27,New York,16010,Black Hoodie,M,3
+2026-08-28,New York,16010,Black Hoodie,M,3
+2026-08-29,New York,16010,Black Hoodie,M,4
+2026-08-30,New York,16010,Black Hoodie,M,4
+2026-08-31,New York,16010,Black Hoodie,M,3
+2026-09-01,New York,16010,Black Hoodie,M,2
+2026-09-02,New York,16010,Black Hoodie,M,2
+2026-09-03,New York,16010,Black Hoodie,M,3
+2026-09-04,New York,16010,Black Hoodie,M,2
+2026-09-05,New York,16010,Black Hoodie,M,5
+2026-09-06,New York,16010,Black Hoodie,M,5
+2026-09-07,New York,16010,Black Hoodie,M,3
+2026-09-08,New York,16010,Black Hoodie,M,3
+2026-09-09,New York,16010,Black Hoodie,M,3
+2026-09-10,New York,16010,Black Hoodie,M,2
+2026-09-11,New York,16010,Black Hoodie,M,3
+2026-09-12,New York,16010,Black Hoodie,M,5
+2026-09-13,New York,16010,Black Hoodie,M,5
+2026-09-14,New York,16010,Black Hoodie,M,3
+2026-09-15,New York,16010,Black Hoodie,M,4
+2026-09-16,New York,16010,Black Hoodie,M,3
+2026-09-17,New York,16010,Black Hoodie,M,3
+2026-09-18,New York,16010,Black Hoodie,M,2
+2026-09-19,New York,16010,Black Hoodie,M,4
+2026-09-20,New York,16010,Black Hoodie,M,4
+2026-09-21,New York,16010,Black Hoodie,M,4
+2026-09-22,New York,16010,Black Hoodie,M,4
+2026-09-23,New York,16010,Black Hoodie,M,2
+2026-09-24,New York,16010,Black Hoodie,M,4
+2026-09-25,New York,16010,Black Hoodie,M,2
+2026-09-26,New York,16010,Black Hoodie,M,4
+2026-09-27,New York,16010,Black Hoodie,M,5
+2026-09-28,New York,16010,Black Hoodie,M,3
+2026-09-29,New York,16010,Black Hoodie,M,4
+2026-09-30,New York,16010,Black Hoodie,M,3
+2026-10-01,New York,16010,Black Hoodie,M,3
+2026-10-02,New York,16010,Black Hoodie,M,4
+2026-10-03,New York,16010,Black Hoodie,M,4
+2026-10-04,New York,16010,Black Hoodie,M,5
+2026-10-05,New York,16010,Black Hoodie,M,4
+2026-10-06,New York,16010,Black Hoodie,M,3
+2026-10-07,New York,16010,Black Hoodie,M,3
+2026-10-08,New York,16010,Black Hoodie,M,3
+2026-10-09,New York,16010,Black Hoodie,M,3
+2026-10-10,New York,16010,Black Hoodie,M,5
+2026-10-11,New York,16010,Black Hoodie,M,4
+2026-10-12,New York,16010,Black Hoodie,M,2
+2026-10-13,New York,16010,Black Hoodie,M,3
+2026-10-14,New York,16010,Black Hoodie,M,3
+2026-10-15,New York,16010,Black Hoodie,M,3
+2026-10-16,New York,16010,Black Hoodie,M,2
+2026-10-17,New York,16010,Black Hoodie,M,4
+2026-10-18,New York,16010,Black Hoodie,M,4
+2026-10-19,New York,16010,Black Hoodie,M,2
+2026-10-20,New York,16010,Black Hoodie,M,3
+2026-10-21,New York,16010,Black Hoodie,M,3
+2026-10-22,New York,16010,Black Hoodie,M,3
+2026-10-23,New York,16010,Black Hoodie,M,4
+2026-10-24,New York,16010,Black Hoodie,M,4
+2026-10-25,New York,16010,Black Hoodie,M,4
+2026-10-26,New York,16010,Black Hoodie,M,2
+2026-10-27,New York,16010,Black Hoodie,M,4
+2026-10-28,New York,16010,Black Hoodie,M,3
+2026-10-29,New York,16010,Black Hoodie,M,2
+2026-10-30,New York,16010,Black Hoodie,M,3
+2026-10-31,New York,16010,Black Hoodie,M,4
+2026-11-01,New York,16010,Black Hoodie,M,5
+2026-11-02,New York,16010,Black Hoodie,M,4
+2026-11-03,New York,16010,Black Hoodie,M,2
+2026-11-04,New York,16010,Black Hoodie,M,2
+2026-08-07,New York,16010,Black Hoodie,L,2
+2026-08-08,New York,16010,Black Hoodie,L,4
+2026-08-09,New York,16010,Black Hoodie,L,5
+2026-08-10,New York,16010,Black Hoodie,L,3
+2026-08-11,New York,16010,Black Hoodie,L,2
+2026-08-12,New York,16010,Black Hoodie,L,3
+2026-08-13,New York,16010,Black Hoodie,L,3
+2026-08-14,New York,16010,Black Hoodie,L,2
+2026-08-15,New York,16010,Black Hoodie,L,4
+2026-08-16,New York,16010,Black Hoodie,L,5
+2026-08-17,New York,16010,Black Hoodie,L,2
+2026-08-18,New York,16010,Black Hoodie,L,3
+2026-08-19,New York,16010,Black Hoodie,L,2
+2026-08-20,New York,16010,Black Hoodie,L,4
+2026-08-21,New York,16010,Black Hoodie,L,3
+2026-08-22,New York,16010,Black Hoodie,L,4
+2026-08-23,New York,16010,Black Hoodie,L,5
+2026-08-24,New York,16010,Black Hoodie,L,3
+2026-08-25,New York,16010,Black Hoodie,L,3
+2026-08-26,New York,16010,Black Hoodie,L,2
+2026-08-27,New York,16010,Black Hoodie,L,2
+2026-08-28,New York,16010,Black Hoodie,L,3
+2026-08-29,New York,16010,Black Hoodie,L,4
+2026-08-30,New York,16010,Black Hoodie,L,4
+2026-08-31,New York,16010,Black Hoodie,L,2
+2026-09-01,New York,16010,Black Hoodie,L,4
+2026-09-02,New York,16010,Black Hoodie,L,4
+2026-09-03,New York,16010,Black Hoodie,L,4
+2026-09-04,New York,16010,Black Hoodie,L,3
+2026-09-05,New York,16010,Black Hoodie,L,4
+2026-09-06,New York,16010,Black Hoodie,L,5
+2026-09-07,New York,16010,Black Hoodie,L,4
+2026-09-08,New York,16010,Black Hoodie,L,4
+2026-09-09,New York,16010,Black Hoodie,L,3
+2026-09-10,New York,16010,Black Hoodie,L,3
+2026-09-11,New York,16010,Black Hoodie,L,3
+2026-09-12,New York,16010,Black Hoodie,L,4
+2026-09-13,New York,16010,Black Hoodie,L,4
+2026-09-14,New York,16010,Black Hoodie,L,3
+2026-09-15,New York,16010,Black Hoodie,L,3
+2026-09-16,New York,16010,Black Hoodie,L,3
+2026-09-17,New York,16010,Black Hoodie,L,4
+2026-09-18,New York,16010,Black Hoodie,L,2
+2026-09-19,New York,16010,Black Hoodie,L,5
+2026-09-20,New York,16010,Black Hoodie,L,5
+2026-09-21,New York,16010,Black Hoodie,L,4
+2026-09-22,New York,16010,Black Hoodie,L,3
+2026-09-23,New York,16010,Black Hoodie,L,4
+2026-09-24,New York,16010,Black Hoodie,L,3
+2026-09-25,New York,16010,Black Hoodie,L,2
+2026-09-26,New York,16010,Black Hoodie,L,4
+2026-09-27,New York,16010,Black Hoodie,L,4
+2026-09-28,New York,16010,Black Hoodie,L,3
+2026-09-29,New York,16010,Black Hoodie,L,4
+2026-09-30,New York,16010,Black Hoodie,L,4
+2026-10-01,New York,16010,Black Hoodie,L,2
+2026-10-02,New York,16010,Black Hoodie,L,3
+2026-10-03,New York,16010,Black Hoodie,L,4
+2026-10-04,New York,16010,Black Hoodie,L,4
+2026-10-05,New York,16010,Black Hoodie,L,3
+2026-10-06,New York,16010,Black Hoodie,L,3
+2026-10-07,New York,16010,Black Hoodie,L,4
+2026-10-08,New York,16010,Black Hoodie,L,2
+2026-10-09,New York,16010,Black Hoodie,L,3
+2026-10-10,New York,16010,Black Hoodie,L,5
+2026-10-11,New York,16010,Black Hoodie,L,5
+2026-10-12,New York,16010,Black Hoodie,L,3
+2026-10-13,New York,16010,Black Hoodie,L,4
+2026-10-14,New York,16010,Black Hoodie,L,3
+2026-10-15,New York,16010,Black Hoodie,L,4
+2026-10-16,New York,16010,Black Hoodie,L,2
+2026-10-17,New York,16010,Black Hoodie,L,5
+2026-10-18,New York,16010,Black Hoodie,L,6
+2026-10-19,New York,16010,Black Hoodie,L,2
+2026-10-20,New York,16010,Black Hoodie,L,4
+2026-10-21,New York,16010,Black Hoodie,L,3
+2026-10-22,New York,16010,Black Hoodie,L,2
+2026-10-23,New York,16010,Black Hoodie,L,3
+2026-10-24,New York,16010,Black Hoodie,L,4
+2026-10-25,New York,16010,Black Hoodie,L,5
+2026-10-26,New York,16010,Black Hoodie,L,3
+2026-10-27,New York,16010,Black Hoodie,L,3
+2026-10-28,New York,16010,Black Hoodie,L,3
+2026-10-29,New York,16010,Black Hoodie,L,3
+2026-10-30,New York,16010,Black Hoodie,L,3
+2026-10-31,New York,16010,Black Hoodie,L,4
+2026-11-01,New York,16010,Black Hoodie,L,5
+2026-11-02,New York,16010,Black Hoodie,L,3
+2026-11-03,New York,16010,Black Hoodie,L,2
+2026-11-04,New York,16010,Black Hoodie,L,4
+2026-08-07,New York,16010,Black Hoodie,XL,1
+2026-08-08,New York,16010,Black Hoodie,XL,3
+2026-08-09,New York,16010,Black Hoodie,XL,3
+2026-08-10,New York,16010,Black Hoodie,XL,1
+2026-08-11,New York,16010,Black Hoodie,XL,1
+2026-08-12,New York,16010,Black Hoodie,XL,2
+2026-08-13,New York,16010,Black Hoodie,XL,1
+2026-08-14,New York,16010,Black Hoodie,XL,1
+2026-08-15,New York,16010,Black Hoodie,XL,2
+2026-08-16,New York,16010,Black Hoodie,XL,3
+2026-08-17,New York,16010,Black Hoodie,XL,2
+2026-08-18,New York,16010,Black Hoodie,XL,1
+2026-08-19,New York,16010,Black Hoodie,XL,1
+2026-08-20,New York,16010,Black Hoodie,XL,1
+2026-08-21,New York,16010,Black Hoodie,XL,1
+2026-08-22,New York,16010,Black Hoodie,XL,3
+2026-08-23,New York,16010,Black Hoodie,XL,2
+2026-08-24,New York,16010,Black Hoodie,XL,2
+2026-08-25,New York,16010,Black Hoodie,XL,2
+2026-08-26,New York,16010,Black Hoodie,XL,1
+2026-08-27,New York,16010,Black Hoodie,XL,2
+2026-08-28,New York,16010,Black Hoodie,XL,2
+2026-08-29,New York,16010,Black Hoodie,XL,3
+2026-08-30,New York,16010,Black Hoodie,XL,2
+2026-08-31,New York,16010,Black Hoodie,XL,1
+2026-09-01,New York,16010,Black Hoodie,XL,2
+2026-09-02,New York,16010,Black Hoodie,XL,1
+2026-09-03,New York,16010,Black Hoodie,XL,2
+2026-09-04,New York,16010,Black Hoodie,XL,1
+2026-09-05,New York,16010,Black Hoodie,XL,3
+2026-09-06,New York,16010,Black Hoodie,XL,2
+2026-09-07,New York,16010,Black Hoodie,XL,2
+2026-09-08,New York,16010,Black Hoodie,XL,1
+2026-09-09,New York,16010,Black Hoodie,XL,1
+2026-09-10,New York,16010,Black Hoodie,XL,2
+2026-09-11,New York,16010,Black Hoodie,XL,2
+2026-09-12,New York,16010,Black Hoodie,XL,3
+2026-09-13,New York,16010,Black Hoodie,XL,3
+2026-09-14,New York,16010,Black Hoodie,XL,1
+2026-09-15,New York,16010,Black Hoodie,XL,2
+2026-09-16,New York,16010,Black Hoodie,XL,1
+2026-09-17,New York,16010,Black Hoodie,XL,2
+2026-09-18,New York,16010,Black Hoodie,XL,0
+2026-09-19,New York,16010,Black Hoodie,XL,2
+2026-09-20,New York,16010,Black Hoodie,XL,2
+2026-09-21,New York,16010,Black Hoodie,XL,2
+2026-09-22,New York,16010,Black Hoodie,XL,2
+2026-09-23,New York,16010,Black Hoodie,XL,2
+2026-09-24,New York,16010,Black Hoodie,XL,1
+2026-09-25,New York,16010,Black Hoodie,XL,1
+2026-09-26,New York,16010,Black Hoodie,XL,1
+2026-09-27,New York,16010,Black Hoodie,XL,2
+2026-09-28,New York,16010,Black Hoodie,XL,0
+2026-09-29,New York,16010,Black Hoodie,XL,1
+2026-09-30,New York,16010,Black Hoodie,XL,1
+2026-10-01,New York,16010,Black Hoodie,XL,2
+2026-10-02,New York,16010,Black Hoodie,XL,0
+2026-10-03,New York,16010,Black Hoodie,XL,3
+2026-10-04,New York,16010,Black Hoodie,XL,3
+2026-10-05,New York,16010,Black Hoodie,XL,2
+2026-10-06,New York,16010,Black Hoodie,XL,2
+2026-10-07,New York,16010,Black Hoodie,XL,1
+2026-10-08,New York,16010,Black Hoodie,XL,1
+2026-10-09,New York,16010,Black Hoodie,XL,1
+2026-10-10,New York,16010,Black Hoodie,XL,2
+2026-10-11,New York,16010,Black Hoodie,XL,2
+2026-10-12,New York,16010,Black Hoodie,XL,2
+2026-10-13,New York,16010,Black Hoodie,XL,1
+2026-10-14,New York,16010,Black Hoodie,XL,1
+2026-10-15,New York,16010,Black Hoodie,XL,1
+2026-10-16,New York,16010,Black Hoodie,XL,1
+2026-10-17,New York,16010,Black Hoodie,XL,2
+2026-10-18,New York,16010,Black Hoodie,XL,3
+2026-10-19,New York,16010,Black Hoodie,XL,1
+2026-10-20,New York,16010,Black Hoodie,XL,2
+2026-10-21,New York,16010,Black Hoodie,XL,2
+2026-10-22,New York,16010,Black Hoodie,XL,2
+2026-10-23,New York,16010,Black Hoodie,XL,2
+2026-10-24,New York,16010,Black Hoodie,XL,3
+2026-10-25,New York,16010,Black Hoodie,XL,1
+2026-10-26,New York,16010,Black Hoodie,XL,1
+2026-10-27,New York,16010,Black Hoodie,XL,2
+2026-10-28,New York,16010,Black Hoodie,XL,1
+2026-10-29,New York,16010,Black Hoodie,XL,0
+2026-10-30,New York,16010,Black Hoodie,XL,1
+2026-10-31,New York,16010,Black Hoodie,XL,2
+2026-11-01,New York,16010,Black Hoodie,XL,2
+2026-11-02,New York,16010,Black Hoodie,XL,2
+2026-11-03,New York,16010,Black Hoodie,XL,2
+2026-11-04,New York,16010,Black Hoodie,XL,2
+2026-08-07,Phoenix,14203,Blue T-shirt,S,0
+2026-08-08,Phoenix,14203,Blue T-shirt,S,1
+2026-08-09,Phoenix,14203,Blue T-shirt,S,0
+2026-08-10,Phoenix,14203,Blue T-shirt,S,0
+2026-08-11,Phoenix,14203,Blue T-shirt,S,1
+2026-08-12,Phoenix,14203,Blue T-shirt,S,1
+2026-08-13,Phoenix,14203,Blue T-shirt,S,1
+2026-08-14,Phoenix,14203,Blue T-shirt,S,0
+2026-08-15,Phoenix,14203,Blue T-shirt,S,0
+2026-08-16,Phoenix,14203,Blue T-shirt,S,2
+2026-08-17,Phoenix,14203,Blue T-shirt,S,1
+2026-08-18,Phoenix,14203,Blue T-shirt,S,1
+2026-08-19,Phoenix,14203,Blue T-shirt,S,0
+2026-08-20,Phoenix,14203,Blue T-shirt,S,1
+2026-08-21,Phoenix,14203,Blue T-shirt,S,0
+2026-08-22,Phoenix,14203,Blue T-shirt,S,2
+2026-08-23,Phoenix,14203,Blue T-shirt,S,1
+2026-08-24,Phoenix,14203,Blue T-shirt,S,1
+2026-08-25,Phoenix,14203,Blue T-shirt,S,1
+2026-08-26,Phoenix,14203,Blue T-shirt,S,0
+2026-08-27,Phoenix,14203,Blue T-shirt,S,0
+2026-08-28,Phoenix,14203,Blue T-shirt,S,0
+2026-08-29,Phoenix,14203,Blue T-shirt,S,0
+2026-08-30,Phoenix,14203,Blue T-shirt,S,2
+2026-08-31,Phoenix,14203,Blue T-shirt,S,0
+2026-09-01,Phoenix,14203,Blue T-shirt,S,1
+2026-09-02,Phoenix,14203,Blue T-shirt,S,0
+2026-09-03,Phoenix,14203,Blue T-shirt,S,1
+2026-09-04,Phoenix,14203,Blue T-shirt,S,0
+2026-09-05,Phoenix,14203,Blue T-shirt,S,2
+2026-09-06,Phoenix,14203,Blue T-shirt,S,1
+2026-09-07,Phoenix,14203,Blue T-shirt,S,1
+2026-09-08,Phoenix,14203,Blue T-shirt,S,2
+2026-09-09,Phoenix,14203,Blue T-shirt,S,0
+2026-09-10,Phoenix,14203,Blue T-shirt,S,0
+2026-09-11,Phoenix,14203,Blue T-shirt,S,1
+2026-09-12,Phoenix,14203,Blue T-shirt,S,1
+2026-09-13,Phoenix,14203,Blue T-shirt,S,1
+2026-09-14,Phoenix,14203,Blue T-shirt,S,2
+2026-09-15,Phoenix,14203,Blue T-shirt,S,0
+2026-09-16,Phoenix,14203,Blue T-shirt,S,1
+2026-09-17,Phoenix,14203,Blue T-shirt,S,0
+2026-09-18,Phoenix,14203,Blue T-shirt,S,0
+2026-09-19,Phoenix,14203,Blue T-shirt,S,2
+2026-09-20,Phoenix,14203,Blue T-shirt,S,1
+2026-09-21,Phoenix,14203,Blue T-shirt,S,0
+2026-09-22,Phoenix,14203,Blue T-shirt,S,1
+2026-09-23,Phoenix,14203,Blue T-shirt,S,0
+2026-09-24,Phoenix,14203,Blue T-shirt,S,1
+2026-09-25,Phoenix,14203,Blue T-shirt,S,1
+2026-09-26,Phoenix,14203,Blue T-shirt,S,0
+2026-09-27,Phoenix,14203,Blue T-shirt,S,1
+2026-09-28,Phoenix,14203,Blue T-shirt,S,1
+2026-09-29,Phoenix,14203,Blue T-shirt,S,1
+2026-09-30,Phoenix,14203,Blue T-shirt,S,0
+2026-10-01,Phoenix,14203,Blue T-shirt,S,0
+2026-10-02,Phoenix,14203,Blue T-shirt,S,1
+2026-10-03,Phoenix,14203,Blue T-shirt,S,1
+2026-10-04,Phoenix,14203,Blue T-shirt,S,1
+2026-10-05,Phoenix,14203,Blue T-shirt,S,0
+2026-10-06,Phoenix,14203,Blue T-shirt,S,0
+2026-10-07,Phoenix,14203,Blue T-shirt,S,0
+2026-10-08,Phoenix,14203,Blue T-shirt,S,0
+2026-10-09,Phoenix,14203,Blue T-shirt,S,0
+2026-10-10,Phoenix,14203,Blue T-shirt,S,0
+2026-10-11,Phoenix,14203,Blue T-shirt,S,0
+2026-10-12,Phoenix,14203,Blue T-shirt,S,0
+2026-10-13,Phoenix,14203,Blue T-shirt,S,0
+2026-10-14,Phoenix,14203,Blue T-shirt,S,1
+2026-10-15,Phoenix,14203,Blue T-shirt,S,0
+2026-10-16,Phoenix,14203,Blue T-shirt,S,0
+2026-10-17,Phoenix,14203,Blue T-shirt,S,1
+2026-10-18,Phoenix,14203,Blue T-shirt,S,0
+2026-10-19,Phoenix,14203,Blue T-shirt,S,1
+2026-10-20,Phoenix,14203,Blue T-shirt,S,0
+2026-10-21,Phoenix,14203,Blue T-shirt,S,0
+2026-10-22,Phoenix,14203,Blue T-shirt,S,0
+2026-10-23,Phoenix,14203,Blue T-shirt,S,0
+2026-10-24,Phoenix,14203,Blue T-shirt,S,0
+2026-10-25,Phoenix,14203,Blue T-shirt,S,2
+2026-10-26,Phoenix,14203,Blue T-shirt,S,1
+2026-10-27,Phoenix,14203,Blue T-shirt,S,2
+2026-10-28,Phoenix,14203,Blue T-shirt,S,1
+2026-10-29,Phoenix,14203,Blue T-shirt,S,0
+2026-10-30,Phoenix,14203,Blue T-shirt,S,0
+2026-10-31,Phoenix,14203,Blue T-shirt,S,0
+2026-11-01,Phoenix,14203,Blue T-shirt,S,1
+2026-11-02,Phoenix,14203,Blue T-shirt,S,1
+2026-11-03,Phoenix,14203,Blue T-shirt,S,0
+2026-11-04,Phoenix,14203,Blue T-shirt,S,0
+2026-08-07,Phoenix,14203,Blue T-shirt,M,1
+2026-08-08,Phoenix,14203,Blue T-shirt,M,2
+2026-08-09,Phoenix,14203,Blue T-shirt,M,1
+2026-08-10,Phoenix,14203,Blue T-shirt,M,1
+2026-08-11,Phoenix,14203,Blue T-shirt,M,1
+2026-08-12,Phoenix,14203,Blue T-shirt,M,1
+2026-08-13,Phoenix,14203,Blue T-shirt,M,1
+2026-08-14,Phoenix,14203,Blue T-shirt,M,1
+2026-08-15,Phoenix,14203,Blue T-shirt,M,1
+2026-08-16,Phoenix,14203,Blue T-shirt,M,2
+2026-08-17,Phoenix,14203,Blue T-shirt,M,2
+2026-08-18,Phoenix,14203,Blue T-shirt,M,1
+2026-08-19,Phoenix,14203,Blue T-shirt,M,1
+2026-08-20,Phoenix,14203,Blue T-shirt,M,2
+2026-08-21,Phoenix,14203,Blue T-shirt,M,1
+2026-08-22,Phoenix,14203,Blue T-shirt,M,2
+2026-08-23,Phoenix,14203,Blue T-shirt,M,3
+2026-08-24,Phoenix,14203,Blue T-shirt,M,2
+2026-08-25,Phoenix,14203,Blue T-shirt,M,2
+2026-08-26,Phoenix,14203,Blue T-shirt,M,0
+2026-08-27,Phoenix,14203,Blue T-shirt,M,1
+2026-08-28,Phoenix,14203,Blue T-shirt,M,2
+2026-08-29,Phoenix,14203,Blue T-shirt,M,1
+2026-08-30,Phoenix,14203,Blue T-shirt,M,2
+2026-08-31,Phoenix,14203,Blue T-shirt,M,2
+2026-09-01,Phoenix,14203,Blue T-shirt,M,2
+2026-09-02,Phoenix,14203,Blue T-shirt,M,1
+2026-09-03,Phoenix,14203,Blue T-shirt,M,2
+2026-09-04,Phoenix,14203,Blue T-shirt,M,1
+2026-09-05,Phoenix,14203,Blue T-shirt,M,2
+2026-09-06,Phoenix,14203,Blue T-shirt,M,1
+2026-09-07,Phoenix,14203,Blue T-shirt,M,1
+2026-09-08,Phoenix,14203,Blue T-shirt,M,2
+2026-09-09,Phoenix,14203,Blue T-shirt,M,1
+2026-09-10,Phoenix,14203,Blue T-shirt,M,0
+2026-09-11,Phoenix,14203,Blue T-shirt,M,1
+2026-09-12,Phoenix,14203,Blue T-shirt,M,2
+2026-09-13,Phoenix,14203,Blue T-shirt,M,2
+2026-09-14,Phoenix,14203,Blue T-shirt,M,2
+2026-09-15,Phoenix,14203,Blue T-shirt,M,1
+2026-09-16,Phoenix,14203,Blue T-shirt,M,2
+2026-09-17,Phoenix,14203,Blue T-shirt,M,1
+2026-09-18,Phoenix,14203,Blue T-shirt,M,2
+2026-09-19,Phoenix,14203,Blue T-shirt,M,2
+2026-09-20,Phoenix,14203,Blue T-shirt,M,2
+2026-09-21,Phoenix,14203,Blue T-shirt,M,2
+2026-09-22,Phoenix,14203,Blue T-shirt,M,2
+2026-09-23,Phoenix,14203,Blue T-shirt,M,2
+2026-09-24,Phoenix,14203,Blue T-shirt,M,1
+2026-09-25,Phoenix,14203,Blue T-shirt,M,1
+2026-09-26,Phoenix,14203,Blue T-shirt,M,2
+2026-09-27,Phoenix,14203,Blue T-shirt,M,1
+2026-09-28,Phoenix,14203,Blue T-shirt,M,2
+2026-09-29,Phoenix,14203,Blue T-shirt,M,2
+2026-09-30,Phoenix,14203,Blue T-shirt,M,2
+2026-10-01,Phoenix,14203,Blue T-shirt,M,0
+2026-10-02,Phoenix,14203,Blue T-shirt,M,2
+2026-10-03,Phoenix,14203,Blue T-shirt,M,2
+2026-10-04,Phoenix,14203,Blue T-shirt,M,2
+2026-10-05,Phoenix,14203,Blue T-shirt,M,1
+2026-10-06,Phoenix,14203,Blue T-shirt,M,2
+2026-10-07,Phoenix,14203,Blue T-shirt,M,2
+2026-10-08,Phoenix,14203,Blue T-shirt,M,1
+2026-10-09,Phoenix,14203,Blue T-shirt,M,2
+2026-10-10,Phoenix,14203,Blue T-shirt,M,2
+2026-10-11,Phoenix,14203,Blue T-shirt,M,3
+2026-10-12,Phoenix,14203,Blue T-shirt,M,1
+2026-10-13,Phoenix,14203,Blue T-shirt,M,1
+2026-10-14,Phoenix,14203,Blue T-shirt,M,0
+2026-10-15,Phoenix,14203,Blue T-shirt,M,2
+2026-10-16,Phoenix,14203,Blue T-shirt,M,2
+2026-10-17,Phoenix,14203,Blue T-shirt,M,2
+2026-10-18,Phoenix,14203,Blue T-shirt,M,2
+2026-10-19,Phoenix,14203,Blue T-shirt,M,0
+2026-10-20,Phoenix,14203,Blue T-shirt,M,2
+2026-10-21,Phoenix,14203,Blue T-shirt,M,2
+2026-10-22,Phoenix,14203,Blue T-shirt,M,1
+2026-10-23,Phoenix,14203,Blue T-shirt,M,2
+2026-10-24,Phoenix,14203,Blue T-shirt,M,3
+2026-10-25,Phoenix,14203,Blue T-shirt,M,2
+2026-10-26,Phoenix,14203,Blue T-shirt,M,0
+2026-10-27,Phoenix,14203,Blue T-shirt,M,1
+2026-10-28,Phoenix,14203,Blue T-shirt,M,1
+2026-10-29,Phoenix,14203,Blue T-shirt,M,1
+2026-10-30,Phoenix,14203,Blue T-shirt,M,1
+2026-10-31,Phoenix,14203,Blue T-shirt,M,2
+2026-11-01,Phoenix,14203,Blue T-shirt,M,2
+2026-11-02,Phoenix,14203,Blue T-shirt,M,1
+2026-11-03,Phoenix,14203,Blue T-shirt,M,2
+2026-11-04,Phoenix,14203,Blue T-shirt,M,1
+2026-08-07,Phoenix,14203,Blue T-shirt,L,1
+2026-08-08,Phoenix,14203,Blue T-shirt,L,2
+2026-08-09,Phoenix,14203,Blue T-shirt,L,1
+2026-08-10,Phoenix,14203,Blue T-shirt,L,0
+2026-08-11,Phoenix,14203,Blue T-shirt,L,1
+2026-08-12,Phoenix,14203,Blue T-shirt,L,2
+2026-08-13,Phoenix,14203,Blue T-shirt,L,0
+2026-08-14,Phoenix,14203,Blue T-shirt,L,2
+2026-08-15,Phoenix,14203,Blue T-shirt,L,1
+2026-08-16,Phoenix,14203,Blue T-shirt,L,2
+2026-08-17,Phoenix,14203,Blue T-shirt,L,1
+2026-08-18,Phoenix,14203,Blue T-shirt,L,1
+2026-08-19,Phoenix,14203,Blue T-shirt,L,1
+2026-08-20,Phoenix,14203,Blue T-shirt,L,1
+2026-08-21,Phoenix,14203,Blue T-shirt,L,1
+2026-08-22,Phoenix,14203,Blue T-shirt,L,2
+2026-08-23,Phoenix,14203,Blue T-shirt,L,2
+2026-08-24,Phoenix,14203,Blue T-shirt,L,1
+2026-08-25,Phoenix,14203,Blue T-shirt,L,2
+2026-08-26,Phoenix,14203,Blue T-shirt,L,0
+2026-08-27,Phoenix,14203,Blue T-shirt,L,2
+2026-08-28,Phoenix,14203,Blue T-shirt,L,1
+2026-08-29,Phoenix,14203,Blue T-shirt,L,2
+2026-08-30,Phoenix,14203,Blue T-shirt,L,1
+2026-08-31,Phoenix,14203,Blue T-shirt,L,2
+2026-09-01,Phoenix,14203,Blue T-shirt,L,1
+2026-09-02,Phoenix,14203,Blue T-shirt,L,1
+2026-09-03,Phoenix,14203,Blue T-shirt,L,1
+2026-09-04,Phoenix,14203,Blue T-shirt,L,1
+2026-09-05,Phoenix,14203,Blue T-shirt,L,3
+2026-09-06,Phoenix,14203,Blue T-shirt,L,1
+2026-09-07,Phoenix,14203,Blue T-shirt,L,1
+2026-09-08,Phoenix,14203,Blue T-shirt,L,1
+2026-09-09,Phoenix,14203,Blue T-shirt,L,1
+2026-09-10,Phoenix,14203,Blue T-shirt,L,1
+2026-09-11,Phoenix,14203,Blue T-shirt,L,0
+2026-09-12,Phoenix,14203,Blue T-shirt,L,2
+2026-09-13,Phoenix,14203,Blue T-shirt,L,1
+2026-09-14,Phoenix,14203,Blue T-shirt,L,1
+2026-09-15,Phoenix,14203,Blue T-shirt,L,1
+2026-09-16,Phoenix,14203,Blue T-shirt,L,2
+2026-09-17,Phoenix,14203,Blue T-shirt,L,1
+2026-09-18,Phoenix,14203,Blue T-shirt,L,2
+2026-09-19,Phoenix,14203,Blue T-shirt,L,3
+2026-09-20,Phoenix,14203,Blue T-shirt,L,1
+2026-09-21,Phoenix,14203,Blue T-shirt,L,0
+2026-09-22,Phoenix,14203,Blue T-shirt,L,2
+2026-09-23,Phoenix,14203,Blue T-shirt,L,1
+2026-09-24,Phoenix,14203,Blue T-shirt,L,1
+2026-09-25,Phoenix,14203,Blue T-shirt,L,1
+2026-09-26,Phoenix,14203,Blue T-shirt,L,1
+2026-09-27,Phoenix,14203,Blue T-shirt,L,3
+2026-09-28,Phoenix,14203,Blue T-shirt,L,1
+2026-09-29,Phoenix,14203,Blue T-shirt,L,1
+2026-09-30,Phoenix,14203,Blue T-shirt,L,1
+2026-10-01,Phoenix,14203,Blue T-shirt,L,1
+2026-10-02,Phoenix,14203,Blue T-shirt,L,1
+2026-10-03,Phoenix,14203,Blue T-shirt,L,2
+2026-10-04,Phoenix,14203,Blue T-shirt,L,3
+2026-10-05,Phoenix,14203,Blue T-shirt,L,1
+2026-10-06,Phoenix,14203,Blue T-shirt,L,2
+2026-10-07,Phoenix,14203,Blue T-shirt,L,2
+2026-10-08,Phoenix,14203,Blue T-shirt,L,1
+2026-10-09,Phoenix,14203,Blue T-shirt,L,1
+2026-10-10,Phoenix,14203,Blue T-shirt,L,1
+2026-10-11,Phoenix,14203,Blue T-shirt,L,1
+2026-10-12,Phoenix,14203,Blue T-shirt,L,0
+2026-10-13,Phoenix,14203,Blue T-shirt,L,1
+2026-10-14,Phoenix,14203,Blue T-shirt,L,1
+2026-10-15,Phoenix,14203,Blue T-shirt,L,2
+2026-10-16,Phoenix,14203,Blue T-shirt,L,1
+2026-10-17,Phoenix,14203,Blue T-shirt,L,2
+2026-10-18,Phoenix,14203,Blue T-shirt,L,1
+2026-10-19,Phoenix,14203,Blue T-shirt,L,1
+2026-10-20,Phoenix,14203,Blue T-shirt,L,1
+2026-10-21,Phoenix,14203,Blue T-shirt,L,1
+2026-10-22,Phoenix,14203,Blue T-shirt,L,2
+2026-10-23,Phoenix,14203,Blue T-shirt,L,1
+2026-10-24,Phoenix,14203,Blue T-shirt,L,3
+2026-10-25,Phoenix,14203,Blue T-shirt,L,2
+2026-10-26,Phoenix,14203,Blue T-shirt,L,1
+2026-10-27,Phoenix,14203,Blue T-shirt,L,0
+2026-10-28,Phoenix,14203,Blue T-shirt,L,1
+2026-10-29,Phoenix,14203,Blue T-shirt,L,1
+2026-10-30,Phoenix,14203,Blue T-shirt,L,0
+2026-10-31,Phoenix,14203,Blue T-shirt,L,2
+2026-11-01,Phoenix,14203,Blue T-shirt,L,1
+2026-11-02,Phoenix,14203,Blue T-shirt,L,0
+2026-11-03,Phoenix,14203,Blue T-shirt,L,2
+2026-11-04,Phoenix,14203,Blue T-shirt,L,2
+2026-08-07,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-08,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-09,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-10,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-11,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-12,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-13,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-14,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-15,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-16,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-17,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-18,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-19,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-20,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-21,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-22,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-23,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-24,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-25,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-26,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-27,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-28,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-29,Phoenix,14203,Blue T-shirt,XL,2
+2026-08-30,Phoenix,14203,Blue T-shirt,XL,0
+2026-08-31,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-01,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-02,Phoenix,14203,Blue T-shirt,XL,2
+2026-09-03,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-04,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-05,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-06,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-07,Phoenix,14203,Blue T-shirt,XL,2
+2026-09-08,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-09,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-10,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-11,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-12,Phoenix,14203,Blue T-shirt,XL,2
+2026-09-13,Phoenix,14203,Blue T-shirt,XL,2
+2026-09-14,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-15,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-16,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-17,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-18,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-19,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-20,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-21,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-22,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-23,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-24,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-25,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-26,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-27,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-28,Phoenix,14203,Blue T-shirt,XL,0
+2026-09-29,Phoenix,14203,Blue T-shirt,XL,1
+2026-09-30,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-01,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-02,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-03,Phoenix,14203,Blue T-shirt,XL,2
+2026-10-04,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-05,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-06,Phoenix,14203,Blue T-shirt,XL,2
+2026-10-07,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-08,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-09,Phoenix,14203,Blue T-shirt,XL,2
+2026-10-10,Phoenix,14203,Blue T-shirt,XL,2
+2026-10-11,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-12,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-13,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-14,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-15,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-16,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-17,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-18,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-19,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-20,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-21,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-22,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-23,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-24,Phoenix,14203,Blue T-shirt,XL,2
+2026-10-25,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-26,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-27,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-28,Phoenix,14203,Blue T-shirt,XL,1
+2026-10-29,Phoenix,14203,Blue T-shirt,XL,0
+2026-10-30,Phoenix,14203,Blue T-shirt,XL,2
+2026-10-31,Phoenix,14203,Blue T-shirt,XL,1
+2026-11-01,Phoenix,14203,Blue T-shirt,XL,0
+2026-11-02,Phoenix,14203,Blue T-shirt,XL,1
+2026-11-03,Phoenix,14203,Blue T-shirt,XL,1
+2026-11-04,Phoenix,14203,Blue T-shirt,XL,1
+2026-08-07,Phoenix,15500,Red Jeans,S,0
+2026-08-08,Phoenix,15500,Red Jeans,S,1
+2026-08-09,Phoenix,15500,Red Jeans,S,0
+2026-08-10,Phoenix,15500,Red Jeans,S,0
+2026-08-11,Phoenix,15500,Red Jeans,S,0
+2026-08-12,Phoenix,15500,Red Jeans,S,0
+2026-08-13,Phoenix,15500,Red Jeans,S,0
+2026-08-14,Phoenix,15500,Red Jeans,S,0
+2026-08-15,Phoenix,15500,Red Jeans,S,0
+2026-08-16,Phoenix,15500,Red Jeans,S,1
+2026-08-17,Phoenix,15500,Red Jeans,S,0
+2026-08-18,Phoenix,15500,Red Jeans,S,1
+2026-08-19,Phoenix,15500,Red Jeans,S,0
+2026-08-20,Phoenix,15500,Red Jeans,S,0
+2026-08-21,Phoenix,15500,Red Jeans,S,0
+2026-08-22,Phoenix,15500,Red Jeans,S,1
+2026-08-23,Phoenix,15500,Red Jeans,S,0
+2026-08-24,Phoenix,15500,Red Jeans,S,0
+2026-08-25,Phoenix,15500,Red Jeans,S,1
+2026-08-26,Phoenix,15500,Red Jeans,S,0
+2026-08-27,Phoenix,15500,Red Jeans,S,0
+2026-08-28,Phoenix,15500,Red Jeans,S,1
+2026-08-29,Phoenix,15500,Red Jeans,S,0
+2026-08-30,Phoenix,15500,Red Jeans,S,0
+2026-08-31,Phoenix,15500,Red Jeans,S,1
+2026-09-01,Phoenix,15500,Red Jeans,S,0
+2026-09-02,Phoenix,15500,Red Jeans,S,1
+2026-09-03,Phoenix,15500,Red Jeans,S,0
+2026-09-04,Phoenix,15500,Red Jeans,S,1
+2026-09-05,Phoenix,15500,Red Jeans,S,0
+2026-09-06,Phoenix,15500,Red Jeans,S,1
+2026-09-07,Phoenix,15500,Red Jeans,S,0
+2026-09-08,Phoenix,15500,Red Jeans,S,1
+2026-09-09,Phoenix,15500,Red Jeans,S,0
+2026-09-10,Phoenix,15500,Red Jeans,S,0
+2026-09-11,Phoenix,15500,Red Jeans,S,1
+2026-09-12,Phoenix,15500,Red Jeans,S,0
+2026-09-13,Phoenix,15500,Red Jeans,S,0
+2026-09-14,Phoenix,15500,Red Jeans,S,0
+2026-09-15,Phoenix,15500,Red Jeans,S,1
+2026-09-16,Phoenix,15500,Red Jeans,S,0
+2026-09-17,Phoenix,15500,Red Jeans,S,1
+2026-09-18,Phoenix,15500,Red Jeans,S,1
+2026-09-19,Phoenix,15500,Red Jeans,S,0
+2026-09-20,Phoenix,15500,Red Jeans,S,1
+2026-09-21,Phoenix,15500,Red Jeans,S,0
+2026-09-22,Phoenix,15500,Red Jeans,S,0
+2026-09-23,Phoenix,15500,Red Jeans,S,1
+2026-09-24,Phoenix,15500,Red Jeans,S,0
+2026-09-25,Phoenix,15500,Red Jeans,S,1
+2026-09-26,Phoenix,15500,Red Jeans,S,1
+2026-09-27,Phoenix,15500,Red Jeans,S,2
+2026-09-28,Phoenix,15500,Red Jeans,S,0
+2026-09-29,Phoenix,15500,Red Jeans,S,0
+2026-09-30,Phoenix,15500,Red Jeans,S,0
+2026-10-01,Phoenix,15500,Red Jeans,S,0
+2026-10-02,Phoenix,15500,Red Jeans,S,1
+2026-10-03,Phoenix,15500,Red Jeans,S,0
+2026-10-04,Phoenix,15500,Red Jeans,S,0
+2026-10-05,Phoenix,15500,Red Jeans,S,1
+2026-10-06,Phoenix,15500,Red Jeans,S,0
+2026-10-07,Phoenix,15500,Red Jeans,S,1
+2026-10-08,Phoenix,15500,Red Jeans,S,1
+2026-10-09,Phoenix,15500,Red Jeans,S,0
+2026-10-10,Phoenix,15500,Red Jeans,S,2
+2026-10-11,Phoenix,15500,Red Jeans,S,0
+2026-10-12,Phoenix,15500,Red Jeans,S,0
+2026-10-13,Phoenix,15500,Red Jeans,S,0
+2026-10-14,Phoenix,15500,Red Jeans,S,1
+2026-10-15,Phoenix,15500,Red Jeans,S,0
+2026-10-16,Phoenix,15500,Red Jeans,S,1
+2026-10-17,Phoenix,15500,Red Jeans,S,1
+2026-10-18,Phoenix,15500,Red Jeans,S,0
+2026-10-19,Phoenix,15500,Red Jeans,S,0
+2026-10-20,Phoenix,15500,Red Jeans,S,1
+2026-10-21,Phoenix,15500,Red Jeans,S,1
+2026-10-22,Phoenix,15500,Red Jeans,S,0
+2026-10-23,Phoenix,15500,Red Jeans,S,0
+2026-10-24,Phoenix,15500,Red Jeans,S,1
+2026-10-25,Phoenix,15500,Red Jeans,S,1
+2026-10-26,Phoenix,15500,Red Jeans,S,0
+2026-10-27,Phoenix,15500,Red Jeans,S,1
+2026-10-28,Phoenix,15500,Red Jeans,S,0
+2026-10-29,Phoenix,15500,Red Jeans,S,0
+2026-10-30,Phoenix,15500,Red Jeans,S,0
+2026-10-31,Phoenix,15500,Red Jeans,S,0
+2026-11-01,Phoenix,15500,Red Jeans,S,1
+2026-11-02,Phoenix,15500,Red Jeans,S,1
+2026-11-03,Phoenix,15500,Red Jeans,S,1
+2026-11-04,Phoenix,15500,Red Jeans,S,1
+2026-08-07,Phoenix,15500,Red Jeans,M,1
+2026-08-08,Phoenix,15500,Red Jeans,M,2
+2026-08-09,Phoenix,15500,Red Jeans,M,1
+2026-08-10,Phoenix,15500,Red Jeans,M,0
+2026-08-11,Phoenix,15500,Red Jeans,M,1
+2026-08-12,Phoenix,15500,Red Jeans,M,1
+2026-08-13,Phoenix,15500,Red Jeans,M,1
+2026-08-14,Phoenix,15500,Red Jeans,M,0
+2026-08-15,Phoenix,15500,Red Jeans,M,0
+2026-08-16,Phoenix,15500,Red Jeans,M,2
+2026-08-17,Phoenix,15500,Red Jeans,M,2
+2026-08-18,Phoenix,15500,Red Jeans,M,1
+2026-08-19,Phoenix,15500,Red Jeans,M,0
+2026-08-20,Phoenix,15500,Red Jeans,M,1
+2026-08-21,Phoenix,15500,Red Jeans,M,1
+2026-08-22,Phoenix,15500,Red Jeans,M,1
+2026-08-23,Phoenix,15500,Red Jeans,M,2
+2026-08-24,Phoenix,15500,Red Jeans,M,2
+2026-08-25,Phoenix,15500,Red Jeans,M,2
+2026-08-26,Phoenix,15500,Red Jeans,M,0
+2026-08-27,Phoenix,15500,Red Jeans,M,1
+2026-08-28,Phoenix,15500,Red Jeans,M,1
+2026-08-29,Phoenix,15500,Red Jeans,M,1
+2026-08-30,Phoenix,15500,Red Jeans,M,2
+2026-08-31,Phoenix,15500,Red Jeans,M,1
+2026-09-01,Phoenix,15500,Red Jeans,M,2
+2026-09-02,Phoenix,15500,Red Jeans,M,1
+2026-09-03,Phoenix,15500,Red Jeans,M,0
+2026-09-04,Phoenix,15500,Red Jeans,M,0
+2026-09-05,Phoenix,15500,Red Jeans,M,1
+2026-09-06,Phoenix,15500,Red Jeans,M,0
+2026-09-07,Phoenix,15500,Red Jeans,M,0
+2026-09-08,Phoenix,15500,Red Jeans,M,1
+2026-09-09,Phoenix,15500,Red Jeans,M,1
+2026-09-10,Phoenix,15500,Red Jeans,M,1
+2026-09-11,Phoenix,15500,Red Jeans,M,1
+2026-09-12,Phoenix,15500,Red Jeans,M,1
+2026-09-13,Phoenix,15500,Red Jeans,M,2
+2026-09-14,Phoenix,15500,Red Jeans,M,0
+2026-09-15,Phoenix,15500,Red Jeans,M,1
+2026-09-16,Phoenix,15500,Red Jeans,M,1
+2026-09-17,Phoenix,15500,Red Jeans,M,0
+2026-09-18,Phoenix,15500,Red Jeans,M,0
+2026-09-19,Phoenix,15500,Red Jeans,M,1
+2026-09-20,Phoenix,15500,Red Jeans,M,1
+2026-09-21,Phoenix,15500,Red Jeans,M,1
+2026-09-22,Phoenix,15500,Red Jeans,M,1
+2026-09-23,Phoenix,15500,Red Jeans,M,1
+2026-09-24,Phoenix,15500,Red Jeans,M,1
+2026-09-25,Phoenix,15500,Red Jeans,M,1
+2026-09-26,Phoenix,15500,Red Jeans,M,2
+2026-09-27,Phoenix,15500,Red Jeans,M,0
+2026-09-28,Phoenix,15500,Red Jeans,M,1
+2026-09-29,Phoenix,15500,Red Jeans,M,1
+2026-09-30,Phoenix,15500,Red Jeans,M,1
+2026-10-01,Phoenix,15500,Red Jeans,M,0
+2026-10-02,Phoenix,15500,Red Jeans,M,0
+2026-10-03,Phoenix,15500,Red Jeans,M,1
+2026-10-04,Phoenix,15500,Red Jeans,M,1
+2026-10-05,Phoenix,15500,Red Jeans,M,1
+2026-10-06,Phoenix,15500,Red Jeans,M,0
+2026-10-07,Phoenix,15500,Red Jeans,M,1
+2026-10-08,Phoenix,15500,Red Jeans,M,1
+2026-10-09,Phoenix,15500,Red Jeans,M,0
+2026-10-10,Phoenix,15500,Red Jeans,M,2
+2026-10-11,Phoenix,15500,Red Jeans,M,2
+2026-10-12,Phoenix,15500,Red Jeans,M,0
+2026-10-13,Phoenix,15500,Red Jeans,M,2
+2026-10-14,Phoenix,15500,Red Jeans,M,1
+2026-10-15,Phoenix,15500,Red Jeans,M,1
+2026-10-16,Phoenix,15500,Red Jeans,M,1
+2026-10-17,Phoenix,15500,Red Jeans,M,0
+2026-10-18,Phoenix,15500,Red Jeans,M,0
+2026-10-19,Phoenix,15500,Red Jeans,M,1
+2026-10-20,Phoenix,15500,Red Jeans,M,0
+2026-10-21,Phoenix,15500,Red Jeans,M,1
+2026-10-22,Phoenix,15500,Red Jeans,M,1
+2026-10-23,Phoenix,15500,Red Jeans,M,0
+2026-10-24,Phoenix,15500,Red Jeans,M,2
+2026-10-25,Phoenix,15500,Red Jeans,M,1
+2026-10-26,Phoenix,15500,Red Jeans,M,0
+2026-10-27,Phoenix,15500,Red Jeans,M,1
+2026-10-28,Phoenix,15500,Red Jeans,M,1
+2026-10-29,Phoenix,15500,Red Jeans,M,0
+2026-10-30,Phoenix,15500,Red Jeans,M,1
+2026-10-31,Phoenix,15500,Red Jeans,M,1
+2026-11-01,Phoenix,15500,Red Jeans,M,1
+2026-11-02,Phoenix,15500,Red Jeans,M,1
+2026-11-03,Phoenix,15500,Red Jeans,M,0
+2026-11-04,Phoenix,15500,Red Jeans,M,0
+2026-08-07,Phoenix,15500,Red Jeans,L,0
+2026-08-08,Phoenix,15500,Red Jeans,L,1
+2026-08-09,Phoenix,15500,Red Jeans,L,2
+2026-08-10,Phoenix,15500,Red Jeans,L,0
+2026-08-11,Phoenix,15500,Red Jeans,L,1
+2026-08-12,Phoenix,15500,Red Jeans,L,0
+2026-08-13,Phoenix,15500,Red Jeans,L,1
+2026-08-14,Phoenix,15500,Red Jeans,L,0
+2026-08-15,Phoenix,15500,Red Jeans,L,1
+2026-08-16,Phoenix,15500,Red Jeans,L,1
+2026-08-17,Phoenix,15500,Red Jeans,L,0
+2026-08-18,Phoenix,15500,Red Jeans,L,2
+2026-08-19,Phoenix,15500,Red Jeans,L,1
+2026-08-20,Phoenix,15500,Red Jeans,L,1
+2026-08-21,Phoenix,15500,Red Jeans,L,2
+2026-08-22,Phoenix,15500,Red Jeans,L,2
+2026-08-23,Phoenix,15500,Red Jeans,L,1
+2026-08-24,Phoenix,15500,Red Jeans,L,0
+2026-08-25,Phoenix,15500,Red Jeans,L,1
+2026-08-26,Phoenix,15500,Red Jeans,L,1
+2026-08-27,Phoenix,15500,Red Jeans,L,0
+2026-08-28,Phoenix,15500,Red Jeans,L,0
+2026-08-29,Phoenix,15500,Red Jeans,L,1
+2026-08-30,Phoenix,15500,Red Jeans,L,1
+2026-08-31,Phoenix,15500,Red Jeans,L,2
+2026-09-01,Phoenix,15500,Red Jeans,L,0
+2026-09-02,Phoenix,15500,Red Jeans,L,1
+2026-09-03,Phoenix,15500,Red Jeans,L,2
+2026-09-04,Phoenix,15500,Red Jeans,L,2
+2026-09-05,Phoenix,15500,Red Jeans,L,0
+2026-09-06,Phoenix,15500,Red Jeans,L,1
+2026-09-07,Phoenix,15500,Red Jeans,L,0
+2026-09-08,Phoenix,15500,Red Jeans,L,1
+2026-09-09,Phoenix,15500,Red Jeans,L,0
+2026-09-10,Phoenix,15500,Red Jeans,L,1
+2026-09-11,Phoenix,15500,Red Jeans,L,0
+2026-09-12,Phoenix,15500,Red Jeans,L,1
+2026-09-13,Phoenix,15500,Red Jeans,L,1
+2026-09-14,Phoenix,15500,Red Jeans,L,0
+2026-09-15,Phoenix,15500,Red Jeans,L,1
+2026-09-16,Phoenix,15500,Red Jeans,L,1
+2026-09-17,Phoenix,15500,Red Jeans,L,1
+2026-09-18,Phoenix,15500,Red Jeans,L,1
+2026-09-19,Phoenix,15500,Red Jeans,L,2
+2026-09-20,Phoenix,15500,Red Jeans,L,1
+2026-09-21,Phoenix,15500,Red Jeans,L,2
+2026-09-22,Phoenix,15500,Red Jeans,L,1
+2026-09-23,Phoenix,15500,Red Jeans,L,0
+2026-09-24,Phoenix,15500,Red Jeans,L,0
+2026-09-25,Phoenix,15500,Red Jeans,L,1
+2026-09-26,Phoenix,15500,Red Jeans,L,1
+2026-09-27,Phoenix,15500,Red Jeans,L,1
+2026-09-28,Phoenix,15500,Red Jeans,L,1
+2026-09-29,Phoenix,15500,Red Jeans,L,1
+2026-09-30,Phoenix,15500,Red Jeans,L,2
+2026-10-01,Phoenix,15500,Red Jeans,L,0
+2026-10-02,Phoenix,15500,Red Jeans,L,1
+2026-10-03,Phoenix,15500,Red Jeans,L,2
+2026-10-04,Phoenix,15500,Red Jeans,L,2
+2026-10-05,Phoenix,15500,Red Jeans,L,0
+2026-10-06,Phoenix,15500,Red Jeans,L,1
+2026-10-07,Phoenix,15500,Red Jeans,L,0
+2026-10-08,Phoenix,15500,Red Jeans,L,1
+2026-10-09,Phoenix,15500,Red Jeans,L,0
+2026-10-10,Phoenix,15500,Red Jeans,L,2
+2026-10-11,Phoenix,15500,Red Jeans,L,2
+2026-10-12,Phoenix,15500,Red Jeans,L,0
+2026-10-13,Phoenix,15500,Red Jeans,L,2
+2026-10-14,Phoenix,15500,Red Jeans,L,2
+2026-10-15,Phoenix,15500,Red Jeans,L,1
+2026-10-16,Phoenix,15500,Red Jeans,L,1
+2026-10-17,Phoenix,15500,Red Jeans,L,1
+2026-10-18,Phoenix,15500,Red Jeans,L,2
+2026-10-19,Phoenix,15500,Red Jeans,L,0
+2026-10-20,Phoenix,15500,Red Jeans,L,0
+2026-10-21,Phoenix,15500,Red Jeans,L,0
+2026-10-22,Phoenix,15500,Red Jeans,L,1
+2026-10-23,Phoenix,15500,Red Jeans,L,0
+2026-10-24,Phoenix,15500,Red Jeans,L,1
+2026-10-25,Phoenix,15500,Red Jeans,L,1
+2026-10-26,Phoenix,15500,Red Jeans,L,2
+2026-10-27,Phoenix,15500,Red Jeans,L,0
+2026-10-28,Phoenix,15500,Red Jeans,L,0
+2026-10-29,Phoenix,15500,Red Jeans,L,0
+2026-10-30,Phoenix,15500,Red Jeans,L,1
+2026-10-31,Phoenix,15500,Red Jeans,L,2
+2026-11-01,Phoenix,15500,Red Jeans,L,2
+2026-11-02,Phoenix,15500,Red Jeans,L,0
+2026-11-03,Phoenix,15500,Red Jeans,L,0
+2026-11-04,Phoenix,15500,Red Jeans,L,0
+2026-08-07,Phoenix,15500,Red Jeans,XL,0
+2026-08-08,Phoenix,15500,Red Jeans,XL,1
+2026-08-09,Phoenix,15500,Red Jeans,XL,1
+2026-08-10,Phoenix,15500,Red Jeans,XL,0
+2026-08-11,Phoenix,15500,Red Jeans,XL,0
+2026-08-12,Phoenix,15500,Red Jeans,XL,0
+2026-08-13,Phoenix,15500,Red Jeans,XL,0
+2026-08-14,Phoenix,15500,Red Jeans,XL,0
+2026-08-15,Phoenix,15500,Red Jeans,XL,2
+2026-08-16,Phoenix,15500,Red Jeans,XL,0
+2026-08-17,Phoenix,15500,Red Jeans,XL,0
+2026-08-18,Phoenix,15500,Red Jeans,XL,0
+2026-08-19,Phoenix,15500,Red Jeans,XL,0
+2026-08-20,Phoenix,15500,Red Jeans,XL,0
+2026-08-21,Phoenix,15500,Red Jeans,XL,1
+2026-08-22,Phoenix,15500,Red Jeans,XL,1
+2026-08-23,Phoenix,15500,Red Jeans,XL,1
+2026-08-24,Phoenix,15500,Red Jeans,XL,0
+2026-08-25,Phoenix,15500,Red Jeans,XL,1
+2026-08-26,Phoenix,15500,Red Jeans,XL,0
+2026-08-27,Phoenix,15500,Red Jeans,XL,0
+2026-08-28,Phoenix,15500,Red Jeans,XL,0
+2026-08-29,Phoenix,15500,Red Jeans,XL,0
+2026-08-30,Phoenix,15500,Red Jeans,XL,1
+2026-08-31,Phoenix,15500,Red Jeans,XL,1
+2026-09-01,Phoenix,15500,Red Jeans,XL,0
+2026-09-02,Phoenix,15500,Red Jeans,XL,1
+2026-09-03,Phoenix,15500,Red Jeans,XL,0
+2026-09-04,Phoenix,15500,Red Jeans,XL,0
+2026-09-05,Phoenix,15500,Red Jeans,XL,0
+2026-09-06,Phoenix,15500,Red Jeans,XL,1
+2026-09-07,Phoenix,15500,Red Jeans,XL,0
+2026-09-08,Phoenix,15500,Red Jeans,XL,0
+2026-09-09,Phoenix,15500,Red Jeans,XL,1
+2026-09-10,Phoenix,15500,Red Jeans,XL,0
+2026-09-11,Phoenix,15500,Red Jeans,XL,0
+2026-09-12,Phoenix,15500,Red Jeans,XL,1
+2026-09-13,Phoenix,15500,Red Jeans,XL,2
+2026-09-14,Phoenix,15500,Red Jeans,XL,0
+2026-09-15,Phoenix,15500,Red Jeans,XL,1
+2026-09-16,Phoenix,15500,Red Jeans,XL,0
+2026-09-17,Phoenix,15500,Red Jeans,XL,1
+2026-09-18,Phoenix,15500,Red Jeans,XL,1
+2026-09-19,Phoenix,15500,Red Jeans,XL,1
+2026-09-20,Phoenix,15500,Red Jeans,XL,0
+2026-09-21,Phoenix,15500,Red Jeans,XL,1
+2026-09-22,Phoenix,15500,Red Jeans,XL,0
+2026-09-23,Phoenix,15500,Red Jeans,XL,0
+2026-09-24,Phoenix,15500,Red Jeans,XL,1
+2026-09-25,Phoenix,15500,Red Jeans,XL,0
+2026-09-26,Phoenix,15500,Red Jeans,XL,0
+2026-09-27,Phoenix,15500,Red Jeans,XL,1
+2026-09-28,Phoenix,15500,Red Jeans,XL,1
+2026-09-29,Phoenix,15500,Red Jeans,XL,0
+2026-09-30,Phoenix,15500,Red Jeans,XL,0
+2026-10-01,Phoenix,15500,Red Jeans,XL,0
+2026-10-02,Phoenix,15500,Red Jeans,XL,0
+2026-10-03,Phoenix,15500,Red Jeans,XL,1
+2026-10-04,Phoenix,15500,Red Jeans,XL,1
+2026-10-05,Phoenix,15500,Red Jeans,XL,0
+2026-10-06,Phoenix,15500,Red Jeans,XL,0
+2026-10-07,Phoenix,15500,Red Jeans,XL,1
+2026-10-08,Phoenix,15500,Red Jeans,XL,0
+2026-10-09,Phoenix,15500,Red Jeans,XL,0
+2026-10-10,Phoenix,15500,Red Jeans,XL,0
+2026-10-11,Phoenix,15500,Red Jeans,XL,0
+2026-10-12,Phoenix,15500,Red Jeans,XL,1
+2026-10-13,Phoenix,15500,Red Jeans,XL,0
+2026-10-14,Phoenix,15500,Red Jeans,XL,1
+2026-10-15,Phoenix,15500,Red Jeans,XL,0
+2026-10-16,Phoenix,15500,Red Jeans,XL,0
+2026-10-17,Phoenix,15500,Red Jeans,XL,0
+2026-10-18,Phoenix,15500,Red Jeans,XL,1
+2026-10-19,Phoenix,15500,Red Jeans,XL,0
+2026-10-20,Phoenix,15500,Red Jeans,XL,0
+2026-10-21,Phoenix,15500,Red Jeans,XL,0
+2026-10-22,Phoenix,15500,Red Jeans,XL,0
+2026-10-23,Phoenix,15500,Red Jeans,XL,1
+2026-10-24,Phoenix,15500,Red Jeans,XL,1
+2026-10-25,Phoenix,15500,Red Jeans,XL,1
+2026-10-26,Phoenix,15500,Red Jeans,XL,1
+2026-10-27,Phoenix,15500,Red Jeans,XL,1
+2026-10-28,Phoenix,15500,Red Jeans,XL,1
+2026-10-29,Phoenix,15500,Red Jeans,XL,1
+2026-10-30,Phoenix,15500,Red Jeans,XL,0
+2026-10-31,Phoenix,15500,Red Jeans,XL,1
+2026-11-01,Phoenix,15500,Red Jeans,XL,1
+2026-11-02,Phoenix,15500,Red Jeans,XL,1
+2026-11-03,Phoenix,15500,Red Jeans,XL,0
+2026-11-04,Phoenix,15500,Red Jeans,XL,0
+2026-08-07,Phoenix,16010,Black Hoodie,S,0
+2026-08-08,Phoenix,16010,Black Hoodie,S,0
+2026-08-09,Phoenix,16010,Black Hoodie,S,0
+2026-08-10,Phoenix,16010,Black Hoodie,S,1
+2026-08-11,Phoenix,16010,Black Hoodie,S,1
+2026-08-12,Phoenix,16010,Black Hoodie,S,0
+2026-08-13,Phoenix,16010,Black Hoodie,S,1
+2026-08-14,Phoenix,16010,Black Hoodie,S,0
+2026-08-15,Phoenix,16010,Black Hoodie,S,1
+2026-08-16,Phoenix,16010,Black Hoodie,S,1
+2026-08-17,Phoenix,16010,Black Hoodie,S,1
+2026-08-18,Phoenix,16010,Black Hoodie,S,0
+2026-08-19,Phoenix,16010,Black Hoodie,S,0
+2026-08-20,Phoenix,16010,Black Hoodie,S,0
+2026-08-21,Phoenix,16010,Black Hoodie,S,1
+2026-08-22,Phoenix,16010,Black Hoodie,S,1
+2026-08-23,Phoenix,16010,Black Hoodie,S,0
+2026-08-24,Phoenix,16010,Black Hoodie,S,1
+2026-08-25,Phoenix,16010,Black Hoodie,S,0
+2026-08-26,Phoenix,16010,Black Hoodie,S,1
+2026-08-27,Phoenix,16010,Black Hoodie,S,1
+2026-08-28,Phoenix,16010,Black Hoodie,S,0
+2026-08-29,Phoenix,16010,Black Hoodie,S,1
+2026-08-30,Phoenix,16010,Black Hoodie,S,1
+2026-08-31,Phoenix,16010,Black Hoodie,S,0
+2026-09-01,Phoenix,16010,Black Hoodie,S,0
+2026-09-02,Phoenix,16010,Black Hoodie,S,1
+2026-09-03,Phoenix,16010,Black Hoodie,S,1
+2026-09-04,Phoenix,16010,Black Hoodie,S,1
+2026-09-05,Phoenix,16010,Black Hoodie,S,0
+2026-09-06,Phoenix,16010,Black Hoodie,S,1
+2026-09-07,Phoenix,16010,Black Hoodie,S,1
+2026-09-08,Phoenix,16010,Black Hoodie,S,0
+2026-09-09,Phoenix,16010,Black Hoodie,S,0
+2026-09-10,Phoenix,16010,Black Hoodie,S,0
+2026-09-11,Phoenix,16010,Black Hoodie,S,1
+2026-09-12,Phoenix,16010,Black Hoodie,S,1
+2026-09-13,Phoenix,16010,Black Hoodie,S,0
+2026-09-14,Phoenix,16010,Black Hoodie,S,0
+2026-09-15,Phoenix,16010,Black Hoodie,S,0
+2026-09-16,Phoenix,16010,Black Hoodie,S,0
+2026-09-17,Phoenix,16010,Black Hoodie,S,0
+2026-09-18,Phoenix,16010,Black Hoodie,S,0
+2026-09-19,Phoenix,16010,Black Hoodie,S,0
+2026-09-20,Phoenix,16010,Black Hoodie,S,0
+2026-09-21,Phoenix,16010,Black Hoodie,S,1
+2026-09-22,Phoenix,16010,Black Hoodie,S,0
+2026-09-23,Phoenix,16010,Black Hoodie,S,0
+2026-09-24,Phoenix,16010,Black Hoodie,S,1
+2026-09-25,Phoenix,16010,Black Hoodie,S,1
+2026-09-26,Phoenix,16010,Black Hoodie,S,1
+2026-09-27,Phoenix,16010,Black Hoodie,S,0
+2026-09-28,Phoenix,16010,Black Hoodie,S,0
+2026-09-29,Phoenix,16010,Black Hoodie,S,0
+2026-09-30,Phoenix,16010,Black Hoodie,S,1
+2026-10-01,Phoenix,16010,Black Hoodie,S,1
+2026-10-02,Phoenix,16010,Black Hoodie,S,1
+2026-10-03,Phoenix,16010,Black Hoodie,S,1
+2026-10-04,Phoenix,16010,Black Hoodie,S,1
+2026-10-05,Phoenix,16010,Black Hoodie,S,0
+2026-10-06,Phoenix,16010,Black Hoodie,S,1
+2026-10-07,Phoenix,16010,Black Hoodie,S,0
+2026-10-08,Phoenix,16010,Black Hoodie,S,0
+2026-10-09,Phoenix,16010,Black Hoodie,S,0
+2026-10-10,Phoenix,16010,Black Hoodie,S,0
+2026-10-11,Phoenix,16010,Black Hoodie,S,0
+2026-10-12,Phoenix,16010,Black Hoodie,S,1
+2026-10-13,Phoenix,16010,Black Hoodie,S,1
+2026-10-14,Phoenix,16010,Black Hoodie,S,1
+2026-10-15,Phoenix,16010,Black Hoodie,S,0
+2026-10-16,Phoenix,16010,Black Hoodie,S,0
+2026-10-17,Phoenix,16010,Black Hoodie,S,1
+2026-10-18,Phoenix,16010,Black Hoodie,S,1
+2026-10-19,Phoenix,16010,Black Hoodie,S,1
+2026-10-20,Phoenix,16010,Black Hoodie,S,1
+2026-10-21,Phoenix,16010,Black Hoodie,S,0
+2026-10-22,Phoenix,16010,Black Hoodie,S,0
+2026-10-23,Phoenix,16010,Black Hoodie,S,0
+2026-10-24,Phoenix,16010,Black Hoodie,S,0
+2026-10-25,Phoenix,16010,Black Hoodie,S,1
+2026-10-26,Phoenix,16010,Black Hoodie,S,0
+2026-10-27,Phoenix,16010,Black Hoodie,S,1
+2026-10-28,Phoenix,16010,Black Hoodie,S,1
+2026-10-29,Phoenix,16010,Black Hoodie,S,1
+2026-10-30,Phoenix,16010,Black Hoodie,S,0
+2026-10-31,Phoenix,16010,Black Hoodie,S,1
+2026-11-01,Phoenix,16010,Black Hoodie,S,1
+2026-11-02,Phoenix,16010,Black Hoodie,S,0
+2026-11-03,Phoenix,16010,Black Hoodie,S,0
+2026-11-04,Phoenix,16010,Black Hoodie,S,1
+2026-08-07,Phoenix,16010,Black Hoodie,M,1
+2026-08-08,Phoenix,16010,Black Hoodie,M,0
+2026-08-09,Phoenix,16010,Black Hoodie,M,1
+2026-08-10,Phoenix,16010,Black Hoodie,M,1
+2026-08-11,Phoenix,16010,Black Hoodie,M,0
+2026-08-12,Phoenix,16010,Black Hoodie,M,1
+2026-08-13,Phoenix,16010,Black Hoodie,M,0
+2026-08-14,Phoenix,16010,Black Hoodie,M,1
+2026-08-15,Phoenix,16010,Black Hoodie,M,0
+2026-08-16,Phoenix,16010,Black Hoodie,M,1
+2026-08-17,Phoenix,16010,Black Hoodie,M,0
+2026-08-18,Phoenix,16010,Black Hoodie,M,1
+2026-08-19,Phoenix,16010,Black Hoodie,M,1
+2026-08-20,Phoenix,16010,Black Hoodie,M,1
+2026-08-21,Phoenix,16010,Black Hoodie,M,0
+2026-08-22,Phoenix,16010,Black Hoodie,M,0
+2026-08-23,Phoenix,16010,Black Hoodie,M,0
+2026-08-24,Phoenix,16010,Black Hoodie,M,0
+2026-08-25,Phoenix,16010,Black Hoodie,M,0
+2026-08-26,Phoenix,16010,Black Hoodie,M,0
+2026-08-27,Phoenix,16010,Black Hoodie,M,0
+2026-08-28,Phoenix,16010,Black Hoodie,M,0
+2026-08-29,Phoenix,16010,Black Hoodie,M,1
+2026-08-30,Phoenix,16010,Black Hoodie,M,1
+2026-08-31,Phoenix,16010,Black Hoodie,M,1
+2026-09-01,Phoenix,16010,Black Hoodie,M,0
+2026-09-02,Phoenix,16010,Black Hoodie,M,0
+2026-09-03,Phoenix,16010,Black Hoodie,M,0
+2026-09-04,Phoenix,16010,Black Hoodie,M,0
+2026-09-05,Phoenix,16010,Black Hoodie,M,0
+2026-09-06,Phoenix,16010,Black Hoodie,M,1
+2026-09-07,Phoenix,16010,Black Hoodie,M,1
+2026-09-08,Phoenix,16010,Black Hoodie,M,1
+2026-09-09,Phoenix,16010,Black Hoodie,M,0
+2026-09-10,Phoenix,16010,Black Hoodie,M,0
+2026-09-11,Phoenix,16010,Black Hoodie,M,1
+2026-09-12,Phoenix,16010,Black Hoodie,M,0
+2026-09-13,Phoenix,16010,Black Hoodie,M,0
+2026-09-14,Phoenix,16010,Black Hoodie,M,1
+2026-09-15,Phoenix,16010,Black Hoodie,M,0
+2026-09-16,Phoenix,16010,Black Hoodie,M,0
+2026-09-17,Phoenix,16010,Black Hoodie,M,0
+2026-09-18,Phoenix,16010,Black Hoodie,M,1
+2026-09-19,Phoenix,16010,Black Hoodie,M,1
+2026-09-20,Phoenix,16010,Black Hoodie,M,1
+2026-09-21,Phoenix,16010,Black Hoodie,M,0
+2026-09-22,Phoenix,16010,Black Hoodie,M,0
+2026-09-23,Phoenix,16010,Black Hoodie,M,0
+2026-09-24,Phoenix,16010,Black Hoodie,M,0
+2026-09-25,Phoenix,16010,Black Hoodie,M,0
+2026-09-26,Phoenix,16010,Black Hoodie,M,1
+2026-09-27,Phoenix,16010,Black Hoodie,M,0
+2026-09-28,Phoenix,16010,Black Hoodie,M,1
+2026-09-29,Phoenix,16010,Black Hoodie,M,0
+2026-09-30,Phoenix,16010,Black Hoodie,M,0
+2026-10-01,Phoenix,16010,Black Hoodie,M,0
+2026-10-02,Phoenix,16010,Black Hoodie,M,0
+2026-10-03,Phoenix,16010,Black Hoodie,M,1
+2026-10-04,Phoenix,16010,Black Hoodie,M,1
+2026-10-05,Phoenix,16010,Black Hoodie,M,1
+2026-10-06,Phoenix,16010,Black Hoodie,M,0
+2026-10-07,Phoenix,16010,Black Hoodie,M,0
+2026-10-08,Phoenix,16010,Black Hoodie,M,0
+2026-10-09,Phoenix,16010,Black Hoodie,M,0
+2026-10-10,Phoenix,16010,Black Hoodie,M,1
+2026-10-11,Phoenix,16010,Black Hoodie,M,1
+2026-10-12,Phoenix,16010,Black Hoodie,M,0
+2026-10-13,Phoenix,16010,Black Hoodie,M,0
+2026-10-14,Phoenix,16010,Black Hoodie,M,0
+2026-10-15,Phoenix,16010,Black Hoodie,M,0
+2026-10-16,Phoenix,16010,Black Hoodie,M,1
+2026-10-17,Phoenix,16010,Black Hoodie,M,1
+2026-10-18,Phoenix,16010,Black Hoodie,M,0
+2026-10-19,Phoenix,16010,Black Hoodie,M,0
+2026-10-20,Phoenix,16010,Black Hoodie,M,0
+2026-10-21,Phoenix,16010,Black Hoodie,M,0
+2026-10-22,Phoenix,16010,Black Hoodie,M,0
+2026-10-23,Phoenix,16010,Black Hoodie,M,1
+2026-10-24,Phoenix,16010,Black Hoodie,M,0
+2026-10-25,Phoenix,16010,Black Hoodie,M,0
+2026-10-26,Phoenix,16010,Black Hoodie,M,0
+2026-10-27,Phoenix,16010,Black Hoodie,M,1
+2026-10-28,Phoenix,16010,Black Hoodie,M,0
+2026-10-29,Phoenix,16010,Black Hoodie,M,0
+2026-10-30,Phoenix,16010,Black Hoodie,M,0
+2026-10-31,Phoenix,16010,Black Hoodie,M,1
+2026-11-01,Phoenix,16010,Black Hoodie,M,0
+2026-11-02,Phoenix,16010,Black Hoodie,M,0
+2026-11-03,Phoenix,16010,Black Hoodie,M,0
+2026-11-04,Phoenix,16010,Black Hoodie,M,0
+2026-08-07,Phoenix,16010,Black Hoodie,L,0
+2026-08-08,Phoenix,16010,Black Hoodie,L,0
+2026-08-09,Phoenix,16010,Black Hoodie,L,0
+2026-08-10,Phoenix,16010,Black Hoodie,L,1
+2026-08-11,Phoenix,16010,Black Hoodie,L,1
+2026-08-12,Phoenix,16010,Black Hoodie,L,0
+2026-08-13,Phoenix,16010,Black Hoodie,L,0
+2026-08-14,Phoenix,16010,Black Hoodie,L,0
+2026-08-15,Phoenix,16010,Black Hoodie,L,1
+2026-08-16,Phoenix,16010,Black Hoodie,L,1
+2026-08-17,Phoenix,16010,Black Hoodie,L,0
+2026-08-18,Phoenix,16010,Black Hoodie,L,1
+2026-08-19,Phoenix,16010,Black Hoodie,L,1
+2026-08-20,Phoenix,16010,Black Hoodie,L,0
+2026-08-21,Phoenix,16010,Black Hoodie,L,0
+2026-08-22,Phoenix,16010,Black Hoodie,L,1
+2026-08-23,Phoenix,16010,Black Hoodie,L,0
+2026-08-24,Phoenix,16010,Black Hoodie,L,1
+2026-08-25,Phoenix,16010,Black Hoodie,L,0
+2026-08-26,Phoenix,16010,Black Hoodie,L,0
+2026-08-27,Phoenix,16010,Black Hoodie,L,1
+2026-08-28,Phoenix,16010,Black Hoodie,L,1
+2026-08-29,Phoenix,16010,Black Hoodie,L,0
+2026-08-30,Phoenix,16010,Black Hoodie,L,1
+2026-08-31,Phoenix,16010,Black Hoodie,L,1
+2026-09-01,Phoenix,16010,Black Hoodie,L,1
+2026-09-02,Phoenix,16010,Black Hoodie,L,1
+2026-09-03,Phoenix,16010,Black Hoodie,L,0
+2026-09-04,Phoenix,16010,Black Hoodie,L,1
+2026-09-05,Phoenix,16010,Black Hoodie,L,0
+2026-09-06,Phoenix,16010,Black Hoodie,L,1
+2026-09-07,Phoenix,16010,Black Hoodie,L,1
+2026-09-08,Phoenix,16010,Black Hoodie,L,1
+2026-09-09,Phoenix,16010,Black Hoodie,L,0
+2026-09-10,Phoenix,16010,Black Hoodie,L,0
+2026-09-11,Phoenix,16010,Black Hoodie,L,1
+2026-09-12,Phoenix,16010,Black Hoodie,L,0
+2026-09-13,Phoenix,16010,Black Hoodie,L,1
+2026-09-14,Phoenix,16010,Black Hoodie,L,1
+2026-09-15,Phoenix,16010,Black Hoodie,L,1
+2026-09-16,Phoenix,16010,Black Hoodie,L,0
+2026-09-17,Phoenix,16010,Black Hoodie,L,1
+2026-09-18,Phoenix,16010,Black Hoodie,L,1
+2026-09-19,Phoenix,16010,Black Hoodie,L,0
+2026-09-20,Phoenix,16010,Black Hoodie,L,0
+2026-09-21,Phoenix,16010,Black Hoodie,L,0
+2026-09-22,Phoenix,16010,Black Hoodie,L,0
+2026-09-23,Phoenix,16010,Black Hoodie,L,0
+2026-09-24,Phoenix,16010,Black Hoodie,L,0
+2026-09-25,Phoenix,16010,Black Hoodie,L,1
+2026-09-26,Phoenix,16010,Black Hoodie,L,1
+2026-09-27,Phoenix,16010,Black Hoodie,L,1
+2026-09-28,Phoenix,16010,Black Hoodie,L,0
+2026-09-29,Phoenix,16010,Black Hoodie,L,0
+2026-09-30,Phoenix,16010,Black Hoodie,L,0
+2026-10-01,Phoenix,16010,Black Hoodie,L,0
+2026-10-02,Phoenix,16010,Black Hoodie,L,0
+2026-10-03,Phoenix,16010,Black Hoodie,L,1
+2026-10-04,Phoenix,16010,Black Hoodie,L,1
+2026-10-05,Phoenix,16010,Black Hoodie,L,1
+2026-10-06,Phoenix,16010,Black Hoodie,L,0
+2026-10-07,Phoenix,16010,Black Hoodie,L,0
+2026-10-08,Phoenix,16010,Black Hoodie,L,0
+2026-10-09,Phoenix,16010,Black Hoodie,L,0
+2026-10-10,Phoenix,16010,Black Hoodie,L,0
+2026-10-11,Phoenix,16010,Black Hoodie,L,0
+2026-10-12,Phoenix,16010,Black Hoodie,L,0
+2026-10-13,Phoenix,16010,Black Hoodie,L,0
+2026-10-14,Phoenix,16010,Black Hoodie,L,0
+2026-10-15,Phoenix,16010,Black Hoodie,L,0
+2026-10-16,Phoenix,16010,Black Hoodie,L,0
+2026-10-17,Phoenix,16010,Black Hoodie,L,0
+2026-10-18,Phoenix,16010,Black Hoodie,L,1
+2026-10-19,Phoenix,16010,Black Hoodie,L,1
+2026-10-20,Phoenix,16010,Black Hoodie,L,0
+2026-10-21,Phoenix,16010,Black Hoodie,L,1
+2026-10-22,Phoenix,16010,Black Hoodie,L,0
+2026-10-23,Phoenix,16010,Black Hoodie,L,0
+2026-10-24,Phoenix,16010,Black Hoodie,L,1
+2026-10-25,Phoenix,16010,Black Hoodie,L,1
+2026-10-26,Phoenix,16010,Black Hoodie,L,1
+2026-10-27,Phoenix,16010,Black Hoodie,L,0
+2026-10-28,Phoenix,16010,Black Hoodie,L,1
+2026-10-29,Phoenix,16010,Black Hoodie,L,0
+2026-10-30,Phoenix,16010,Black Hoodie,L,0
+2026-10-31,Phoenix,16010,Black Hoodie,L,0
+2026-11-01,Phoenix,16010,Black Hoodie,L,1
+2026-11-02,Phoenix,16010,Black Hoodie,L,0
+2026-11-03,Phoenix,16010,Black Hoodie,L,1
+2026-11-04,Phoenix,16010,Black Hoodie,L,0
+2026-08-07,Phoenix,16010,Black Hoodie,XL,1
+2026-08-08,Phoenix,16010,Black Hoodie,XL,0
+2026-08-09,Phoenix,16010,Black Hoodie,XL,1
+2026-08-10,Phoenix,16010,Black Hoodie,XL,0
+2026-08-11,Phoenix,16010,Black Hoodie,XL,0
+2026-08-12,Phoenix,16010,Black Hoodie,XL,0
+2026-08-13,Phoenix,16010,Black Hoodie,XL,0
+2026-08-14,Phoenix,16010,Black Hoodie,XL,0
+2026-08-15,Phoenix,16010,Black Hoodie,XL,1
+2026-08-16,Phoenix,16010,Black Hoodie,XL,1
+2026-08-17,Phoenix,16010,Black Hoodie,XL,1
+2026-08-18,Phoenix,16010,Black Hoodie,XL,1
+2026-08-19,Phoenix,16010,Black Hoodie,XL,1
+2026-08-20,Phoenix,16010,Black Hoodie,XL,0
+2026-08-21,Phoenix,16010,Black Hoodie,XL,0
+2026-08-22,Phoenix,16010,Black Hoodie,XL,0
+2026-08-23,Phoenix,16010,Black Hoodie,XL,0
+2026-08-24,Phoenix,16010,Black Hoodie,XL,0
+2026-08-25,Phoenix,16010,Black Hoodie,XL,1
+2026-08-26,Phoenix,16010,Black Hoodie,XL,1
+2026-08-27,Phoenix,16010,Black Hoodie,XL,0
+2026-08-28,Phoenix,16010,Black Hoodie,XL,0
+2026-08-29,Phoenix,16010,Black Hoodie,XL,1
+2026-08-30,Phoenix,16010,Black Hoodie,XL,1
+2026-08-31,Phoenix,16010,Black Hoodie,XL,0
+2026-09-01,Phoenix,16010,Black Hoodie,XL,0
+2026-09-02,Phoenix,16010,Black Hoodie,XL,1
+2026-09-03,Phoenix,16010,Black Hoodie,XL,1
+2026-09-04,Phoenix,16010,Black Hoodie,XL,0
+2026-09-05,Phoenix,16010,Black Hoodie,XL,1
+2026-09-06,Phoenix,16010,Black Hoodie,XL,0
+2026-09-07,Phoenix,16010,Black Hoodie,XL,0
+2026-09-08,Phoenix,16010,Black Hoodie,XL,0
+2026-09-09,Phoenix,16010,Black Hoodie,XL,0
+2026-09-10,Phoenix,16010,Black Hoodie,XL,0
+2026-09-11,Phoenix,16010,Black Hoodie,XL,0
+2026-09-12,Phoenix,16010,Black Hoodie,XL,0
+2026-09-13,Phoenix,16010,Black Hoodie,XL,1
+2026-09-14,Phoenix,16010,Black Hoodie,XL,0
+2026-09-15,Phoenix,16010,Black Hoodie,XL,0
+2026-09-16,Phoenix,16010,Black Hoodie,XL,0
+2026-09-17,Phoenix,16010,Black Hoodie,XL,1
+2026-09-18,Phoenix,16010,Black Hoodie,XL,1
+2026-09-19,Phoenix,16010,Black Hoodie,XL,1
+2026-09-20,Phoenix,16010,Black Hoodie,XL,0
+2026-09-21,Phoenix,16010,Black Hoodie,XL,0
+2026-09-22,Phoenix,16010,Black Hoodie,XL,0
+2026-09-23,Phoenix,16010,Black Hoodie,XL,0
+2026-09-24,Phoenix,16010,Black Hoodie,XL,1
+2026-09-25,Phoenix,16010,Black Hoodie,XL,1
+2026-09-26,Phoenix,16010,Black Hoodie,XL,1
+2026-09-27,Phoenix,16010,Black Hoodie,XL,1
+2026-09-28,Phoenix,16010,Black Hoodie,XL,0
+2026-09-29,Phoenix,16010,Black Hoodie,XL,0
+2026-09-30,Phoenix,16010,Black Hoodie,XL,0
+2026-10-01,Phoenix,16010,Black Hoodie,XL,1
+2026-10-02,Phoenix,16010,Black Hoodie,XL,1
+2026-10-03,Phoenix,16010,Black Hoodie,XL,0
+2026-10-04,Phoenix,16010,Black Hoodie,XL,1
+2026-10-05,Phoenix,16010,Black Hoodie,XL,0
+2026-10-06,Phoenix,16010,Black Hoodie,XL,0
+2026-10-07,Phoenix,16010,Black Hoodie,XL,0
+2026-10-08,Phoenix,16010,Black Hoodie,XL,0
+2026-10-09,Phoenix,16010,Black Hoodie,XL,1
+2026-10-10,Phoenix,16010,Black Hoodie,XL,0
+2026-10-11,Phoenix,16010,Black Hoodie,XL,1
+2026-10-12,Phoenix,16010,Black Hoodie,XL,0
+2026-10-13,Phoenix,16010,Black Hoodie,XL,0
+2026-10-14,Phoenix,16010,Black Hoodie,XL,0
+2026-10-15,Phoenix,16010,Black Hoodie,XL,0
+2026-10-16,Phoenix,16010,Black Hoodie,XL,0
+2026-10-17,Phoenix,16010,Black Hoodie,XL,0
+2026-10-18,Phoenix,16010,Black Hoodie,XL,1
+2026-10-19,Phoenix,16010,Black Hoodie,XL,1
+2026-10-20,Phoenix,16010,Black Hoodie,XL,0
+2026-10-21,Phoenix,16010,Black Hoodie,XL,0
+2026-10-22,Phoenix,16010,Black Hoodie,XL,0
+2026-10-23,Phoenix,16010,Black Hoodie,XL,0
+2026-10-24,Phoenix,16010,Black Hoodie,XL,1
+2026-10-25,Phoenix,16010,Black Hoodie,XL,0
+2026-10-26,Phoenix,16010,Black Hoodie,XL,0
+2026-10-27,Phoenix,16010,Black Hoodie,XL,0
+2026-10-28,Phoenix,16010,Black Hoodie,XL,0
+2026-10-29,Phoenix,16010,Black Hoodie,XL,0
+2026-10-30,Phoenix,16010,Black Hoodie,XL,0
+2026-10-31,Phoenix,16010,Black Hoodie,XL,1
+2026-11-01,Phoenix,16010,Black Hoodie,XL,0
+2026-11-02,Phoenix,16010,Black Hoodie,XL,1
+2026-11-03,Phoenix,16010,Black Hoodie,XL,0
+2026-11-04,Phoenix,16010,Black Hoodie,XL,1
+2026-08-07,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-08,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-09,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-10,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-11,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-12,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-13,Philadelphia,14203,Blue T-shirt,S,2
+2026-08-14,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-15,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-16,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-17,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-18,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-19,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-20,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-21,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-22,Philadelphia,14203,Blue T-shirt,S,2
+2026-08-23,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-24,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-25,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-26,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-27,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-28,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-29,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-30,Philadelphia,14203,Blue T-shirt,S,1
+2026-08-31,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-01,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-02,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-03,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-04,Philadelphia,14203,Blue T-shirt,S,2
+2026-09-05,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-06,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-07,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-08,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-09,Philadelphia,14203,Blue T-shirt,S,2
+2026-09-10,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-11,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-12,Philadelphia,14203,Blue T-shirt,S,2
+2026-09-13,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-14,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-15,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-16,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-17,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-18,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-19,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-20,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-21,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-22,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-23,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-24,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-25,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-26,Philadelphia,14203,Blue T-shirt,S,0
+2026-09-27,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-28,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-29,Philadelphia,14203,Blue T-shirt,S,1
+2026-09-30,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-01,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-02,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-03,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-04,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-05,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-06,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-07,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-08,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-09,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-10,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-11,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-12,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-13,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-14,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-15,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-16,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-17,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-18,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-19,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-20,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-21,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-22,Philadelphia,14203,Blue T-shirt,S,2
+2026-10-23,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-24,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-25,Philadelphia,14203,Blue T-shirt,S,0
+2026-10-26,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-27,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-28,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-29,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-30,Philadelphia,14203,Blue T-shirt,S,1
+2026-10-31,Philadelphia,14203,Blue T-shirt,S,0
+2026-11-01,Philadelphia,14203,Blue T-shirt,S,0
+2026-11-02,Philadelphia,14203,Blue T-shirt,S,1
+2026-11-03,Philadelphia,14203,Blue T-shirt,S,0
+2026-11-04,Philadelphia,14203,Blue T-shirt,S,0
+2026-08-07,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-08,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-09,Philadelphia,14203,Blue T-shirt,M,4
+2026-08-10,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-11,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-12,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-13,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-14,Philadelphia,14203,Blue T-shirt,M,0
+2026-08-15,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-16,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-17,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-18,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-19,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-20,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-21,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-22,Philadelphia,14203,Blue T-shirt,M,3
+2026-08-23,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-24,Philadelphia,14203,Blue T-shirt,M,0
+2026-08-25,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-26,Philadelphia,14203,Blue T-shirt,M,3
+2026-08-27,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-28,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-29,Philadelphia,14203,Blue T-shirt,M,3
+2026-08-30,Philadelphia,14203,Blue T-shirt,M,2
+2026-08-31,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-01,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-02,Philadelphia,14203,Blue T-shirt,M,0
+2026-09-03,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-04,Philadelphia,14203,Blue T-shirt,M,2
+2026-09-05,Philadelphia,14203,Blue T-shirt,M,0
+2026-09-06,Philadelphia,14203,Blue T-shirt,M,2
+2026-09-07,Philadelphia,14203,Blue T-shirt,M,0
+2026-09-08,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-09,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-10,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-11,Philadelphia,14203,Blue T-shirt,M,2
+2026-09-12,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-13,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-14,Philadelphia,14203,Blue T-shirt,M,2
+2026-09-15,Philadelphia,14203,Blue T-shirt,M,3
+2026-09-16,Philadelphia,14203,Blue T-shirt,M,0
+2026-09-17,Philadelphia,14203,Blue T-shirt,M,0
+2026-09-18,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-19,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-20,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-21,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-22,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-23,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-24,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-25,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-26,Philadelphia,14203,Blue T-shirt,M,2
+2026-09-27,Philadelphia,14203,Blue T-shirt,M,1
+2026-09-28,Philadelphia,14203,Blue T-shirt,M,0
+2026-09-29,Philadelphia,14203,Blue T-shirt,M,2
+2026-09-30,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-01,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-02,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-03,Philadelphia,14203,Blue T-shirt,M,2
+2026-10-04,Philadelphia,14203,Blue T-shirt,M,3
+2026-10-05,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-06,Philadelphia,14203,Blue T-shirt,M,2
+2026-10-07,Philadelphia,14203,Blue T-shirt,M,2
+2026-10-08,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-09,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-10,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-11,Philadelphia,14203,Blue T-shirt,M,2
+2026-10-12,Philadelphia,14203,Blue T-shirt,M,2
+2026-10-13,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-14,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-15,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-16,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-17,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-18,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-19,Philadelphia,14203,Blue T-shirt,M,2
+2026-10-20,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-21,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-22,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-23,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-24,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-25,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-26,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-27,Philadelphia,14203,Blue T-shirt,M,1
+2026-10-28,Philadelphia,14203,Blue T-shirt,M,0
+2026-10-29,Philadelphia,14203,Blue T-shirt,M,2
+2026-10-30,Philadelphia,14203,Blue T-shirt,M,3
+2026-10-31,Philadelphia,14203,Blue T-shirt,M,1
+2026-11-01,Philadelphia,14203,Blue T-shirt,M,1
+2026-11-02,Philadelphia,14203,Blue T-shirt,M,0
+2026-11-03,Philadelphia,14203,Blue T-shirt,M,1
+2026-11-04,Philadelphia,14203,Blue T-shirt,M,1
+2026-08-07,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-08,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-09,Philadelphia,14203,Blue T-shirt,L,3
+2026-08-10,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-11,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-12,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-13,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-14,Philadelphia,14203,Blue T-shirt,L,0
+2026-08-15,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-16,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-17,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-18,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-19,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-20,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-21,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-22,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-23,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-24,Philadelphia,14203,Blue T-shirt,L,0
+2026-08-25,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-26,Philadelphia,14203,Blue T-shirt,L,1
+2026-08-27,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-28,Philadelphia,14203,Blue T-shirt,L,2
+2026-08-29,Philadelphia,14203,Blue T-shirt,L,3
+2026-08-30,Philadelphia,14203,Blue T-shirt,L,3
+2026-08-31,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-01,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-02,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-03,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-04,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-05,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-06,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-07,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-08,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-09,Philadelphia,14203,Blue T-shirt,L,0
+2026-09-10,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-11,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-12,Philadelphia,14203,Blue T-shirt,L,3
+2026-09-13,Philadelphia,14203,Blue T-shirt,L,3
+2026-09-14,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-15,Philadelphia,14203,Blue T-shirt,L,0
+2026-09-16,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-17,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-18,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-19,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-20,Philadelphia,14203,Blue T-shirt,L,1
+2026-09-21,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-22,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-23,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-24,Philadelphia,14203,Blue T-shirt,L,0
+2026-09-25,Philadelphia,14203,Blue T-shirt,L,3
+2026-09-26,Philadelphia,14203,Blue T-shirt,L,2
+2026-09-27,Philadelphia,14203,Blue T-shirt,L,3
+2026-09-28,Philadelphia,14203,Blue T-shirt,L,0
+2026-09-29,Philadelphia,14203,Blue T-shirt,L,0
+2026-09-30,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-01,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-02,Philadelphia,14203,Blue T-shirt,L,2
+2026-10-03,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-04,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-05,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-06,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-07,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-08,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-09,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-10,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-11,Philadelphia,14203,Blue T-shirt,L,4
+2026-10-12,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-13,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-14,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-15,Philadelphia,14203,Blue T-shirt,L,2
+2026-10-16,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-17,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-18,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-19,Philadelphia,14203,Blue T-shirt,L,2
+2026-10-20,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-21,Philadelphia,14203,Blue T-shirt,L,2
+2026-10-22,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-23,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-24,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-25,Philadelphia,14203,Blue T-shirt,L,3
+2026-10-26,Philadelphia,14203,Blue T-shirt,L,2
+2026-10-27,Philadelphia,14203,Blue T-shirt,L,2
+2026-10-28,Philadelphia,14203,Blue T-shirt,L,0
+2026-10-29,Philadelphia,14203,Blue T-shirt,L,1
+2026-10-30,Philadelphia,14203,Blue T-shirt,L,2
+2026-10-31,Philadelphia,14203,Blue T-shirt,L,2
+2026-11-01,Philadelphia,14203,Blue T-shirt,L,2
+2026-11-02,Philadelphia,14203,Blue T-shirt,L,1
+2026-11-03,Philadelphia,14203,Blue T-shirt,L,2
+2026-11-04,Philadelphia,14203,Blue T-shirt,L,0
+2026-08-07,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-08,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-09,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-10,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-11,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-12,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-13,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-14,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-15,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-16,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-17,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-18,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-19,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-20,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-21,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-22,Philadelphia,14203,Blue T-shirt,XL,2
+2026-08-23,Philadelphia,14203,Blue T-shirt,XL,2
+2026-08-24,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-25,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-26,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-27,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-28,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-29,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-30,Philadelphia,14203,Blue T-shirt,XL,1
+2026-08-31,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-01,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-02,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-03,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-04,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-05,Philadelphia,14203,Blue T-shirt,XL,2
+2026-09-06,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-07,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-08,Philadelphia,14203,Blue T-shirt,XL,2
+2026-09-09,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-10,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-11,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-12,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-13,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-14,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-15,Philadelphia,14203,Blue T-shirt,XL,2
+2026-09-16,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-17,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-18,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-19,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-20,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-21,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-22,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-23,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-24,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-25,Philadelphia,14203,Blue T-shirt,XL,0
+2026-09-26,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-27,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-28,Philadelphia,14203,Blue T-shirt,XL,2
+2026-09-29,Philadelphia,14203,Blue T-shirt,XL,1
+2026-09-30,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-01,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-02,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-03,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-04,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-05,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-06,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-07,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-08,Philadelphia,14203,Blue T-shirt,XL,2
+2026-10-09,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-10,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-11,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-12,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-13,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-14,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-15,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-16,Philadelphia,14203,Blue T-shirt,XL,2
+2026-10-17,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-18,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-19,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-20,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-21,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-22,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-23,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-24,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-25,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-26,Philadelphia,14203,Blue T-shirt,XL,2
+2026-10-27,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-28,Philadelphia,14203,Blue T-shirt,XL,1
+2026-10-29,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-30,Philadelphia,14203,Blue T-shirt,XL,0
+2026-10-31,Philadelphia,14203,Blue T-shirt,XL,1
+2026-11-01,Philadelphia,14203,Blue T-shirt,XL,3
+2026-11-02,Philadelphia,14203,Blue T-shirt,XL,1
+2026-11-03,Philadelphia,14203,Blue T-shirt,XL,0
+2026-11-04,Philadelphia,14203,Blue T-shirt,XL,0
+2026-08-07,Philadelphia,15500,Red Jeans,S,0
+2026-08-08,Philadelphia,15500,Red Jeans,S,0
+2026-08-09,Philadelphia,15500,Red Jeans,S,1
+2026-08-10,Philadelphia,15500,Red Jeans,S,1
+2026-08-11,Philadelphia,15500,Red Jeans,S,0
+2026-08-12,Philadelphia,15500,Red Jeans,S,0
+2026-08-13,Philadelphia,15500,Red Jeans,S,0
+2026-08-14,Philadelphia,15500,Red Jeans,S,0
+2026-08-15,Philadelphia,15500,Red Jeans,S,0
+2026-08-16,Philadelphia,15500,Red Jeans,S,1
+2026-08-17,Philadelphia,15500,Red Jeans,S,1
+2026-08-18,Philadelphia,15500,Red Jeans,S,1
+2026-08-19,Philadelphia,15500,Red Jeans,S,0
+2026-08-20,Philadelphia,15500,Red Jeans,S,0
+2026-08-21,Philadelphia,15500,Red Jeans,S,0
+2026-08-22,Philadelphia,15500,Red Jeans,S,0
+2026-08-23,Philadelphia,15500,Red Jeans,S,0
+2026-08-24,Philadelphia,15500,Red Jeans,S,0
+2026-08-25,Philadelphia,15500,Red Jeans,S,0
+2026-08-26,Philadelphia,15500,Red Jeans,S,0
+2026-08-27,Philadelphia,15500,Red Jeans,S,1
+2026-08-28,Philadelphia,15500,Red Jeans,S,0
+2026-08-29,Philadelphia,15500,Red Jeans,S,1
+2026-08-30,Philadelphia,15500,Red Jeans,S,1
+2026-08-31,Philadelphia,15500,Red Jeans,S,0
+2026-09-01,Philadelphia,15500,Red Jeans,S,0
+2026-09-02,Philadelphia,15500,Red Jeans,S,0
+2026-09-03,Philadelphia,15500,Red Jeans,S,0
+2026-09-04,Philadelphia,15500,Red Jeans,S,0
+2026-09-05,Philadelphia,15500,Red Jeans,S,0
+2026-09-06,Philadelphia,15500,Red Jeans,S,0
+2026-09-07,Philadelphia,15500,Red Jeans,S,0
+2026-09-08,Philadelphia,15500,Red Jeans,S,0
+2026-09-09,Philadelphia,15500,Red Jeans,S,0
+2026-09-10,Philadelphia,15500,Red Jeans,S,0
+2026-09-11,Philadelphia,15500,Red Jeans,S,0
+2026-09-12,Philadelphia,15500,Red Jeans,S,1
+2026-09-13,Philadelphia,15500,Red Jeans,S,0
+2026-09-14,Philadelphia,15500,Red Jeans,S,1
+2026-09-15,Philadelphia,15500,Red Jeans,S,0
+2026-09-16,Philadelphia,15500,Red Jeans,S,0
+2026-09-17,Philadelphia,15500,Red Jeans,S,0
+2026-09-18,Philadelphia,15500,Red Jeans,S,1
+2026-09-19,Philadelphia,15500,Red Jeans,S,0
+2026-09-20,Philadelphia,15500,Red Jeans,S,2
+2026-09-21,Philadelphia,15500,Red Jeans,S,0
+2026-09-22,Philadelphia,15500,Red Jeans,S,0
+2026-09-23,Philadelphia,15500,Red Jeans,S,1
+2026-09-24,Philadelphia,15500,Red Jeans,S,0
+2026-09-25,Philadelphia,15500,Red Jeans,S,0
+2026-09-26,Philadelphia,15500,Red Jeans,S,1
+2026-09-27,Philadelphia,15500,Red Jeans,S,1
+2026-09-28,Philadelphia,15500,Red Jeans,S,0
+2026-09-29,Philadelphia,15500,Red Jeans,S,0
+2026-09-30,Philadelphia,15500,Red Jeans,S,0
+2026-10-01,Philadelphia,15500,Red Jeans,S,0
+2026-10-02,Philadelphia,15500,Red Jeans,S,0
+2026-10-03,Philadelphia,15500,Red Jeans,S,0
+2026-10-04,Philadelphia,15500,Red Jeans,S,2
+2026-10-05,Philadelphia,15500,Red Jeans,S,0
+2026-10-06,Philadelphia,15500,Red Jeans,S,0
+2026-10-07,Philadelphia,15500,Red Jeans,S,0
+2026-10-08,Philadelphia,15500,Red Jeans,S,0
+2026-10-09,Philadelphia,15500,Red Jeans,S,1
+2026-10-10,Philadelphia,15500,Red Jeans,S,1
+2026-10-11,Philadelphia,15500,Red Jeans,S,0
+2026-10-12,Philadelphia,15500,Red Jeans,S,1
+2026-10-13,Philadelphia,15500,Red Jeans,S,0
+2026-10-14,Philadelphia,15500,Red Jeans,S,0
+2026-10-15,Philadelphia,15500,Red Jeans,S,0
+2026-10-16,Philadelphia,15500,Red Jeans,S,0
+2026-10-17,Philadelphia,15500,Red Jeans,S,0
+2026-10-18,Philadelphia,15500,Red Jeans,S,0
+2026-10-19,Philadelphia,15500,Red Jeans,S,2
+2026-10-20,Philadelphia,15500,Red Jeans,S,1
+2026-10-21,Philadelphia,15500,Red Jeans,S,0
+2026-10-22,Philadelphia,15500,Red Jeans,S,0
+2026-10-23,Philadelphia,15500,Red Jeans,S,0
+2026-10-24,Philadelphia,15500,Red Jeans,S,0
+2026-10-25,Philadelphia,15500,Red Jeans,S,2
+2026-10-26,Philadelphia,15500,Red Jeans,S,1
+2026-10-27,Philadelphia,15500,Red Jeans,S,1
+2026-10-28,Philadelphia,15500,Red Jeans,S,1
+2026-10-29,Philadelphia,15500,Red Jeans,S,0
+2026-10-30,Philadelphia,15500,Red Jeans,S,1
+2026-10-31,Philadelphia,15500,Red Jeans,S,1
+2026-11-01,Philadelphia,15500,Red Jeans,S,1
+2026-11-02,Philadelphia,15500,Red Jeans,S,1
+2026-11-03,Philadelphia,15500,Red Jeans,S,0
+2026-11-04,Philadelphia,15500,Red Jeans,S,1
+2026-08-07,Philadelphia,15500,Red Jeans,M,0
+2026-08-08,Philadelphia,15500,Red Jeans,M,1
+2026-08-09,Philadelphia,15500,Red Jeans,M,1
+2026-08-10,Philadelphia,15500,Red Jeans,M,0
+2026-08-11,Philadelphia,15500,Red Jeans,M,1
+2026-08-12,Philadelphia,15500,Red Jeans,M,1
+2026-08-13,Philadelphia,15500,Red Jeans,M,1
+2026-08-14,Philadelphia,15500,Red Jeans,M,0
+2026-08-15,Philadelphia,15500,Red Jeans,M,2
+2026-08-16,Philadelphia,15500,Red Jeans,M,1
+2026-08-17,Philadelphia,15500,Red Jeans,M,0
+2026-08-18,Philadelphia,15500,Red Jeans,M,1
+2026-08-19,Philadelphia,15500,Red Jeans,M,0
+2026-08-20,Philadelphia,15500,Red Jeans,M,0
+2026-08-21,Philadelphia,15500,Red Jeans,M,1
+2026-08-22,Philadelphia,15500,Red Jeans,M,1
+2026-08-23,Philadelphia,15500,Red Jeans,M,1
+2026-08-24,Philadelphia,15500,Red Jeans,M,1
+2026-08-25,Philadelphia,15500,Red Jeans,M,2
+2026-08-26,Philadelphia,15500,Red Jeans,M,0
+2026-08-27,Philadelphia,15500,Red Jeans,M,1
+2026-08-28,Philadelphia,15500,Red Jeans,M,0
+2026-08-29,Philadelphia,15500,Red Jeans,M,0
+2026-08-30,Philadelphia,15500,Red Jeans,M,0
+2026-08-31,Philadelphia,15500,Red Jeans,M,0
+2026-09-01,Philadelphia,15500,Red Jeans,M,2
+2026-09-02,Philadelphia,15500,Red Jeans,M,0
+2026-09-03,Philadelphia,15500,Red Jeans,M,1
+2026-09-04,Philadelphia,15500,Red Jeans,M,1
+2026-09-05,Philadelphia,15500,Red Jeans,M,2
+2026-09-06,Philadelphia,15500,Red Jeans,M,2
+2026-09-07,Philadelphia,15500,Red Jeans,M,0
+2026-09-08,Philadelphia,15500,Red Jeans,M,1
+2026-09-09,Philadelphia,15500,Red Jeans,M,1
+2026-09-10,Philadelphia,15500,Red Jeans,M,1
+2026-09-11,Philadelphia,15500,Red Jeans,M,2
+2026-09-12,Philadelphia,15500,Red Jeans,M,0
+2026-09-13,Philadelphia,15500,Red Jeans,M,2
+2026-09-14,Philadelphia,15500,Red Jeans,M,1
+2026-09-15,Philadelphia,15500,Red Jeans,M,1
+2026-09-16,Philadelphia,15500,Red Jeans,M,0
+2026-09-17,Philadelphia,15500,Red Jeans,M,1
+2026-09-18,Philadelphia,15500,Red Jeans,M,1
+2026-09-19,Philadelphia,15500,Red Jeans,M,0
+2026-09-20,Philadelphia,15500,Red Jeans,M,2
+2026-09-21,Philadelphia,15500,Red Jeans,M,0
+2026-09-22,Philadelphia,15500,Red Jeans,M,1
+2026-09-23,Philadelphia,15500,Red Jeans,M,1
+2026-09-24,Philadelphia,15500,Red Jeans,M,1
+2026-09-25,Philadelphia,15500,Red Jeans,M,0
+2026-09-26,Philadelphia,15500,Red Jeans,M,1
+2026-09-27,Philadelphia,15500,Red Jeans,M,0
+2026-09-28,Philadelphia,15500,Red Jeans,M,0
+2026-09-29,Philadelphia,15500,Red Jeans,M,1
+2026-09-30,Philadelphia,15500,Red Jeans,M,0
+2026-10-01,Philadelphia,15500,Red Jeans,M,1
+2026-10-02,Philadelphia,15500,Red Jeans,M,0
+2026-10-03,Philadelphia,15500,Red Jeans,M,0
+2026-10-04,Philadelphia,15500,Red Jeans,M,1
+2026-10-05,Philadelphia,15500,Red Jeans,M,0
+2026-10-06,Philadelphia,15500,Red Jeans,M,1
+2026-10-07,Philadelphia,15500,Red Jeans,M,1
+2026-10-08,Philadelphia,15500,Red Jeans,M,1
+2026-10-09,Philadelphia,15500,Red Jeans,M,0
+2026-10-10,Philadelphia,15500,Red Jeans,M,0
+2026-10-11,Philadelphia,15500,Red Jeans,M,3
+2026-10-12,Philadelphia,15500,Red Jeans,M,0
+2026-10-13,Philadelphia,15500,Red Jeans,M,0
+2026-10-14,Philadelphia,15500,Red Jeans,M,0
+2026-10-15,Philadelphia,15500,Red Jeans,M,0
+2026-10-16,Philadelphia,15500,Red Jeans,M,2
+2026-10-17,Philadelphia,15500,Red Jeans,M,2
+2026-10-18,Philadelphia,15500,Red Jeans,M,1
+2026-10-19,Philadelphia,15500,Red Jeans,M,0
+2026-10-20,Philadelphia,15500,Red Jeans,M,0
+2026-10-21,Philadelphia,15500,Red Jeans,M,1
+2026-10-22,Philadelphia,15500,Red Jeans,M,2
+2026-10-23,Philadelphia,15500,Red Jeans,M,0
+2026-10-24,Philadelphia,15500,Red Jeans,M,1
+2026-10-25,Philadelphia,15500,Red Jeans,M,1
+2026-10-26,Philadelphia,15500,Red Jeans,M,0
+2026-10-27,Philadelphia,15500,Red Jeans,M,1
+2026-10-28,Philadelphia,15500,Red Jeans,M,1
+2026-10-29,Philadelphia,15500,Red Jeans,M,1
+2026-10-30,Philadelphia,15500,Red Jeans,M,1
+2026-10-31,Philadelphia,15500,Red Jeans,M,0
+2026-11-01,Philadelphia,15500,Red Jeans,M,0
+2026-11-02,Philadelphia,15500,Red Jeans,M,1
+2026-11-03,Philadelphia,15500,Red Jeans,M,2
+2026-11-04,Philadelphia,15500,Red Jeans,M,0
+2026-08-07,Philadelphia,15500,Red Jeans,L,1
+2026-08-08,Philadelphia,15500,Red Jeans,L,3
+2026-08-09,Philadelphia,15500,Red Jeans,L,0
+2026-08-10,Philadelphia,15500,Red Jeans,L,0
+2026-08-11,Philadelphia,15500,Red Jeans,L,0
+2026-08-12,Philadelphia,15500,Red Jeans,L,0
+2026-08-13,Philadelphia,15500,Red Jeans,L,1
+2026-08-14,Philadelphia,15500,Red Jeans,L,0
+2026-08-15,Philadelphia,15500,Red Jeans,L,1
+2026-08-16,Philadelphia,15500,Red Jeans,L,1
+2026-08-17,Philadelphia,15500,Red Jeans,L,1
+2026-08-18,Philadelphia,15500,Red Jeans,L,1
+2026-08-19,Philadelphia,15500,Red Jeans,L,0
+2026-08-20,Philadelphia,15500,Red Jeans,L,2
+2026-08-21,Philadelphia,15500,Red Jeans,L,0
+2026-08-22,Philadelphia,15500,Red Jeans,L,2
+2026-08-23,Philadelphia,15500,Red Jeans,L,0
+2026-08-24,Philadelphia,15500,Red Jeans,L,1
+2026-08-25,Philadelphia,15500,Red Jeans,L,0
+2026-08-26,Philadelphia,15500,Red Jeans,L,0
+2026-08-27,Philadelphia,15500,Red Jeans,L,1
+2026-08-28,Philadelphia,15500,Red Jeans,L,1
+2026-08-29,Philadelphia,15500,Red Jeans,L,0
+2026-08-30,Philadelphia,15500,Red Jeans,L,1
+2026-08-31,Philadelphia,15500,Red Jeans,L,2
+2026-09-01,Philadelphia,15500,Red Jeans,L,1
+2026-09-02,Philadelphia,15500,Red Jeans,L,0
+2026-09-03,Philadelphia,15500,Red Jeans,L,0
+2026-09-04,Philadelphia,15500,Red Jeans,L,1
+2026-09-05,Philadelphia,15500,Red Jeans,L,2
+2026-09-06,Philadelphia,15500,Red Jeans,L,0
+2026-09-07,Philadelphia,15500,Red Jeans,L,1
+2026-09-08,Philadelphia,15500,Red Jeans,L,0
+2026-09-09,Philadelphia,15500,Red Jeans,L,2
+2026-09-10,Philadelphia,15500,Red Jeans,L,1
+2026-09-11,Philadelphia,15500,Red Jeans,L,2
+2026-09-12,Philadelphia,15500,Red Jeans,L,0
+2026-09-13,Philadelphia,15500,Red Jeans,L,2
+2026-09-14,Philadelphia,15500,Red Jeans,L,1
+2026-09-15,Philadelphia,15500,Red Jeans,L,1
+2026-09-16,Philadelphia,15500,Red Jeans,L,1
+2026-09-17,Philadelphia,15500,Red Jeans,L,1
+2026-09-18,Philadelphia,15500,Red Jeans,L,1
+2026-09-19,Philadelphia,15500,Red Jeans,L,1
+2026-09-20,Philadelphia,15500,Red Jeans,L,1
+2026-09-21,Philadelphia,15500,Red Jeans,L,1
+2026-09-22,Philadelphia,15500,Red Jeans,L,1
+2026-09-23,Philadelphia,15500,Red Jeans,L,0
+2026-09-24,Philadelphia,15500,Red Jeans,L,1
+2026-09-25,Philadelphia,15500,Red Jeans,L,0
+2026-09-26,Philadelphia,15500,Red Jeans,L,2
+2026-09-27,Philadelphia,15500,Red Jeans,L,1
+2026-09-28,Philadelphia,15500,Red Jeans,L,0
+2026-09-29,Philadelphia,15500,Red Jeans,L,2
+2026-09-30,Philadelphia,15500,Red Jeans,L,0
+2026-10-01,Philadelphia,15500,Red Jeans,L,1
+2026-10-02,Philadelphia,15500,Red Jeans,L,1
+2026-10-03,Philadelphia,15500,Red Jeans,L,1
+2026-10-04,Philadelphia,15500,Red Jeans,L,1
+2026-10-05,Philadelphia,15500,Red Jeans,L,1
+2026-10-06,Philadelphia,15500,Red Jeans,L,0
+2026-10-07,Philadelphia,15500,Red Jeans,L,1
+2026-10-08,Philadelphia,15500,Red Jeans,L,0
+2026-10-09,Philadelphia,15500,Red Jeans,L,2
+2026-10-10,Philadelphia,15500,Red Jeans,L,1
+2026-10-11,Philadelphia,15500,Red Jeans,L,0
+2026-10-12,Philadelphia,15500,Red Jeans,L,1
+2026-10-13,Philadelphia,15500,Red Jeans,L,1
+2026-10-14,Philadelphia,15500,Red Jeans,L,0
+2026-10-15,Philadelphia,15500,Red Jeans,L,0
+2026-10-16,Philadelphia,15500,Red Jeans,L,2
+2026-10-17,Philadelphia,15500,Red Jeans,L,0
+2026-10-18,Philadelphia,15500,Red Jeans,L,2
+2026-10-19,Philadelphia,15500,Red Jeans,L,0
+2026-10-20,Philadelphia,15500,Red Jeans,L,0
+2026-10-21,Philadelphia,15500,Red Jeans,L,1
+2026-10-22,Philadelphia,15500,Red Jeans,L,1
+2026-10-23,Philadelphia,15500,Red Jeans,L,0
+2026-10-24,Philadelphia,15500,Red Jeans,L,2
+2026-10-25,Philadelphia,15500,Red Jeans,L,0
+2026-10-26,Philadelphia,15500,Red Jeans,L,1
+2026-10-27,Philadelphia,15500,Red Jeans,L,0
+2026-10-28,Philadelphia,15500,Red Jeans,L,0
+2026-10-29,Philadelphia,15500,Red Jeans,L,0
+2026-10-30,Philadelphia,15500,Red Jeans,L,0
+2026-10-31,Philadelphia,15500,Red Jeans,L,1
+2026-11-01,Philadelphia,15500,Red Jeans,L,0
+2026-11-02,Philadelphia,15500,Red Jeans,L,1
+2026-11-03,Philadelphia,15500,Red Jeans,L,1
+2026-11-04,Philadelphia,15500,Red Jeans,L,0
+2026-08-07,Philadelphia,15500,Red Jeans,XL,2
+2026-08-08,Philadelphia,15500,Red Jeans,XL,1
+2026-08-09,Philadelphia,15500,Red Jeans,XL,0
+2026-08-10,Philadelphia,15500,Red Jeans,XL,0
+2026-08-11,Philadelphia,15500,Red Jeans,XL,0
+2026-08-12,Philadelphia,15500,Red Jeans,XL,0
+2026-08-13,Philadelphia,15500,Red Jeans,XL,0
+2026-08-14,Philadelphia,15500,Red Jeans,XL,0
+2026-08-15,Philadelphia,15500,Red Jeans,XL,1
+2026-08-16,Philadelphia,15500,Red Jeans,XL,1
+2026-08-17,Philadelphia,15500,Red Jeans,XL,1
+2026-08-18,Philadelphia,15500,Red Jeans,XL,0
+2026-08-19,Philadelphia,15500,Red Jeans,XL,1
+2026-08-20,Philadelphia,15500,Red Jeans,XL,0
+2026-08-21,Philadelphia,15500,Red Jeans,XL,0
+2026-08-22,Philadelphia,15500,Red Jeans,XL,0
+2026-08-23,Philadelphia,15500,Red Jeans,XL,1
+2026-08-24,Philadelphia,15500,Red Jeans,XL,1
+2026-08-25,Philadelphia,15500,Red Jeans,XL,0
+2026-08-26,Philadelphia,15500,Red Jeans,XL,0
+2026-08-27,Philadelphia,15500,Red Jeans,XL,0
+2026-08-28,Philadelphia,15500,Red Jeans,XL,0
+2026-08-29,Philadelphia,15500,Red Jeans,XL,0
+2026-08-30,Philadelphia,15500,Red Jeans,XL,1
+2026-08-31,Philadelphia,15500,Red Jeans,XL,1
+2026-09-01,Philadelphia,15500,Red Jeans,XL,0
+2026-09-02,Philadelphia,15500,Red Jeans,XL,0
+2026-09-03,Philadelphia,15500,Red Jeans,XL,0
+2026-09-04,Philadelphia,15500,Red Jeans,XL,0
+2026-09-05,Philadelphia,15500,Red Jeans,XL,0
+2026-09-06,Philadelphia,15500,Red Jeans,XL,1
+2026-09-07,Philadelphia,15500,Red Jeans,XL,0
+2026-09-08,Philadelphia,15500,Red Jeans,XL,1
+2026-09-09,Philadelphia,15500,Red Jeans,XL,0
+2026-09-10,Philadelphia,15500,Red Jeans,XL,1
+2026-09-11,Philadelphia,15500,Red Jeans,XL,1
+2026-09-12,Philadelphia,15500,Red Jeans,XL,1
+2026-09-13,Philadelphia,15500,Red Jeans,XL,0
+2026-09-14,Philadelphia,15500,Red Jeans,XL,1
+2026-09-15,Philadelphia,15500,Red Jeans,XL,0
+2026-09-16,Philadelphia,15500,Red Jeans,XL,0
+2026-09-17,Philadelphia,15500,Red Jeans,XL,0
+2026-09-18,Philadelphia,15500,Red Jeans,XL,2
+2026-09-19,Philadelphia,15500,Red Jeans,XL,1
+2026-09-20,Philadelphia,15500,Red Jeans,XL,1
+2026-09-21,Philadelphia,15500,Red Jeans,XL,1
+2026-09-22,Philadelphia,15500,Red Jeans,XL,1
+2026-09-23,Philadelphia,15500,Red Jeans,XL,1
+2026-09-24,Philadelphia,15500,Red Jeans,XL,0
+2026-09-25,Philadelphia,15500,Red Jeans,XL,0
+2026-09-26,Philadelphia,15500,Red Jeans,XL,1
+2026-09-27,Philadelphia,15500,Red Jeans,XL,0
+2026-09-28,Philadelphia,15500,Red Jeans,XL,0
+2026-09-29,Philadelphia,15500,Red Jeans,XL,0
+2026-09-30,Philadelphia,15500,Red Jeans,XL,0
+2026-10-01,Philadelphia,15500,Red Jeans,XL,0
+2026-10-02,Philadelphia,15500,Red Jeans,XL,1
+2026-10-03,Philadelphia,15500,Red Jeans,XL,0
+2026-10-04,Philadelphia,15500,Red Jeans,XL,0
+2026-10-05,Philadelphia,15500,Red Jeans,XL,1
+2026-10-06,Philadelphia,15500,Red Jeans,XL,0
+2026-10-07,Philadelphia,15500,Red Jeans,XL,0
+2026-10-08,Philadelphia,15500,Red Jeans,XL,0
+2026-10-09,Philadelphia,15500,Red Jeans,XL,1
+2026-10-10,Philadelphia,15500,Red Jeans,XL,1
+2026-10-11,Philadelphia,15500,Red Jeans,XL,0
+2026-10-12,Philadelphia,15500,Red Jeans,XL,1
+2026-10-13,Philadelphia,15500,Red Jeans,XL,0
+2026-10-14,Philadelphia,15500,Red Jeans,XL,0
+2026-10-15,Philadelphia,15500,Red Jeans,XL,0
+2026-10-16,Philadelphia,15500,Red Jeans,XL,0
+2026-10-17,Philadelphia,15500,Red Jeans,XL,1
+2026-10-18,Philadelphia,15500,Red Jeans,XL,1
+2026-10-19,Philadelphia,15500,Red Jeans,XL,0
+2026-10-20,Philadelphia,15500,Red Jeans,XL,0
+2026-10-21,Philadelphia,15500,Red Jeans,XL,0
+2026-10-22,Philadelphia,15500,Red Jeans,XL,0
+2026-10-23,Philadelphia,15500,Red Jeans,XL,0
+2026-10-24,Philadelphia,15500,Red Jeans,XL,1
+2026-10-25,Philadelphia,15500,Red Jeans,XL,0
+2026-10-26,Philadelphia,15500,Red Jeans,XL,0
+2026-10-27,Philadelphia,15500,Red Jeans,XL,0
+2026-10-28,Philadelphia,15500,Red Jeans,XL,1
+2026-10-29,Philadelphia,15500,Red Jeans,XL,1
+2026-10-30,Philadelphia,15500,Red Jeans,XL,0
+2026-10-31,Philadelphia,15500,Red Jeans,XL,0
+2026-11-01,Philadelphia,15500,Red Jeans,XL,0
+2026-11-02,Philadelphia,15500,Red Jeans,XL,0
+2026-11-03,Philadelphia,15500,Red Jeans,XL,0
+2026-11-04,Philadelphia,15500,Red Jeans,XL,0
+2026-08-07,Philadelphia,16010,Black Hoodie,S,0
+2026-08-08,Philadelphia,16010,Black Hoodie,S,2
+2026-08-09,Philadelphia,16010,Black Hoodie,S,1
+2026-08-10,Philadelphia,16010,Black Hoodie,S,0
+2026-08-11,Philadelphia,16010,Black Hoodie,S,1
+2026-08-12,Philadelphia,16010,Black Hoodie,S,1
+2026-08-13,Philadelphia,16010,Black Hoodie,S,1
+2026-08-14,Philadelphia,16010,Black Hoodie,S,1
+2026-08-15,Philadelphia,16010,Black Hoodie,S,1
+2026-08-16,Philadelphia,16010,Black Hoodie,S,1
+2026-08-17,Philadelphia,16010,Black Hoodie,S,0
+2026-08-18,Philadelphia,16010,Black Hoodie,S,0
+2026-08-19,Philadelphia,16010,Black Hoodie,S,1
+2026-08-20,Philadelphia,16010,Black Hoodie,S,0
+2026-08-21,Philadelphia,16010,Black Hoodie,S,1
+2026-08-22,Philadelphia,16010,Black Hoodie,S,0
+2026-08-23,Philadelphia,16010,Black Hoodie,S,1
+2026-08-24,Philadelphia,16010,Black Hoodie,S,0
+2026-08-25,Philadelphia,16010,Black Hoodie,S,0
+2026-08-26,Philadelphia,16010,Black Hoodie,S,0
+2026-08-27,Philadelphia,16010,Black Hoodie,S,0
+2026-08-28,Philadelphia,16010,Black Hoodie,S,1
+2026-08-29,Philadelphia,16010,Black Hoodie,S,0
+2026-08-30,Philadelphia,16010,Black Hoodie,S,1
+2026-08-31,Philadelphia,16010,Black Hoodie,S,1
+2026-09-01,Philadelphia,16010,Black Hoodie,S,0
+2026-09-02,Philadelphia,16010,Black Hoodie,S,1
+2026-09-03,Philadelphia,16010,Black Hoodie,S,1
+2026-09-04,Philadelphia,16010,Black Hoodie,S,1
+2026-09-05,Philadelphia,16010,Black Hoodie,S,0
+2026-09-06,Philadelphia,16010,Black Hoodie,S,1
+2026-09-07,Philadelphia,16010,Black Hoodie,S,1
+2026-09-08,Philadelphia,16010,Black Hoodie,S,0
+2026-09-09,Philadelphia,16010,Black Hoodie,S,0
+2026-09-10,Philadelphia,16010,Black Hoodie,S,0
+2026-09-11,Philadelphia,16010,Black Hoodie,S,1
+2026-09-12,Philadelphia,16010,Black Hoodie,S,2
+2026-09-13,Philadelphia,16010,Black Hoodie,S,1
+2026-09-14,Philadelphia,16010,Black Hoodie,S,0
+2026-09-15,Philadelphia,16010,Black Hoodie,S,1
+2026-09-16,Philadelphia,16010,Black Hoodie,S,0
+2026-09-17,Philadelphia,16010,Black Hoodie,S,1
+2026-09-18,Philadelphia,16010,Black Hoodie,S,1
+2026-09-19,Philadelphia,16010,Black Hoodie,S,1
+2026-09-20,Philadelphia,16010,Black Hoodie,S,2
+2026-09-21,Philadelphia,16010,Black Hoodie,S,2
+2026-09-22,Philadelphia,16010,Black Hoodie,S,1
+2026-09-23,Philadelphia,16010,Black Hoodie,S,0
+2026-09-24,Philadelphia,16010,Black Hoodie,S,0
+2026-09-25,Philadelphia,16010,Black Hoodie,S,1
+2026-09-26,Philadelphia,16010,Black Hoodie,S,1
+2026-09-27,Philadelphia,16010,Black Hoodie,S,1
+2026-09-28,Philadelphia,16010,Black Hoodie,S,0
+2026-09-29,Philadelphia,16010,Black Hoodie,S,0
+2026-09-30,Philadelphia,16010,Black Hoodie,S,1
+2026-10-01,Philadelphia,16010,Black Hoodie,S,0
+2026-10-02,Philadelphia,16010,Black Hoodie,S,2
+2026-10-03,Philadelphia,16010,Black Hoodie,S,0
+2026-10-04,Philadelphia,16010,Black Hoodie,S,2
+2026-10-05,Philadelphia,16010,Black Hoodie,S,0
+2026-10-06,Philadelphia,16010,Black Hoodie,S,1
+2026-10-07,Philadelphia,16010,Black Hoodie,S,0
+2026-10-08,Philadelphia,16010,Black Hoodie,S,1
+2026-10-09,Philadelphia,16010,Black Hoodie,S,0
+2026-10-10,Philadelphia,16010,Black Hoodie,S,1
+2026-10-11,Philadelphia,16010,Black Hoodie,S,0
+2026-10-12,Philadelphia,16010,Black Hoodie,S,1
+2026-10-13,Philadelphia,16010,Black Hoodie,S,1
+2026-10-14,Philadelphia,16010,Black Hoodie,S,0
+2026-10-15,Philadelphia,16010,Black Hoodie,S,1
+2026-10-16,Philadelphia,16010,Black Hoodie,S,2
+2026-10-17,Philadelphia,16010,Black Hoodie,S,1
+2026-10-18,Philadelphia,16010,Black Hoodie,S,0
+2026-10-19,Philadelphia,16010,Black Hoodie,S,2
+2026-10-20,Philadelphia,16010,Black Hoodie,S,0
+2026-10-21,Philadelphia,16010,Black Hoodie,S,0
+2026-10-22,Philadelphia,16010,Black Hoodie,S,0
+2026-10-23,Philadelphia,16010,Black Hoodie,S,2
+2026-10-24,Philadelphia,16010,Black Hoodie,S,2
+2026-10-25,Philadelphia,16010,Black Hoodie,S,0
+2026-10-26,Philadelphia,16010,Black Hoodie,S,0
+2026-10-27,Philadelphia,16010,Black Hoodie,S,1
+2026-10-28,Philadelphia,16010,Black Hoodie,S,0
+2026-10-29,Philadelphia,16010,Black Hoodie,S,1
+2026-10-30,Philadelphia,16010,Black Hoodie,S,0
+2026-10-31,Philadelphia,16010,Black Hoodie,S,1
+2026-11-01,Philadelphia,16010,Black Hoodie,S,2
+2026-11-02,Philadelphia,16010,Black Hoodie,S,1
+2026-11-03,Philadelphia,16010,Black Hoodie,S,1
+2026-11-04,Philadelphia,16010,Black Hoodie,S,1
+2026-08-07,Philadelphia,16010,Black Hoodie,M,0
+2026-08-08,Philadelphia,16010,Black Hoodie,M,1
+2026-08-09,Philadelphia,16010,Black Hoodie,M,1
+2026-08-10,Philadelphia,16010,Black Hoodie,M,1
+2026-08-11,Philadelphia,16010,Black Hoodie,M,0
+2026-08-12,Philadelphia,16010,Black Hoodie,M,1
+2026-08-13,Philadelphia,16010,Black Hoodie,M,3
+2026-08-14,Philadelphia,16010,Black Hoodie,M,0
+2026-08-15,Philadelphia,16010,Black Hoodie,M,1
+2026-08-16,Philadelphia,16010,Black Hoodie,M,2
+2026-08-17,Philadelphia,16010,Black Hoodie,M,0
+2026-08-18,Philadelphia,16010,Black Hoodie,M,1
+2026-08-19,Philadelphia,16010,Black Hoodie,M,0
+2026-08-20,Philadelphia,16010,Black Hoodie,M,1
+2026-08-21,Philadelphia,16010,Black Hoodie,M,2
+2026-08-22,Philadelphia,16010,Black Hoodie,M,2
+2026-08-23,Philadelphia,16010,Black Hoodie,M,2
+2026-08-24,Philadelphia,16010,Black Hoodie,M,1
+2026-08-25,Philadelphia,16010,Black Hoodie,M,2
+2026-08-26,Philadelphia,16010,Black Hoodie,M,1
+2026-08-27,Philadelphia,16010,Black Hoodie,M,1
+2026-08-28,Philadelphia,16010,Black Hoodie,M,1
+2026-08-29,Philadelphia,16010,Black Hoodie,M,0
+2026-08-30,Philadelphia,16010,Black Hoodie,M,1
+2026-08-31,Philadelphia,16010,Black Hoodie,M,2
+2026-09-01,Philadelphia,16010,Black Hoodie,M,2
+2026-09-02,Philadelphia,16010,Black Hoodie,M,0
+2026-09-03,Philadelphia,16010,Black Hoodie,M,0
+2026-09-04,Philadelphia,16010,Black Hoodie,M,0
+2026-09-05,Philadelphia,16010,Black Hoodie,M,3
+2026-09-06,Philadelphia,16010,Black Hoodie,M,3
+2026-09-07,Philadelphia,16010,Black Hoodie,M,2
+2026-09-08,Philadelphia,16010,Black Hoodie,M,1
+2026-09-09,Philadelphia,16010,Black Hoodie,M,2
+2026-09-10,Philadelphia,16010,Black Hoodie,M,0
+2026-09-11,Philadelphia,16010,Black Hoodie,M,3
+2026-09-12,Philadelphia,16010,Black Hoodie,M,1
+2026-09-13,Philadelphia,16010,Black Hoodie,M,1
+2026-09-14,Philadelphia,16010,Black Hoodie,M,2
+2026-09-15,Philadelphia,16010,Black Hoodie,M,2
+2026-09-16,Philadelphia,16010,Black Hoodie,M,2
+2026-09-17,Philadelphia,16010,Black Hoodie,M,1
+2026-09-18,Philadelphia,16010,Black Hoodie,M,0
+2026-09-19,Philadelphia,16010,Black Hoodie,M,3
+2026-09-20,Philadelphia,16010,Black Hoodie,M,3
+2026-09-21,Philadelphia,16010,Black Hoodie,M,2
+2026-09-22,Philadelphia,16010,Black Hoodie,M,1
+2026-09-23,Philadelphia,16010,Black Hoodie,M,0
+2026-09-24,Philadelphia,16010,Black Hoodie,M,0
+2026-09-25,Philadelphia,16010,Black Hoodie,M,2
+2026-09-26,Philadelphia,16010,Black Hoodie,M,2
+2026-09-27,Philadelphia,16010,Black Hoodie,M,3
+2026-09-28,Philadelphia,16010,Black Hoodie,M,0
+2026-09-29,Philadelphia,16010,Black Hoodie,M,2
+2026-09-30,Philadelphia,16010,Black Hoodie,M,1
+2026-10-01,Philadelphia,16010,Black Hoodie,M,0
+2026-10-02,Philadelphia,16010,Black Hoodie,M,1
+2026-10-03,Philadelphia,16010,Black Hoodie,M,2
+2026-10-04,Philadelphia,16010,Black Hoodie,M,1
+2026-10-05,Philadelphia,16010,Black Hoodie,M,1
+2026-10-06,Philadelphia,16010,Black Hoodie,M,1
+2026-10-07,Philadelphia,16010,Black Hoodie,M,2
+2026-10-08,Philadelphia,16010,Black Hoodie,M,1
+2026-10-09,Philadelphia,16010,Black Hoodie,M,1
+2026-10-10,Philadelphia,16010,Black Hoodie,M,2
+2026-10-11,Philadelphia,16010,Black Hoodie,M,3
+2026-10-12,Philadelphia,16010,Black Hoodie,M,2
+2026-10-13,Philadelphia,16010,Black Hoodie,M,1
+2026-10-14,Philadelphia,16010,Black Hoodie,M,0
+2026-10-15,Philadelphia,16010,Black Hoodie,M,2
+2026-10-16,Philadelphia,16010,Black Hoodie,M,0
+2026-10-17,Philadelphia,16010,Black Hoodie,M,2
+2026-10-18,Philadelphia,16010,Black Hoodie,M,1
+2026-10-19,Philadelphia,16010,Black Hoodie,M,3
+2026-10-20,Philadelphia,16010,Black Hoodie,M,1
+2026-10-21,Philadelphia,16010,Black Hoodie,M,0
+2026-10-22,Philadelphia,16010,Black Hoodie,M,1
+2026-10-23,Philadelphia,16010,Black Hoodie,M,1
+2026-10-24,Philadelphia,16010,Black Hoodie,M,1
+2026-10-25,Philadelphia,16010,Black Hoodie,M,2
+2026-10-26,Philadelphia,16010,Black Hoodie,M,1
+2026-10-27,Philadelphia,16010,Black Hoodie,M,0
+2026-10-28,Philadelphia,16010,Black Hoodie,M,0
+2026-10-29,Philadelphia,16010,Black Hoodie,M,1
+2026-10-30,Philadelphia,16010,Black Hoodie,M,1
+2026-10-31,Philadelphia,16010,Black Hoodie,M,2
+2026-11-01,Philadelphia,16010,Black Hoodie,M,0
+2026-11-02,Philadelphia,16010,Black Hoodie,M,2
+2026-11-03,Philadelphia,16010,Black Hoodie,M,1
+2026-11-04,Philadelphia,16010,Black Hoodie,M,1
+2026-08-07,Philadelphia,16010,Black Hoodie,L,1
+2026-08-08,Philadelphia,16010,Black Hoodie,L,2
+2026-08-09,Philadelphia,16010,Black Hoodie,L,2
+2026-08-10,Philadelphia,16010,Black Hoodie,L,0
+2026-08-11,Philadelphia,16010,Black Hoodie,L,1
+2026-08-12,Philadelphia,16010,Black Hoodie,L,0
+2026-08-13,Philadelphia,16010,Black Hoodie,L,0
+2026-08-14,Philadelphia,16010,Black Hoodie,L,0
+2026-08-15,Philadelphia,16010,Black Hoodie,L,1
+2026-08-16,Philadelphia,16010,Black Hoodie,L,2
+2026-08-17,Philadelphia,16010,Black Hoodie,L,1
+2026-08-18,Philadelphia,16010,Black Hoodie,L,3
+2026-08-19,Philadelphia,16010,Black Hoodie,L,2
+2026-08-20,Philadelphia,16010,Black Hoodie,L,2
+2026-08-21,Philadelphia,16010,Black Hoodie,L,2
+2026-08-22,Philadelphia,16010,Black Hoodie,L,1
+2026-08-23,Philadelphia,16010,Black Hoodie,L,2
+2026-08-24,Philadelphia,16010,Black Hoodie,L,2
+2026-08-25,Philadelphia,16010,Black Hoodie,L,0
+2026-08-26,Philadelphia,16010,Black Hoodie,L,1
+2026-08-27,Philadelphia,16010,Black Hoodie,L,1
+2026-08-28,Philadelphia,16010,Black Hoodie,L,1
+2026-08-29,Philadelphia,16010,Black Hoodie,L,2
+2026-08-30,Philadelphia,16010,Black Hoodie,L,2
+2026-08-31,Philadelphia,16010,Black Hoodie,L,2
+2026-09-01,Philadelphia,16010,Black Hoodie,L,2
+2026-09-02,Philadelphia,16010,Black Hoodie,L,2
+2026-09-03,Philadelphia,16010,Black Hoodie,L,1
+2026-09-04,Philadelphia,16010,Black Hoodie,L,3
+2026-09-05,Philadelphia,16010,Black Hoodie,L,1
+2026-09-06,Philadelphia,16010,Black Hoodie,L,1
+2026-09-07,Philadelphia,16010,Black Hoodie,L,1
+2026-09-08,Philadelphia,16010,Black Hoodie,L,0
+2026-09-09,Philadelphia,16010,Black Hoodie,L,1
+2026-09-10,Philadelphia,16010,Black Hoodie,L,0
+2026-09-11,Philadelphia,16010,Black Hoodie,L,2
+2026-09-12,Philadelphia,16010,Black Hoodie,L,2
+2026-09-13,Philadelphia,16010,Black Hoodie,L,3
+2026-09-14,Philadelphia,16010,Black Hoodie,L,1
+2026-09-15,Philadelphia,16010,Black Hoodie,L,1
+2026-09-16,Philadelphia,16010,Black Hoodie,L,0
+2026-09-17,Philadelphia,16010,Black Hoodie,L,0
+2026-09-18,Philadelphia,16010,Black Hoodie,L,1
+2026-09-19,Philadelphia,16010,Black Hoodie,L,1
+2026-09-20,Philadelphia,16010,Black Hoodie,L,2
+2026-09-21,Philadelphia,16010,Black Hoodie,L,1
+2026-09-22,Philadelphia,16010,Black Hoodie,L,3
+2026-09-23,Philadelphia,16010,Black Hoodie,L,1
+2026-09-24,Philadelphia,16010,Black Hoodie,L,2
+2026-09-25,Philadelphia,16010,Black Hoodie,L,1
+2026-09-26,Philadelphia,16010,Black Hoodie,L,1
+2026-09-27,Philadelphia,16010,Black Hoodie,L,3
+2026-09-28,Philadelphia,16010,Black Hoodie,L,1
+2026-09-29,Philadelphia,16010,Black Hoodie,L,0
+2026-09-30,Philadelphia,16010,Black Hoodie,L,1
+2026-10-01,Philadelphia,16010,Black Hoodie,L,1
+2026-10-02,Philadelphia,16010,Black Hoodie,L,1
+2026-10-03,Philadelphia,16010,Black Hoodie,L,1
+2026-10-04,Philadelphia,16010,Black Hoodie,L,2
+2026-10-05,Philadelphia,16010,Black Hoodie,L,0
+2026-10-06,Philadelphia,16010,Black Hoodie,L,2
+2026-10-07,Philadelphia,16010,Black Hoodie,L,1
+2026-10-08,Philadelphia,16010,Black Hoodie,L,1
+2026-10-09,Philadelphia,16010,Black Hoodie,L,2
+2026-10-10,Philadelphia,16010,Black Hoodie,L,0
+2026-10-11,Philadelphia,16010,Black Hoodie,L,2
+2026-10-12,Philadelphia,16010,Black Hoodie,L,1
+2026-10-13,Philadelphia,16010,Black Hoodie,L,0
+2026-10-14,Philadelphia,16010,Black Hoodie,L,1
+2026-10-15,Philadelphia,16010,Black Hoodie,L,1
+2026-10-16,Philadelphia,16010,Black Hoodie,L,2
+2026-10-17,Philadelphia,16010,Black Hoodie,L,1
+2026-10-18,Philadelphia,16010,Black Hoodie,L,0
+2026-10-19,Philadelphia,16010,Black Hoodie,L,0
+2026-10-20,Philadelphia,16010,Black Hoodie,L,0
+2026-10-21,Philadelphia,16010,Black Hoodie,L,1
+2026-10-22,Philadelphia,16010,Black Hoodie,L,0
+2026-10-23,Philadelphia,16010,Black Hoodie,L,2
+2026-10-24,Philadelphia,16010,Black Hoodie,L,2
+2026-10-25,Philadelphia,16010,Black Hoodie,L,1
+2026-10-26,Philadelphia,16010,Black Hoodie,L,0
+2026-10-27,Philadelphia,16010,Black Hoodie,L,1
+2026-10-28,Philadelphia,16010,Black Hoodie,L,1
+2026-10-29,Philadelphia,16010,Black Hoodie,L,2
+2026-10-30,Philadelphia,16010,Black Hoodie,L,1
+2026-10-31,Philadelphia,16010,Black Hoodie,L,2
+2026-11-01,Philadelphia,16010,Black Hoodie,L,1
+2026-11-02,Philadelphia,16010,Black Hoodie,L,2
+2026-11-03,Philadelphia,16010,Black Hoodie,L,1
+2026-11-04,Philadelphia,16010,Black Hoodie,L,0
+2026-08-07,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-08,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-09,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-10,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-11,Philadelphia,16010,Black Hoodie,XL,2
+2026-08-12,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-13,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-14,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-15,Philadelphia,16010,Black Hoodie,XL,2
+2026-08-16,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-17,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-18,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-19,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-20,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-21,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-22,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-23,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-24,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-25,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-26,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-27,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-28,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-29,Philadelphia,16010,Black Hoodie,XL,1
+2026-08-30,Philadelphia,16010,Black Hoodie,XL,0
+2026-08-31,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-01,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-02,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-03,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-04,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-05,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-06,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-07,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-08,Philadelphia,16010,Black Hoodie,XL,2
+2026-09-09,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-10,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-11,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-12,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-13,Philadelphia,16010,Black Hoodie,XL,2
+2026-09-14,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-15,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-16,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-17,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-18,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-19,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-20,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-21,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-22,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-23,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-24,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-25,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-26,Philadelphia,16010,Black Hoodie,XL,2
+2026-09-27,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-28,Philadelphia,16010,Black Hoodie,XL,0
+2026-09-29,Philadelphia,16010,Black Hoodie,XL,1
+2026-09-30,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-01,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-02,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-03,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-04,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-05,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-06,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-07,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-08,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-09,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-10,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-11,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-12,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-13,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-14,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-15,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-16,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-17,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-18,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-19,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-20,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-21,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-22,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-23,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-24,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-25,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-26,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-27,Philadelphia,16010,Black Hoodie,XL,1
+2026-10-28,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-29,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-30,Philadelphia,16010,Black Hoodie,XL,0
+2026-10-31,Philadelphia,16010,Black Hoodie,XL,1
+2026-11-01,Philadelphia,16010,Black Hoodie,XL,1
+2026-11-02,Philadelphia,16010,Black Hoodie,XL,0
+2026-11-03,Philadelphia,16010,Black Hoodie,XL,1
+2026-11-04,Philadelphia,16010,Black Hoodie,XL,0

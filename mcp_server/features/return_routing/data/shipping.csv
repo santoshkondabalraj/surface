@@ -1,0 +1,17 @@
+store,customer_zip,cost,transit_days
+New York,19341,5,1
+Boston,19341,6,2
+Phoenix,19341,12,5
+Boston,02108,4,1
+New York,02108,6,2
+Phoenix,02108,13,5
+Phoenix,85004,4,1
+New York,85004,12,5
+Boston,85004,13,5
+Philadelphia,19341,4,1
+Philadelphia,02108,7,2
+Philadelphia,85004,12,5
+New York,10001,4,1
+Philadelphia,10001,5,2
+Boston,10001,6,2
+Phoenix,10001,12,5

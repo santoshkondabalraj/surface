@@ -140,7 +140,7 @@ async def general_chat(body: ChatRequest, request: Request):
     trace = Trace("OMS Q&A Chat", {"messages": [m.model_dump() for m in body.messages]},
                   {"user": user, "page": "-"})
     events = run_chat([m.model_dump() for m in body.messages], _bearer_token(request),
-                      await _chat_prompts(claims, user), trace)
+                      await _chat_prompts(claims, user), trace, user)
     return _stream(events, trace, user, "page=-")
 
 
@@ -210,6 +210,6 @@ async def page_chat(page_id: str, body: ChatRequest, request: Request):
                   {"user": user, "page": page_id})
     events = run_chat(
         [m.model_dump() for m in body.messages], _bearer_token(request),
-        [*await _chat_prompts(claims, user), page_prompt(page)], trace,
+        [*await _chat_prompts(claims, user), page_prompt(page)], trace, user,
     )
     return _stream(events, trace, user, f"page={page_id}")

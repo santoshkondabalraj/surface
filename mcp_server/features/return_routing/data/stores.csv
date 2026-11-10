@@ -1,0 +1,5 @@
+store,city,state,accepts_returns,ship_capable
+Boston,Boston,MA,true,true
+New York,New York,NY,true,true
+Phoenix,Phoenix,AZ,true,true
+Philadelphia,Philadelphia,PA,false,false

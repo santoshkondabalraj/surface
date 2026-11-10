@@ -1,0 +1,49 @@
+store,sku,item_name,size,on_hand
+Boston,14203,Blue T-shirt,S,18
+Boston,14203,Blue T-shirt,M,25
+Boston,14203,Blue T-shirt,L,20
+Boston,14203,Blue T-shirt,XL,30
+Boston,15500,Red Jeans,S,15
+Boston,15500,Red Jeans,M,12
+Boston,15500,Red Jeans,L,16
+Boston,15500,Red Jeans,XL,9
+Boston,16010,Black Hoodie,S,30
+Boston,16010,Black Hoodie,M,22
+Boston,16010,Black Hoodie,L,6
+Boston,16010,Black Hoodie,XL,25
+New York,14203,Blue T-shirt,S,25
+New York,14203,Blue T-shirt,M,12
+New York,14203,Blue T-shirt,L,4
+New York,14203,Blue T-shirt,XL,35
+New York,15500,Red Jeans,S,25
+New York,15500,Red Jeans,M,10
+New York,15500,Red Jeans,L,35
+New York,15500,Red Jeans,XL,14
+New York,16010,Black Hoodie,S,28
+New York,16010,Black Hoodie,M,40
+New York,16010,Black Hoodie,L,32
+New York,16010,Black Hoodie,XL,30
+Phoenix,14203,Blue T-shirt,S,3
+Phoenix,14203,Blue T-shirt,M,30
+Phoenix,14203,Blue T-shirt,L,35
+Phoenix,14203,Blue T-shirt,XL,15
+Phoenix,15500,Red Jeans,S,10
+Phoenix,15500,Red Jeans,M,8
+Phoenix,15500,Red Jeans,L,14
+Phoenix,15500,Red Jeans,XL,6
+Phoenix,16010,Black Hoodie,S,9
+Phoenix,16010,Black Hoodie,M,4
+Phoenix,16010,Black Hoodie,L,5
+Phoenix,16010,Black Hoodie,XL,0
+Philadelphia,14203,Blue T-shirt,S,6
+Philadelphia,14203,Blue T-shirt,M,8
+Philadelphia,14203,Blue T-shirt,L,7
+Philadelphia,14203,Blue T-shirt,XL,10
+Philadelphia,15500,Red Jeans,S,5
+Philadelphia,15500,Red Jeans,M,4
+Philadelphia,15500,Red Jeans,L,6
+Philadelphia,15500,Red Jeans,XL,3
+Philadelphia,16010,Black Hoodie,S,10
+Philadelphia,16010,Black Hoodie,M,7
+Philadelphia,16010,Black Hoodie,L,2
+Philadelphia,16010,Black Hoodie,XL,8

@@ -38,5 +38,8 @@ def cached_history(messages: list[dict]) -> list[dict]:
         content = message["content"]
         if is_history_boundary and isinstance(content, str) and content.strip():
             content = [{"type": "text", "text": content, "cache_control": {"type": "ephemeral"}}]
+        elif is_history_boundary and isinstance(content, list) and content:
+            # A remembered answer (see turn_memory) arrives as content blocks
+            content = [*content[:-1], {**content[-1], "cache_control": {"type": "ephemeral"}}]
         result.append({"role": message["role"], "content": content})
     return result

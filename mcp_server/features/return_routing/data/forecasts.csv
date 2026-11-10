@@ -1,0 +1,49 @@
+store,sku,size,weekly_demand,model,run_date
+Boston,14203,L,17.11,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,14203,M,16.21,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,14203,S,7.29,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,14203,XL,8.82,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,15500,L,9.52,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,15500,M,8.39,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,15500,S,6.14,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,15500,XL,5.23,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,16010,L,17.67,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,16010,M,17.0,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,16010,S,9.51,google/timesfm-2.5-200m-pytorch,2026-11-09
+Boston,16010,XL,8.12,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,14203,L,26.73,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,14203,M,26.76,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,14203,S,11.9,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,14203,XL,13.53,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,15500,L,16.45,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,15500,M,16.14,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,15500,S,8.27,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,15500,XL,7.87,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,16010,L,24.07,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,16010,M,22.74,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,16010,S,12.05,google/timesfm-2.5-200m-pytorch,2026-11-09
+New York,16010,XL,11.75,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,14203,L,8.96,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,14203,M,6.52,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,14203,S,1.68,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,14203,XL,5.42,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,15500,L,5.99,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,15500,M,6.27,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,15500,S,0.59,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,15500,XL,0.06,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,16010,L,7.96,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,16010,M,8.33,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,16010,S,6.23,google/timesfm-2.5-200m-pytorch,2026-11-09
+Philadelphia,16010,XL,2.68,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,14203,L,8.81,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,14203,M,10.84,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,14203,S,3.64,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,14203,XL,5.84,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,15500,L,6.47,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,15500,M,5.75,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,15500,S,2.68,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,15500,XL,2.3,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,16010,L,0.96,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,16010,M,0.18,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,16010,S,3.58,google/timesfm-2.5-200m-pytorch,2026-11-09
+Phoenix,16010,XL,0.36,google/timesfm-2.5-200m-pytorch,2026-11-09
