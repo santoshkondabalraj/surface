@@ -20,18 +20,69 @@ Key idea: "days of stock" = how long a store's shelf lasts
   = stock on hand / sales per day   (sales per week comes from the TimesFM forecast)
   e.g. 12 shirts, sells about 4 a day -> lasts about 3 days
 
+Settings used below (all in settings.yaml):
+  target       = 2 weeks (14 days)  - the stock level every store should hold
+  min demand   = 2 a week           - a store must sell at least this many
+  weights      = 0.6 demand, 0.4 need
+  restock      = 7 days             - a delivery this soon means the store doesn't need it
+  keep after   = 0.5 weeks (3.5 days) - stock a store must keep after shipping one
+
 INBOUND - where a returned item goes
-  1. Skip stores that can't take it:  don't accept returns, or a restock arrives within 7 days.
-  2. Skip stores that don't need it:  already have 14+ days of stock, or sell under 2 a week.
-  3. Of the rest, pick the store that sells the most and will run out soonest:
-       score = 0.6 x (its sales / top store's sales) + 0.4 x (how far below 14 days it is)
-  4. No store left (or the item is damaged) -> WAREHOUSE.
+  Goal: send the item where it will sell soonest, not where it will sit on a shelf.
+
+  Step 1 - Weeks of supply (WOS): how long a store's stock lasts
+     WOS = on hand / weekly demand        (weekly demand = TimesFM forecast, 7 days summed)
+     e.g. New York: 12 / 26.76 = 0.45 weeks = about 3.1 days
+     Why: on hand alone is misleading - 12 units is a lot for a slow store but almost
+          nothing for a busy one. WOS puts every store on the same scale.
+
+  Step 2 - Filter: skip stores that can't take it or don't need it
+     - doesn't accept returns           -> business rule
+     - restock arriving within 7 days   -> stock is coming anyway
+     - WOS >= target (2 weeks)          -> already has enough; the item would just sit
+     - weekly demand < 2                -> sells too few; the item would just sit
+     Why: these are yes/no rules. Filtering first means the score only compares
+          stores that really need the item. If none are left -> WAREHOUSE.
+
+  Step 3 - Score the stores left
+     X (demand) = store's weekly demand / highest weekly demand of ALL stores
+     Y (need)   = (target - WOS) / target
+     Score      = 0.6 x X + 0.4 x Y           -> highest score wins
+     Why X: turns sales into 0-1 (best seller = 1). Dividing by the best of ALL stores
+            stops a lone slow store from looking like a top seller.
+     Why Y: how far below the target the store is, also 0-1
+            (empty = 1, half the target = 0.5, at target = 0).
+     Why 0.6 / 0.4: both are 0-1, so the weights compare them fairly; demand counts a
+            bit more because a busy store sells the item faster.
+     e.g. New York: X = 26.76 / 26.76 = 1.00, Y = (2 - 0.45) / 2 = 0.78 -> 0.6 + 0.31 = 0.91
+          Boston:   X = 16.21 / 26.76 = 0.61, Y = (2 - 1.54) / 2 = 0.23 -> 0.36 + 0.09 = 0.46
+          -> New York
+
+  Step 4 - No store left, or the item is damaged -> WAREHOUSE
+     Why: a damaged item can't go back on a shelf; it needs inspection.
 
 OUTBOUND - which store ships
-  1. Skip stores that can't ship it:  don't ship to customers, out of stock, no shipping
-     rate to the customer, or would keep under 3.5 days of stock after sending one.
-  2. Of the rest, pick the fastest delivery; if tied, the cheapest.
-  3. No store left -> WAREHOUSE.
+  Goal: get the item to the customer fast and cheap, without emptying the store's shelf.
+
+  Step 1 - Stock left after shipping one
+     WOS after = (on hand - 1) / weekly demand
+     e.g. New York: (4 - 1) / 26.73 = 0.11 weeks = about 19 hours
+          Boston:   (20 - 1) / 17.11 = 1.11 weeks = about 7.8 days
+     Why: shipping one unit must not leave the store's own walk-in customers empty-handed.
+
+  Step 2 - Filter: skip stores that can't ship it
+     - doesn't ship to customers
+     - out of stock
+     - no shipping rate to the customer's ZIP
+     - WOS after < 0.5 weeks (3.5 days)  -> would leave the store short (New York above)
+     Why: yes/no rules first, same as inbound.
+
+  Step 3 - Sort the stores left: fastest delivery first, then cheapest
+     e.g. Boston 2 days $6  vs  Phoenix 5 days $12  -> Boston
+     Why: the customer cares about speed first, then cost. Both are plain numbers,
+          so a simple sort is enough - no score needed.
+
+  Step 4 - No store left -> WAREHOUSE
 
 All numbers (14 days, 2 a week, 0.6/0.4, 3.5 days, 7 days) are in settings.yaml.
 How the AI should word the answer: route_return_or_order_prompt.md.
