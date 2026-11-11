@@ -160,6 +160,8 @@ mcp_app = mcp.streamable_http_app(
         # alone does not match and would 421.
         allowed_hosts=[
             PUBLIC_HOST, f"{PUBLIC_HOST}:*",
+            # Internal AKS name: the agent service calls the MCP server through it
+            "orbiter-mcp-service", "orbiter-mcp-service:*",
             "localhost", "localhost:*",
             "127.0.0.1", "127.0.0.1:*",
             "[::1]", "[::1]:*",
