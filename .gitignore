@@ -90,6 +90,7 @@ htmlcov/
 # ENVIRONMENT & SECRETS
 # ============================================================================
 .env
+.env.aks
 .env.local
 .env.*.local
 .env.production.local

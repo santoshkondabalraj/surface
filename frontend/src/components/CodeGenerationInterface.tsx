@@ -515,8 +515,8 @@ export default function CodeGenerationInterface() {
       {pendingApproval && (
         <ApprovalModal
           code={pendingApproval.code}
-          filePath={pendingApproval.filePath}
-          className={pendingApproval.className}
+          filePath={pendingApproval.filePath ?? ""}
+          className={pendingApproval.className ?? ""}
           approvalRequestId={pendingApproval.approvalRequestId}
           onApprove={handleApproveCode}
           onDeny={handleDenyCode}

@@ -9,6 +9,8 @@ from mcp.client.streamable_http import create_mcp_http_client, streamable_http_c
 @asynccontextmanager
 async def mcp_session(token: str | None):
     server_url = os.getenv("MCP_SERVER_URL", "http://localhost:8001").rstrip("/")
+    # Accept the URL with or without the endpoint path (".../mcp-http/" is common in .env files)
+    server_url = server_url.removesuffix("/mcp-http")
     headers = {}
     if token:
         headers["Authorization"] = f"Bearer {token}"

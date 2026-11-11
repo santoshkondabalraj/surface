@@ -5,7 +5,9 @@ from pathlib import Path
 import uvicorn
 from dotenv import load_dotenv
 
-# Same settings files as the MCP server
+# Backend settings first (mcp_server/.env); the first file to set a value wins,
+# so frontend/.env only fills in anything the backend file doesn't have
+load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 load_dotenv(dotenv_path=Path(__file__).parent.parent / "frontend" / ".env")
 load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 
