@@ -281,93 +281,19 @@ def register_kg_query_tool(mcp: MCPServer):
 
     @mcp.tool()
     def query_kg(cypher_query: str) -> Dict[str, Any]:
-        """
-        Execute Cypher queries against the Neo4j Knowledge Graph for inventory related entities and tables.
-
-        The Knowledge Graph contains:
-        - 1,603 nodes (COLUMN, PARAM, DB, ENTITY, API, SYSTEM, PROCESS types)
-        - 3,375 relationships with 98.6% high-confidence data (56.5% VERY_HIGH, 42.1% HIGH)
-        - API-to-database traceability, business rules, process flows, integration points
-
-        STEP 1: Always call PRE-BUILT QUERIES FIRST by name to understand graph structure.
-        STEP 2: Study the results to learn actual node labels and properties.
-        STEP 3: Only then write custom Cypher using verified structure.
-
-        Pre-built queries (call by name):
-
-        1. API_DB_Mapping: Map APIs to database columns they depend on
-           Use when: "Which APIs use table X?", "What columns does getOrderList access?"
-
-        2. Related Entities: Show all columns for an entity and identify sharing patterns
-           Use when: "What are all columns in INVENTORY_RESERVATION?", "Which tables share this column?"
-
-        3. Integrations: Fetch all system integration points (3 interfaces documented)
-           Use when: "What are the integration points?", "How does Order Capture talk to DOMS?"
-
-        4. ReservationServiceFunctionalFlow: End-to-end business process (24 sequential steps)
-           Use when: "Show the order-to-inventory flow", "What's the complete process?"
-
-        5. ReservationServiceTechnicalFlow: Technical component implementation (12 components)
-           Use when: "What components make this work?", "How is this technically implemented?"
-
-        6. PolicyImpactAnalysis: Business policies (6 policies with conditions/actions)
-           Use when: "What policies apply?", "When is a reservation cancelled?"
-
-        7. FetchAssumptions: System assumptions and impact (6 documented)
-           Use when: "What assumptions does the system make?", "What could break this?"
-
-        8. Issues: Design decisions and resolutions (2 issues tracked)
-           Use when: "What design issues exist?", "How were conflicts resolved?"
-
-        9. Configurations: Configuration parameters (8 items: EXPIRY/PURGE)
-           Use when: "What configuration options exist?", "How long do reservations last?"
-
-        10. TriplesConfidenceDistribution: Data quality metrics
-            Use when: "How confident is this data?", "What's the quality of the KG?"
-
-        11. AllNodeList: All 1,603 nodes in the KG
-            Use when: "What entities exist?", "Show all nodes"
-
-        12. ConnectedEntitiesWithPredicates: Entities related to a specific node
-            Use when: "What's connected to INVENTORY?", "Show relationships"
-
-        13. RelationshipsPerEntity: Entity column details with sharing analysis
-            Use when: "Detailed column breakdown for an entity"
-
-        14. GenericQuery: Template for custom queries
-            Use when: Building custom analysis
-
-        Args:
-            cypher_query: Either a pre-built query name OR custom Cypher code
-
-                         RECOMMENDED WORKFLOW:
-                         1. First, use pre-built queries to explore KG structure
-                         2. Study results to understand node labels, properties, relationships
-                         3. Then write informed custom Cypher queries if needed
-
-                         Pre-built queries (14 available):
-                         - API_DB_Mapping, Related Entities, Integrations
-                         - ReservationServiceFunctionalFlow, ReservationServiceTechnicalFlow
-                         - PolicyImpactAnalysis, FetchAssumptions, Issues, Configurations
-                         - TriplesConfidenceDistribution, AllNodeList
-                         - ConnectedEntitiesWithPredicates, RelationshipsPerEntity
-                         - GenericQuery
-
-                         For custom Cypher:
-                         - FIRST run AllNodeList or TriplesConfidenceDistribution to understand structure
-                         - THEN examine results to find correct node labels and properties
-                         - THEN write custom queries using verified labels/properties from results
-
-        Returns:
-            {
-              "success": bool,
-              "result_count": int,
-              "results": list of records,
-              "error": str (if failed)
-            }
-
-        Note: Skill file with full query definitions: D:\\Tastemaker_bot\\skills\\kg_inventory_reservation_service.md
-              To select pre-built queries based on intent, invoke kg_query_selection_prompt
+        """Execute Cypher against the Neo4j Knowledge Graph (inventory entities, APIs,
+        columns, business flows, policies, integrations).
+        
+        Workflow: run a PRE-BUILT query first to learn the real node labels/properties,
+        then write custom Cypher from what you see.
+        
+        `cypher_query` is EITHER a pre-built query name OR raw Cypher. Pre-built names:
+        API_DB_Mapping, Related Entities, Integrations, ReservationServiceFunctionalFlow,
+        ReservationServiceTechnicalFlow, PolicyImpactAnalysis, FetchAssumptions, Issues,
+        Configurations, TriplesConfidenceDistribution, AllNodeList,
+        ConnectedEntitiesWithPredicates, RelationshipsPerEntity, GenericQuery.
+        
+        Returns: {success: bool, result_count: int, results: list, error: str|None}.
         """
         try:
             # Check if this is a pre-built query name

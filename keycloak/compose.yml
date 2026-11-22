@@ -1,0 +1,19 @@
+# Local Keycloak for development only (dev mode, in-memory DB, admin/admin).
+# Start:  podman compose -f keycloak/compose.yml up -d
+#   (no compose tool? see keycloak/README.md for the plain `podman run` command)
+# Admin:  http://localhost:8080  (realm "orbiter" is imported on first start)
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    container_name: orbiter-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - type: bind
+        source: ./realm-orbiter.json
+        target: /opt/keycloak/data/import/realm-orbiter.json
+        read_only: true

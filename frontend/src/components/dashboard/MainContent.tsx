@@ -14,11 +14,12 @@ import DelayedOrdersPanel from "./DelayedOrdersPanel";
 import AtRiskOrdersPanel from "./AtRiskOrdersPanel";
 import FillRatePanel from "./FillRatePanel";
 import InventoryAlertsPanel from "./InventoryAlertsPanel";
-import AvailabilityCheckPanel from "./AvailabilityCheckPanel";
+import InventoryChatPanel, { INVENTORY_PAGES } from "./InventoryChatPanel";
 import PlaygroundPanel from "./PlaygroundPanel";
 import OrderEnquiryPanel from "./OrderEnquiryPanel";
 import RootCauseAnalysisPanel from "./RootCauseAnalysisPanel";
 import CodeGenerationInterface from "@/components/CodeGenerationInterface";
+import { NO_ACCESS_PAGE } from "./Sidebar";
 
 interface MainContentProps {
   selectedSection: string;
@@ -41,9 +42,9 @@ const BRAND_COLOR = {
 
 const sectionConfig = {
   "code-generation": {
-    title: "Code Generation",
+    title: "Code Builder",
     icon: "💻",
-    description: "Generate Java code for Sterling framework projects",
+    description: "Generate user exit and extension code for Sterling projects",
   },
   "query-generator": {
     title: "Query Generator",
@@ -66,19 +67,30 @@ const sectionConfig = {
     description: "Investigate stuck orders, backorders, split shipments, and fulfillment issues",
   },
   "inventory-diagnosis": {
-    title: "Inventory Diagnosis",
+    title: "Inventory",
     icon: "📊",
-    description: "Monitor inventory health and availability metrics",
+    description: "Inventory documentation, stock availability and error investigation",
+  },
+  "inventory-explorer": {
+    title: "Inventory Explorer",
+    icon: "🔎",
+    description: "Ask about inventory APIs, tables, user exits, events and how-to guidance",
+  },
+  "inventory-errors": {
+    title: "Inventory Errors",
+    icon: "🧯",
+    description: "Find out why inventory updates, adjustments or reservations failed",
   },
   "inventory-rca": {
     title: "Inventory Alerts",
     icon: "🚨",
-    description: "Monitor out-of-stock, safety stock breaches, DIO, damaged inventory, slow-turning stock, and ETA breaches",
+    description: "Sample data for illustration only: out-of-stock, safety stock breaches, DIO, damaged inventory, slow-turning stock, and ETA breaches",
+    badge: "Sample data",
   },
   "availability": {
-    title: "Availability Check",
-    icon: "✓",
-    description: "Real-time stock level and availability analysis",
+    title: "Stock Availability",
+    icon: "📦",
+    description: "Real stock levels, supply, demand and available-to-promise for items and nodes",
   },
   "playground": {
     title: "Playground",
@@ -381,12 +393,42 @@ export default function MainContent({ selectedSection }: MainContentProps) {
   const isAtRiskSection = selectedSection === "at-risk";
   const isFillRateSection = selectedSection === "fill-rate";
   const isInventoryRcaSection = selectedSection === "inventory-rca";
-  const isAvailabilitySection = selectedSection === "availability";
+  // Inventory chat pages (Inventory Explorer, Stock Availability, Inventory Errors)
+  const inventoryPage = INVENTORY_PAGES[selectedSection];
+  const isAvailabilitySection = inventoryPage !== undefined;
   const isPlaygroundSection = selectedSection === "playground";
   const isOrderEnquirySection = selectedSection === "order-enquiry";
   const isRootCauseSection = selectedSection === "root-cause";
   const isHealthDashboardSubsection =
     isDelayedOrdersSection || isAtRiskSection || isFillRateSection;
+  // The built-in chat below (Query Generator); every other section brings its own panel
+  const isGeneralChat =
+    !isCodeGenerationSection && !isRbacSection && !isSystemConfigSection && !isObservabilitySection && !isHealthDashboardSection && !isHealthDashboardSubsection && !isInventoryRcaSection && !isAvailabilitySection && !isPlaygroundSection && !isOrderEnquirySection && !isRootCauseSection;
+
+  // The user's role opens no page
+  if (selectedSection === NO_ACCESS_PAGE) {
+    return (
+      <main className="flex-1 flex items-center justify-center bg-white dark:bg-slate-950 transition-colors p-6">
+        <div className="max-w-md text-center space-y-2">
+          <p className="text-3xl">🔒</p>
+          <h1 className="text-base font-semibold text-slate-800 dark:text-slate-100">No pages available for your role yet</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Ask your administrator to give your account a role (for example product_manager or support_analyst).
+            Log out and in again after the change.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  // Nothing selected yet: the sidebar is still choosing the user's first page
+  if (!selectedSection) {
+    return (
+      <main className="flex-1 flex items-center justify-center bg-white dark:bg-slate-950 transition-colors">
+        <p className="text-sm text-slate-400">Loading…</p>
+      </main>
+    );
+  }
 
   return (
     <main className="flex-1 flex flex-col overflow-hidden bg-white dark:bg-slate-950 transition-colors">
@@ -396,12 +438,20 @@ export default function MainContent({ selectedSection }: MainContentProps) {
           <div className="flex items-start gap-2.5">
             <div className="text-2xl pt-0.5">{config.icon}</div>
             <div>
-              <h1 className={`text-base font-semibold ${BRAND_COLOR.light} dark:${BRAND_COLOR.dark}`}>{config.title}</h1>
+              <h1 className={`text-base font-semibold ${BRAND_COLOR.light} dark:${BRAND_COLOR.dark} flex items-center gap-2`}>
+                {config.title}
+                {"badge" in config && config.badge && (
+                  <span className="text-[10px] font-medium text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-900/30 rounded px-1.5 py-0.5">
+                    {config.badge}
+                  </span>
+                )}
+              </h1>
               <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">{config.description}</p>
             </div>
           </div>
 
-          {/* Header Controls */}
+          {/* Header Controls (only for the built-in chat; panels have their own controls) */}
+          {isGeneralChat && (
           <div className="flex items-center gap-1">
             <button
               onClick={() => setShowHistory(!showHistory)}
@@ -467,6 +517,7 @@ export default function MainContent({ selectedSection }: MainContentProps) {
               )}
             </div>
           </div>
+          )}
         </div>
       </div>
 
@@ -489,8 +540,8 @@ export default function MainContent({ selectedSection }: MainContentProps) {
         <FillRatePanel />
       ) : isInventoryRcaSection ? (
         <InventoryAlertsPanel />
-      ) : isAvailabilitySection ? (
-        <AvailabilityCheckPanel />
+      ) : inventoryPage ? (
+        <InventoryChatPanel key={inventoryPage.id} page={inventoryPage} />
       ) : isPlaygroundSection ? (
         <PlaygroundPanel />
       ) : isOrderEnquirySection ? (
@@ -578,7 +629,7 @@ export default function MainContent({ selectedSection }: MainContentProps) {
       )}
 
       {/* Input Area - Minimal Style (Hide for special panel sections) */}
-      {!isCodeGenerationSection && !isRbacSection && !isSystemConfigSection && !isObservabilitySection && !isHealthDashboardSection && !isHealthDashboardSubsection && !isInventoryRcaSection && !isAvailabilitySection && !isPlaygroundSection && !isOrderEnquirySection && !isRootCauseSection && (
+      {isGeneralChat && (
         <div className={`border-t ${BRAND_COLOR.border} dark:border-slate-700 bg-white dark:bg-slate-900 p-4 transition-colors`}>
         {/* Input with Controls */}
         <div className="flex gap-2 items-end max-w-4xl mx-auto">

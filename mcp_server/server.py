@@ -1,4 +1,4 @@
-"""Orbiter MCP Server — exposes tools, resources, and prompts via SSE."""
+"""Orbiter MCP Server — exposes tools, resources, and prompts via Streamable HTTP."""
 import os
 import uvicorn
 from pathlib import Path
@@ -76,6 +76,9 @@ from tools.ue_schemas import register_ue_schemas_tool
 from tools.event_templates import register_event_templates_tool
 from tools.sterling_framework_guide import register_sterling_framework_guide
 
+# Feature modules (self-contained; see features/)
+from features.return_routing import register_return_routing
+
 # Prompts
 from prompts.sterling_sf_prompts import register_sterling_sf_prompts
 from prompts.oms_prompts import register_oms_prompts
@@ -84,7 +87,12 @@ from prompts.general_query_prompt import register_general_query_prompts
 # Resources
 from resources.schemas import register_schema_resources
 
-mcp = MCPServer("Orbiter")
+from security import load_auth_config, add_keycloak_auth, ToolAccessMiddleware, sync_tool_roles
+
+auth_config = load_auth_config()
+
+# ToolAccessMiddleware hides/blocks tools the caller's Keycloak roles don't grant
+mcp = MCPServer("Orbiter", middleware=[ToolAccessMiddleware(auth_config)])
 
 # ============================================================================
 # TOOL REGISTRATION (10 active tools - see TOOL_REGISTRY.md)
@@ -103,6 +111,10 @@ register_ue_schemas_tool(mcp)
 register_event_templates_tool(mcp)
 register_sterling_framework_guide(mcp)
 
+# Return routing feature; set FEATURE_RETURN_ROUTING=false to switch it off
+if os.getenv("FEATURE_RETURN_ROUTING", "true").lower() == "true":
+    register_return_routing(mcp)
+
 # Register prompts
 register_sterling_sf_prompts(mcp)
 register_oms_prompts(mcp)
@@ -110,6 +122,9 @@ register_general_query_prompts(mcp)
 
 # Register resources
 register_schema_resources(mcp)
+
+# Make sure every registered tool has a "tool:<name>" role in Keycloak
+sync_tool_roles(auth_config, {tool.name: tool.description for tool in mcp._tool_manager.list_tools()})
 
 # ============================================================================
 # DATABASE INITIALIZATION
@@ -127,25 +142,53 @@ except Exception as e:
 # ASGI APP WITH HTTP ROUTES
 # ============================================================================
 
-# Get MCP ASGI app (has /sse and /messages endpoints).
+# Build the MCP Streamable HTTP ASGI app.
 # The MCP SDK rejects any Host header it doesn't list (HTTP 421), so the public
 # hostname behind the NGINX ingress must be allowed here, alongside localhost
 # for port-forward and local testing.
+from contextlib import asynccontextmanager
+from starlette.routing import Route
 from mcp.server.transport_security import TransportSecuritySettings
 
 PUBLIC_HOST = "orbiter-mcp.duckdns.org"
-mcp_app = mcp.sse_app(
+mcp_app = mcp.streamable_http_app(
+    streamable_http_path="/mcp-http",
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=True,
-        allowed_hosts=[PUBLIC_HOST, f"{PUBLIC_HOST}:*", "127.0.0.1:*", "localhost:*", "[::1]:*"],
-        allowed_origins=[f"https://{PUBLIC_HOST}", "http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"],
-    )
+        # Include BOTH bare host and host:* forms — some clients (e.g. the relay)
+        # send a Host header with no port (e.g. "localhost"), which "localhost:*"
+        # alone does not match and would 421.
+        allowed_hosts=[
+            PUBLIC_HOST, f"{PUBLIC_HOST}:*",
+            # Internal AKS name: the agent service calls the MCP server through it
+            "orbiter-mcp-service", "orbiter-mcp-service:*",
+            "localhost", "localhost:*",
+            "127.0.0.1", "127.0.0.1:*",
+            "[::1]", "[::1]:*",
+        ],
+        allowed_origins=[
+            f"https://{PUBLIC_HOST}",
+            "http://localhost", "http://localhost:*",
+            "http://127.0.0.1", "http://127.0.0.1:*",
+            "http://[::1]", "http://[::1]:*",
+        ],
+    ),
 )
+# Path-agnostic ASGI handler (keys on HTTP method + mcp-session-id header, not URL path).
+_mcp_handler = mcp_app.router.routes[0].app
+
+# The StreamableHTTP session manager must run for the whole app lifetime, or
+# requests fail with "session manager not initialized". Wire it via lifespan so
+# it works both under `uvicorn mcp_server.server:app` (Docker/AKS) and `python server.py`.
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with mcp.session_manager.run():
+        yield
 
 # Create FastAPI wrapper to include HTTP API routes
 from api.routes import router
 
-app = FastAPI(title="Orbiter MCP Server")
+app = FastAPI(title="Orbiter MCP Server", lifespan=lifespan)
 
 # Add CORS middleware
 app.add_middleware(
@@ -156,6 +199,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Keycloak bearer-token check on everything except /health (added last so it runs first)
+add_keycloak_auth(app, auth_config)
+
 # Add HTTP API routes first
 app.include_router(router)
 
@@ -164,8 +210,12 @@ app.include_router(router)
 def health():
     return {"status": "healthy"}
 
-# Mount MCP routes at /mcp subpath
-app.mount("/mcp", mcp_app)
+# Register the MCP Streamable HTTP handler at every path variant so NO client
+# hits a redirect, whether or not it uses a trailing slash:
+#   /mcp-http  /mcp-http/   -> public endpoint (matches the Azure URL)
+#   /mcp       /mcp/        -> back-compat for clients pointed at the old path
+for _mcp_path in ("/mcp-http", "/mcp-http/", "/mcp", "/mcp/"):
+    app.router.routes.append(Route(_mcp_path, endpoint=_mcp_handler))
 
 # Debug: list all registered tools
 print("\n[MCP] All registered tools:")
@@ -179,8 +229,7 @@ if __name__ == "__main__":
     host = os.getenv("MCP_HOST", "0.0.0.0")
     port = int(os.getenv("MCP_PORT", "8001"))
     print(f"\nStarting Orbiter MCP server on http://{host}:{port}")
-    print("  MCP SSE endpoint:      GET  /mcp/sse")
-    print("  MCP Messages endpoint: POST /mcp/messages")
+    print("  MCP Streamable HTTP endpoint: POST /mcp-http/  (also /mcp, /mcp/, /mcp-http)")
     print("  HTTP API routes:")
     print("    Checkpoints: POST /api/checkpoints/list, /api/checkpoints/latest, /api/checkpoints/get")
     print("    Notifications: POST /api/notifications/list, /api/notifications/mark_read, /api/notifications/dismiss, /api/notifications/unread_count")

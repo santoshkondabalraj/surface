@@ -1,0 +1,60 @@
+{
+  "_comment": "Golden sets + per-category config. DATA, not code. evaluator = 'json' (deterministic, exact facts), 'llmjudge' (semantic via server Gemini, fails CLOSED), or 'llm' (UiPath gateway, unavailable on MCP server). IMPORTANT: category keys below MUST match the category the agent EMITS (observed: 'retrieval', 'schema', 'status'). Entries with a '_confirm' field have a PLACEHOLDER expected answer that needs ground-truth sign-off from the lead before the gate can be trusted.",
+  "match_min": 0.55,
+  "default_config": { "evaluator": "json", "threshold": 0.75, "target_key": "*" },
+  "categories": {
+    "retrieval": {
+      "config": { "evaluator": "llmjudge", "threshold": 0.75 },
+      "entries": [
+        {
+          "q": "Which API checks item availability?",
+          "expected": "Use checkAvailability to check whether a specific item is available for a given date; for an available-to-promise (ATP) inventory view, use getATP.",
+          "_confirm": "Confirm the authoritative API name(s): checkAvailability vs getInventoryAvailability vs getATP."
+        },
+        {
+          "q": "How do I segment inventory using reserveItemInventory?",
+          "expected": "reserveItemInventory reserves a single item's inventory for a customer and does not itself provide inventory segmentation.",
+          "_confirm": "Confirm whether inventory segmentation is genuinely NOT a capability of reserveItemInventory. If correct, the agent's 'out of scope' answer is RIGHT (positive case). If segmentation IS supported (e.g. Segment/SegmentType), rewrite expected and this becomes a negative."
+        },
+        {
+          "q": "Which API is used to create a return order?",
+          "expected": "Create a return order using createOrder with the return document type (return order document type), i.e. the order-creation API with DocumentType set for returns.",
+          "_confirm": "Confirm the real return-order creation path (createOrder + return DocumentType, or a dedicated return API). Agent currently returns out-of-scope -> negative until the retrieval/data gap is fixed."
+        },
+        {
+          "q": "How do I check the available-to-promise (ATP) quantity for an item?",
+          "expected": "Use getATP to obtain the available-to-promise (ATP) inventory picture for an item, including its ATP quantity. It is a read-only API."
+        },
+        {
+          "q": "Which API reserves inventory against a specific order?",
+          "expected": "Use reserveItemInventory to reserve an item's inventory for a specific order/customer; use reserveItemInventoryList to reserve multiple items."
+        }
+      ]
+    },
+    "schema": {
+      "config": { "evaluator": "llmjudge", "threshold": 0.80 },
+      "entries": [
+        {
+          "q": "What are the input fields for getATP?",
+          "expected": "getATP takes the item identity and inventory-org context as inputs, e.g. ItemID, UnitOfMeasure and OrganizationCode.",
+          "_confirm": "Replace with the ACTUAL getATP input schema from the server's schema files. Agent returns out-of-scope -> negative until the schema lookup works."
+        },
+        {
+          "q": "What are the key input fields for createOrder?",
+          "expected": "createOrder takes the order header and line inputs, e.g. OrderNo (or system-generated), EnterpriseCode, DocumentType, and one or more order lines with ItemID, UnitOfMeasure and OrderedQty.",
+          "_confirm": "Replace with the ACTUAL createOrder input schema. Agent returns out-of-scope -> negative until the schema lookup works."
+        }
+      ]
+    },
+    "status": {
+      "_note": "Uses llmjudge, NOT json: char-level json similarity scores a wrong code (9999 vs 3700) ~0.89 because the surrounding sentence is identical, so it would wrongly PASS. The semantic judge distinguishes the actual code. If you want this LLM-free, ask for a deterministic 'exact-code' evaluator instead.",
+      "config": { "evaluator": "llmjudge", "threshold": 0.85 },
+      "entries": [
+        {
+          "q": "What is the numeric status code for Shipped?",
+          "expected": "The status code for Shipped is 3700."
+        }
+      ]
+    }
+  }
+}

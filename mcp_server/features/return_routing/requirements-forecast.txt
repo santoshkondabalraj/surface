@@ -1,0 +1,3 @@
+# Only for forecast.py (run once, offline). The MCP server does not need these.
+timesfm[torch] @ git+https://github.com/google-research/timesfm.git
+numpy

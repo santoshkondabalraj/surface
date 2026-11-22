@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTheme } from "@/context/ThemeContext";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
 import NotificationCenter from "@/components/NotificationCenter";
 
 interface TopNavigationProps {
@@ -11,6 +12,9 @@ interface TopNavigationProps {
 export default function TopNavigation({ onMenuClick }: TopNavigationProps) {
   const { isDark, toggleTheme } = useTheme();
   const [userOpen, setUserOpen] = useState(false);
+  const user = useCurrentUser();
+
+  const displayName = user?.name ?? "User";
 
   return (
     <header className="h-16 border-b border-slate-200/50 dark:border-slate-700/50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm flex items-center justify-between px-6 z-20 transition-colors">
@@ -73,8 +77,11 @@ export default function TopNavigation({ onMenuClick }: TopNavigationProps) {
             onClick={() => setUserOpen(!userOpen)}
             className="flex items-center gap-2 px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">
-              U
+            <div
+              className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm"
+              title={displayName}
+            >
+              {displayName.charAt(0).toUpperCase()}
             </div>
             <svg
               className={`w-4 h-4 text-slate-600 dark:text-slate-400 transition-transform ${userOpen ? "rotate-180" : ""}`}
@@ -88,22 +95,36 @@ export default function TopNavigation({ onMenuClick }: TopNavigationProps) {
 
           {/* User Dropdown Menu */}
           {userOpen && (
-            <div className="absolute right-0 mt-1 w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-30 transition-colors">
-              <button className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-left border-b border-slate-100 dark:border-slate-700">
+            <div className="absolute right-0 mt-1 w-56 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-30 transition-colors">
+              <div className="w-full flex items-center gap-3 px-4 py-3 text-left border-b border-slate-100 dark:border-slate-700">
                 <span className="text-lg">👤</span>
-                <div>
-                  <p className="font-medium text-slate-900 dark:text-white text-sm">Profile</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">user@surface.local</p>
+                <div className="min-w-0">
+                  <p className="font-medium text-slate-900 dark:text-white text-sm truncate">{displayName}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                    {user?.roles?.length ? user.roles.join(", ") : user?.authEnabled === false ? "Auth disabled" : "No role assigned"}
+                  </p>
                 </div>
-              </button>
-              <button className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-left border-b border-slate-100 dark:border-slate-700">
-                <span className="text-lg">🔑</span>
-                <p className="font-medium text-slate-900 dark:text-white text-sm">Change Password</p>
-              </button>
-              <button className="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-left text-red-600 dark:text-red-400">
-                <span className="text-lg">🚪</span>
-                <p className="font-medium text-sm">Logout</p>
-              </button>
+              </div>
+              {user?.accountUrl && (
+                <a
+                  href={user.accountUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-left border-b border-slate-100 dark:border-slate-700"
+                >
+                  <span className="text-lg">🔑</span>
+                  <p className="font-medium text-slate-900 dark:text-white text-sm">Change Password</p>
+                </a>
+              )}
+              {user?.authEnabled && (
+                <a
+                  href="/api/auth/logout"
+                  className="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors text-left text-red-600 dark:text-red-400"
+                >
+                  <span className="text-lg">🚪</span>
+                  <p className="font-medium text-sm">Logout</p>
+                </a>
+              )}
             </div>
           )}
         </div>

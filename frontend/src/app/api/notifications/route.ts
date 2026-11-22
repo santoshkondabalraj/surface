@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
+import { mcpFetch } from "@/lib/mcp-auth";
 
 const MCP_SERVER_URL = process.env.MCP_SERVER_URL || "http://localhost:8001";
 
 export async function GET(request: NextRequest) {
   try {
-    const searchParams = request.nextUrl.searchParams;
-    const user_id = searchParams.get("user_id");
-    const unread_only = searchParams.get("unread_only") === "true";
+    // The MCP server takes the user from the token, so no user id is sent from here
+    const unread_only = request.nextUrl.searchParams.get("unread_only") === "true";
 
-    const response = await fetch(`${MCP_SERVER_URL}/api/notifications/list`, {
+    const response = await mcpFetch(`${MCP_SERVER_URL}/api/notifications/list`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user_id, unread_only }),
+      body: JSON.stringify({ unread_only }),
     });
 
     if (!response.ok) {
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     const { action, notification_id } = await request.json();
 
     if (action === "mark_read") {
-      const response = await fetch(`${MCP_SERVER_URL}/api/notifications/mark_read`, {
+      const response = await mcpFetch(`${MCP_SERVER_URL}/api/notifications/mark_read`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ notification_id }),
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "dismiss") {
-      const response = await fetch(`${MCP_SERVER_URL}/api/notifications/dismiss`, {
+      const response = await mcpFetch(`${MCP_SERVER_URL}/api/notifications/dismiss`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ notification_id }),
@@ -73,10 +73,10 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "get_unread_count") {
-      const response = await fetch(`${MCP_SERVER_URL}/api/notifications/unread_count`, {
+      const response = await mcpFetch(`${MCP_SERVER_URL}/api/notifications/unread_count`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: request.headers.get("user-id") }),
+        body: JSON.stringify({}),
       });
 
       if (!response.ok) {

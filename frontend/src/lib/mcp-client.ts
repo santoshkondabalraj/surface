@@ -1,40 +1,55 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { requireSession } from "./auth/session";
+import type { Session } from "./auth/session-cookie";
+import { fetchWithUserToken } from "./mcp-auth";
 
 declare global {
   // eslint-disable-next-line no-var
-  var __mcpClient: Client | undefined;
-  // eslint-disable-next-line no-var
-  var __mcpConnectPromise: Promise<Client> | undefined;
+  var __mcpClients: Map<string, Promise<Client>> | undefined;
 }
 
+// One MCP connection per logged-in user: the MCP server decides which tools
+// each connection can see from that user's Keycloak roles.
+const clients = (global.__mcpClients ??= new Map<string, Promise<Client>>());
+
+function clientKey(session: Session | null): string {
+  return session?.sub ?? "anonymous";
+}
+
+async function connect(session: Session | null): Promise<Client> {
+  const serverUrl = process.env.MCP_SERVER_URL ?? "http://localhost:8001";
+  // Every request on this connection carries a fresh user token
+  const transport = new StreamableHTTPClientTransport(new URL(`${serverUrl}/mcp-http/`), {
+    fetch: (url, init) => fetchWithUserToken(url, init, session),
+  });
+  const client = new Client({ name: "orbiter-frontend", version: "1.0.0" });
+  await client.connect(transport);
+  return client;
+}
+
+// MCP client for the user of the current request
 export async function getMCPClient(): Promise<Client> {
-  if (global.__mcpClient) {
-    return global.__mcpClient;
-  }
-  if (global.__mcpConnectPromise) {
-    return global.__mcpConnectPromise;
-  }
+  const session = await requireSession();
+  const key = clientKey(session);
 
-  global.__mcpConnectPromise = (async () => {
-    const serverUrl = process.env.MCP_SERVER_URL ?? "http://localhost:8001";
-    const transport = new SSEClientTransport(new URL(`${serverUrl}/mcp/sse`));
-    const client = new Client({ name: "orbiter-frontend", version: "1.0.0" });
-    await client.connect(transport);
-    global.__mcpClient = client;
-    global.__mcpConnectPromise = undefined;
-    return client;
-  })();
-
-  return global.__mcpConnectPromise;
+  let client = clients.get(key);
+  if (!client) {
+    client = connect(session);
+    clients.set(key, client);
+    client.catch(() => clients.delete(key));
+  }
+  return client;
 }
 
 export async function resetMCPClient(): Promise<void> {
+  const session = await requireSession().catch(() => null);
+  const key = clientKey(session);
+  const client = clients.get(key);
+  clients.delete(key);
   try {
-    await global.__mcpClient?.close();
+    await (await client)?.close();
   } catch {
-    // ignore close errors
+    // ignore connect/close errors
   }
-  global.__mcpClient = undefined;
-  global.__mcpConnectPromise = undefined;
 }

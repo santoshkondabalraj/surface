@@ -165,160 +165,30 @@ def register_api_schema_tools(mcp):
         desired_output_fields: List[str] = None,
         api_documentation: str = "",
     ) -> Dict[str, Any]:
-        """Validate and build XML templates via mandatory TWO-STEP exploration + refinement.
-
-        🔴 CRITICAL: This tool REQUIRES a TWO-STEP flow. Do NOT skip Step 1.
-
-        ## UNDERSTANDING FILTERS: ELEMENTS vs ATTRIBUTES
-
-        The API schema has TWO types of fields you can filter on:
-
-        **ELEMENTS** (XML tags): GetATP, ItemFilter, PrimaryInformation
-        - These are root-level or nested XML elements
-        - Example: `<GetATP>...content...</GetATP>`
-        - Appear in available_filters list
-
-        **ATTRIBUTES** (XML properties): ItemID, OrganizationCode, UnitOfMeasure, ConsiderAllNodes
-        - These are properties ON elements
-        - Example: `<GetATP ItemID="SKU123" OrganizationCode="ORG456" />`
-        - Are ALSO valid as desired_filters
-        - Validation will recognize them and tell you which element they belong to
-
-        When using desired_filters, you can specify BOTH:
-        - Element names: `["GetATP", "ItemFilter"]`
-        - Attribute names: `["ItemID", "OrganizationCode"]`
-        - The tool handles placement automatically
-
-        ## THE MANDATORY TWO-STEP FLOW
-
-        ### STEP 1: EXPLORATION (ALWAYS REQUIRED FIRST)
-        Call with EMPTY desired_filters and EMPTY desired_output_fields
-        ```
-        refine_api_query_with_schema(
-          api_name="getATP",
-          user_request="Fetch availability for SKU GCL017_171602",
-          desired_filters=[],  ← EMPTY
-          desired_output_fields=[]  ← EMPTY
-        )
-        ```
-
-        What you get:
-        - output_xml_example: Full template showing all possible output fields
-        - input_xml_example: Full template showing all possible input filters
-        - field_documentation: Descriptions of each available field
-        - guidance: Step-by-step next steps
-
-        What you do:
-        - Examine the XML examples
-        - Identify which fields answer the user's question
-        - Plan Step 2 with specific field names
-
-        ### STEP 2: REFINEMENT (ONLY AFTER STEP 1)
-        Call with SPECIFIC desired_filters and desired_output_fields
-
-        **Example 1: Using attributes (most common)**
-        ```
-        refine_api_query_with_schema(
-          api_name="getATP",
-          user_request="Fetch availability for SKU GCL017_171602",
-          desired_filters=["ItemID", "OrganizationCode", "UnitOfMeasure"],
-          desired_output_fields=["Item", "AvailableToPromiseInventory", "Supply", "Demand"]
-        )
-        ```
-        Result: Validation recognizes ItemID/OrganizationCode as ATTRIBUTES, returns valid=true with field_type="attribute"
-
-        **Example 2: Using root element (if attributes alone don't work)**
-        ```
-        refine_api_query_with_schema(
-          api_name="getATP",
-          user_request="Fetch availability for SKU GCL017_171602",
-          desired_filters=["GetATP"],
-          desired_output_fields=["Item", "AvailableToPromiseInventory"]
-        )
-        ```
-
-        What you get:
-        - validated_input_xml: Minimal XML with only your chosen filters
-        - template_xml: Minimal XML template with only your chosen fields
-        - field_validation: Tells you which fields are valid (shows field_type: "element" or "attribute"), which don't exist
-        - attributes_by_element: Map of which attributes belong to which elements (if validation fails)
-
-        What you do:
-        - Check status: if "valid", proceed to call_oms_api
-        - If status: "invalid", check field_validation for which fields failed and why
-        - If validation shows "parent_element: GetATP", those attributes are valid—just use them as-is
-        - If attributes fail AND you see them in attributes_by_element, try using the parent element name instead
-        - Review invalid_fields and retry with correct names
-
-        ## ❌ INVALID PATTERNS (DO NOT DO THESE)
-        ❌ Skip Step 1 and go straight to Step 2 with all fields pre-selected
-           Result: Bloated XML, massive response, token explosion
-        ❌ Call this tool only once, expecting both examples AND refined XML
-           Result: You get either exploration OR refinement, never both
-        ❌ Use desired_filters=[] with desired_output_fields=["field1","field2"]
-           Result: You get exploration mode (examples), not refinement mode (XML)
-
-        ## ✓ VALID PATTERNS (DO THESE)
-        ✓ Call twice: Step 1 (empty), Step 2 (with fields)
-        ✓ Step 1 returns examples and guidance
-        ✓ Step 2 returns minimal validated XML for call_oms_api
-        ✓ Check "status": "valid" before using the XML
-
-        ## SUCCESS SIGNALS ✓
-        Step 1: "mode": "exploration" AND output_xml_example is populated
-        Step 2: "mode": "refinement" AND "status": "valid" AND all_filters_valid=true AND all_fields_valid=true
-
-        ## FAILURE MODES ❌
-        Step 2 returns "status": "invalid"
-          → Check invalid_fields list for wrong field names
-          → Retry Step 2 with corrected field names from available_fields
-          → OR run Step 1 again if unsure which fields exist
-
-        ## COST PROFILE
-        - Latency: <100ms per call (schema validation, no external calls)
-        - Tokens: ~500 (Step 1), ~800 (Step 2 refined)
-        - Total for full query: ~2 calls = ~1300 tokens + call_oms_api
-        - CRITICAL: Calling only Step 2 with bloated fields causes 5-10x token explosion in API response
-
-        ## DEPENDENCIES & ORDERING
-        ALWAYS CALLED: This is mandatory before call_oms_api
-        ALWAYS TWO CALLS: Step 1 (exploration) must precede Step 2 (refinement)
-        NEVER AS STEP 1 REPLACEMENT: Do NOT use get_api_schema as a substitute for Step 1
-        ALWAYS PRODUCES XML: Step 2 always produces both input_xml AND template_xml
-
+        """Validate fields and build request/output XML for a Sterling API via a MANDATORY
+        two-step flow.
+        
+        STEP 1 (exploration): call with desired_filters=[] and desired_output_fields=[].
+          Returns input_xml_example, output_xml_example, field_documentation, guidance
+          (the full set of available fields).
+        STEP 2 (refinement): call again with the specific fields chosen from Step 1.
+          Returns validated_input_xml + template_xml (minimal) and field_validation.
+          Proceed to call_oms_api only when status == "valid".
+        
+        desired_filters accepts element names (e.g. "GetATP", "ItemFilter") and attribute
+        names (e.g. "ItemID", "OrganizationCode"); placement is handled automatically.
+        
         Args:
-            api_name: Sterling API name (e.g., "getATP", "getOrderList")
-            user_request: User's business request (for context)
-            desired_filters: Input filter fields
-                            STEP 1: Leave as [] or None (empty)
-                            STEP 2: Specify exactly (e.g., ["ItemID", "OrganizationCode"])
-            desired_output_fields: Output fields to include
-                                  STEP 1: Leave as [] or None (empty)
-                                  STEP 2: Specify exactly (e.g., ["Item", "AvailableToPromiseInventory"])
-
-        Returns (Step 1 - Exploration):
-            {
-              "mode": "exploration",
-              "output_xml_example": "<?xml ... full template ...",
-              "field_documentation": {field_name: description, ...},
-              "guidance": "Step-by-step instructions"
-            }
-
-        Returns (Step 2 - Refinement):
-            {
-              "mode": "refinement",
-              "status": "valid" | "partial" | "invalid",
-              "validated_input_xml": "<GetATP ItemID=\"\" ... />",
-              "template_xml": "<InventoryInformation><Item ... /></InventoryInformation>",
-              "field_validation": {
-                "filters": {ItemID: {valid: true}, WrongField: {valid: false, reason: ...}},
-                "output_fields": {Item: {valid: true}, ...},
-                "all_filters_valid": bool,
-                "all_fields_valid": bool
-              },
-              "invalid_fields": ["WrongField"],
-              "next_step": "call_oms_api" | "Review validation errors"
-            }
+            api_name: Sterling API name (e.g. "getATP", "getOrderList").
+            user_request: user's business request (context).
+            desired_filters: input filters. Step 1: []/None ; Step 2: e.g. ["ItemID"].
+            desired_output_fields: output fields. Step 1: []/None ; Step 2: e.g. ["Item"].
+            api_documentation: optional supplemental docs.
+        
+        Returns Step 1: {mode:'exploration', input_xml_example, output_xml_example,
+          field_documentation, guidance}.
+        Returns Step 2: {mode:'refinement', status:'valid|partial|invalid',
+          validated_input_xml, template_xml, field_validation, invalid_fields, next_step}.
         """
 
         # Map unprefixed API names to prefixed versions

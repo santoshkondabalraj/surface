@@ -1,0 +1,122 @@
+# Orbiter agent service (AI chat for the website) in AKS.
+#
+# Uses the SAME image as the MCP server (the agent code is already in it) and only
+# changes the start command. Settings come from the same backend secret.
+#
+#   Website ──> orbiter-agent-service:8002 ──> orbiter-mcp-service:8001
+#
+# Apply:  kubectl apply -f mcp_server/aks-agent.yaml
+# The Ingress at the end is optional: it only gives the agent a public address
+# (orbiter-agent.duckdns.org) for testing with Postman. Delete it to keep the agent internal.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orbiter-agent
+  namespace: orbiter
+  labels:
+    app: orbiter-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orbiter-agent
+  template:
+    metadata:
+      labels:
+        app: orbiter-agent
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      imagePullSecrets:
+        - name: acr-pull
+      containers:
+        - name: agent
+          # Keep this tag the same as the MCP server's in aks-deployment.yaml
+          image: orbitermcpacr8375.azurecr.io/orbiter-mcp:return-routing-1
+          imagePullPolicy: Always
+          command: ["python", "/app/mcp_server/agent_server.py"]
+          ports:
+            - name: http
+              containerPort: 8002
+          # Same settings as the MCP server (Anthropic key, Keycloak, LangSmith)
+          envFrom:
+            - secretRef:
+                name: orbiter-secrets-auth
+          # These override the secret's values
+          env:
+            - name: MCP_SERVER_URL          # the MCP server inside AKS, not the public URL
+              value: "http://orbiter-mcp-service:8001"
+            - name: AGENT_HOST
+              value: "0.0.0.0"
+            - name: AGENT_PORT
+              value: "8002"
+            - name: AUTH_ENABLED
+              value: "true"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1024Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orbiter-agent-service
+  namespace: orbiter
+spec:
+  type: ClusterIP
+  selector:
+    app: orbiter-agent
+  ports:
+    - name: http
+      port: 8002
+      targetPort: 8002
+---
+# Optional public address for testing. Create orbiter-agent on duckdns.org first,
+# pointing at the same IP as orbiter-mcp. Run apply-allowlist.ps1 after applying.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orbiter-agent-ingress
+  namespace: orbiter
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    # Chat answers stream; don't buffer or cut them short
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - orbiter-agent.duckdns.org
+      secretName: orbiter-agent-tls
+  rules:
+    - host: orbiter-agent.duckdns.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: orbiter-agent-service
+                port:
+                  number: 8002

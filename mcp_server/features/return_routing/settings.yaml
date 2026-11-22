@@ -1,0 +1,34 @@
+# Return routing settings: every business value and file column name.
+# Read on every tool call, so an edit here applies without restarting the server.
+
+# The date the routing treats as "today" (restock checks). Fixed for the demo so the
+# sample data always gives the same answers; set to null to use the real date.
+as_of_date: 2026-11-05
+
+inbound:                          # sub-agent 1: where a returned item goes
+  target_wos_weeks: 2             # stock level every store should hold, in weeks
+  min_weekly_demand: 2            # eligibility: the store must sell at least this many a week
+  weights: {demand: 0.6, need: 0.4}
+  restock_window_days: 7          # skip stores whose restock arrives within this many days
+  fallback: WAREHOUSE             # used when no store is eligible
+  damaged_to: WAREHOUSE           # damaged returns go here for inspection, never to a store
+
+outbound:                         # sub-agent 2: which store ships an order
+  min_wos_after_ship_weeks: 0.5   # the store must keep this much stock after shipping one unit
+  fallback: WAREHOUSE
+
+forecast:                         # forecast.py (TimesFM)
+  horizon_days: 7                 # days predicted; their sum is the weekly demand
+  model: google/timesfm-2.5-200m-pytorch
+
+# Internal name -> column name in the file. Pointing at another source with different
+# column names (e.g. Sterling's ShipNode, ItemID) means changing only these maps.
+columns:
+  sales:     {date: date, store: store, sku: sku, size: size, qty_sold: qty_sold}
+  stock:     {store: store, sku: sku, item_name: item_name, size: size, on_hand: on_hand}
+  forecasts: {store: store, sku: sku, size: size, weekly_demand: weekly_demand}
+  stores:    {store: store, accepts_returns: accepts_returns, ship_capable: ship_capable}
+  shipping:  {store: store, customer_zip: customer_zip, cost: cost, transit_days: transit_days}
+  orders:    {order_id: order_id, line_no: line_no, customer_id: customer_id, sku: sku, item_name: item_name, size: size}
+  customers: {customer_id: customer_id, name: name, city: city, state: state, zip: zip}
+  restock:   {store: store, sku: sku, size: size, next_restock_date: next_restock_date}

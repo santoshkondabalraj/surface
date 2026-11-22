@@ -1,0 +1,291 @@
+{
+  "realm": "orbiter",
+  "displayName": "Orbiter",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 28800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "client": {
+      "orbiter-mcp": [
+        {
+          "name": "tool:*",
+          "description": "All MCP tools, including tools added in the future"
+        },
+        {
+          "name": "tool:retrieve_skills_tool",
+          "description": "Search API documentation and skills"
+        },
+        {
+          "name": "tool:query_kg",
+          "description": "Query the knowledge graph"
+        },
+        {
+          "name": "tool:sterling_framework_guide",
+          "description": "Search Sterling framework documentation"
+        },
+        {
+          "name": "tool:get_ue_schemas",
+          "description": "User exit input/output schemas"
+        },
+        {
+          "name": "tool:get_event_templates",
+          "description": "Event templates and structures"
+        },
+        {
+          "name": "tool:get_api_schema",
+          "description": "Raw API schema"
+        },
+        {
+          "name": "tool:get_table_relationships",
+          "description": "Table relationships (joins)"
+        },
+        {
+          "name": "tool:get_sterling_columns",
+          "description": "Table column names and types"
+        },
+        {
+          "name": "tool:lookup_status_code",
+          "description": "Status name to status code"
+        },
+        {
+          "name": "tool:refine_api_query_with_schema",
+          "description": "Build and validate API XML input"
+        },
+        {
+          "name": "tool:execute_sql_query",
+          "description": "Read-only SQL on the live OMS database"
+        },
+        {
+          "name": "tool:get_reprocess_errors",
+          "description": "Read the live OMS reprocess error table"
+        },
+        {
+          "name": "tool:call_oms_api",
+          "description": "Run Sterling OMS APIs on the live system"
+        }
+      ]
+    },
+    "realm": [
+      {
+        "name": "product_manager",
+        "description": "Documentation tools only (no live data)",
+        "composite": true,
+        "composites": {
+          "client": {
+            "orbiter-mcp": [
+              "tool:retrieve_skills_tool",
+              "tool:query_kg",
+              "tool:sterling_framework_guide",
+              "tool:get_ue_schemas",
+              "tool:get_event_templates",
+              "tool:get_api_schema",
+              "tool:get_table_relationships",
+              "tool:get_sterling_columns",
+              "tool:lookup_status_code"
+            ]
+          }
+        }
+      },
+      {
+        "name": "support_analyst",
+        "description": "Documentation tools plus live data (SQL, OMS API, reprocess errors)",
+        "composite": true,
+        "composites": {
+          "client": {
+            "orbiter-mcp": [
+              "tool:retrieve_skills_tool",
+              "tool:query_kg",
+              "tool:sterling_framework_guide",
+              "tool:get_ue_schemas",
+              "tool:get_event_templates",
+              "tool:get_api_schema",
+              "tool:get_table_relationships",
+              "tool:get_sterling_columns",
+              "tool:lookup_status_code",
+              "tool:refine_api_query_with_schema",
+              "tool:execute_sql_query",
+              "tool:get_reprocess_errors",
+              "tool:call_oms_api"
+            ]
+          }
+        }
+      },
+      {
+        "name": "orbiter_admin",
+        "description": "Every tool, including tools added later",
+        "composite": true,
+        "composites": {
+          "client": {
+            "orbiter-mcp": [
+              "tool:*"
+            ]
+          }
+        }
+      },
+      {
+        "name": "test_limited",
+        "description": "TEST ONLY: exactly 2 tools, to check that other tools are denied",
+        "composite": true,
+        "composites": {
+          "client": {
+            "orbiter-mcp": [
+              "tool:lookup_status_code",
+              "tool:get_sterling_columns"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "orbiter-mcp",
+      "name": "Orbiter MCP server",
+      "description": "The MCP server. Holds the tool: permissions. Its service account adds permissions for new tools at server startup.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "orbiter-mcp-dev-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "orbiter-app",
+      "name": "Orbiter app login",
+      "description": "The one login client for every client: website, Azure AI Foundry, Postman, scripts and apps. People log in as themselves; an app with no person uses client_credentials (service account role: product_manager).",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "orbiter-app-dev-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "rootUrl": "http://localhost:3000",
+      "redirectUris": [
+        "http://localhost:3000/api/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "orbiter-mcp-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "orbiter-mcp",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-orbiter-mcp",
+      "enabled": true,
+      "serviceAccountClientId": "orbiter-mcp",
+      "clientRoles": {
+        "realm-management": [
+          "view-clients",
+          "manage-clients"
+        ]
+      }
+    },
+    {
+      "username": "service-account-orbiter-app",
+      "enabled": true,
+      "serviceAccountClientId": "orbiter-app",
+      "realmRoles": [
+        "default-roles-orbiter",
+        "product_manager"
+      ]
+    },
+    {
+      "username": "pm.user",
+      "firstName": "Product",
+      "lastName": "Manager",
+      "email": "pm.user@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "pm.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "product_manager"
+      ]
+    },
+    {
+      "username": "support.user",
+      "firstName": "Support",
+      "lastName": "Analyst",
+      "email": "support.user@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "support.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "support_analyst"
+      ]
+    },
+    {
+      "username": "admin.user",
+      "firstName": "Orbiter",
+      "lastName": "Admin",
+      "email": "admin.user@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "orbiter_admin"
+      ]
+    },
+    {
+      "username": "test.user",
+      "firstName": "Test",
+      "lastName": "Limited",
+      "email": "test.user@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-orbiter",
+        "test_limited"
+      ]
+    }
+  ]
+}

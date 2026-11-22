@@ -1,0 +1,111 @@
+# Orbiter website (Surface UI) in AKS.
+#
+#   Browser ──> surface-orbiter.duckdns.org ──> orbiter-frontend-service:3000
+#                                         └──> orbiter-agent-service:8002 (chat)
+#                                         └──> orbiter-mcp-service:8001
+#
+# Before applying:
+#   1. Create the secret from frontend/.env.aks (it holds the Keycloak login settings,
+#      AUTH_SECRET, APP_URL and the two internal service addresses):
+#        kubectl create secret generic orbiter-frontend-secrets -n orbiter --from-env-file=frontend/.env.aks
+#   2. Create surface-orbiter on duckdns.org, pointing at the same IP as orbiter-mcp.
+#   3. In Keycloak client orbiter-app, allow https://surface-orbiter.duckdns.org/api/auth/callback.
+# Apply:  kubectl apply -f frontend/aks-frontend.yaml   (then run apply-allowlist.ps1 if used)
+#
+# If the website address changes, change it here (Ingress host + tls) AND in APP_URL in
+# frontend/.env.aks AND in Keycloak.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orbiter-frontend
+  namespace: orbiter
+  labels:
+    app: orbiter-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orbiter-frontend
+  template:
+    metadata:
+      labels:
+        app: orbiter-frontend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      imagePullSecrets:
+        - name: acr-pull
+      containers:
+        - name: frontend
+          image: orbitermcpacr8375.azurecr.io/orbiter-frontend:v1
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3000
+          # All settings from frontend/.env.aks
+          envFrom:
+            - secretRef:
+                name: orbiter-frontend-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          # Checks the port only, so the website stays up even if the MCP server restarts
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orbiter-frontend-service
+  namespace: orbiter
+spec:
+  type: ClusterIP
+  selector:
+    app: orbiter-frontend
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orbiter-frontend-ingress
+  namespace: orbiter
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    # Chat answers stream through the website; don't buffer or cut them short
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - surface-orbiter.duckdns.org
+      secretName: orbiter-frontend-tls
+  rules:
+    - host: surface-orbiter.duckdns.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: orbiter-frontend-service
+                port:
+                  number: 3000

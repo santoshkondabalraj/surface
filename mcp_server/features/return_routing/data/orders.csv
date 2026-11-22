@@ -1,0 +1,10 @@
+order_id,line_no,customer_id,order_date,sku,item_name,size,qty
+10045,1,C-221,2026-10-20,14203,Blue T-shirt,M,1
+10046,1,C-305,2026-10-25,15500,Red Jeans,L,1
+10047,1,C-412,2026-10-28,16010,Black Hoodie,S,1
+10048,1,C-509,2026-10-29,15500,Red Jeans,L,1
+10049,1,C-412,2026-10-30,14203,Blue T-shirt,S,1
+10050,1,C-777,2026-11-01,16010,Black Hoodie,M,1
+10051,1,C-509,2026-11-02,16010,Black Hoodie,L,1
+10052,1,C-221,2026-11-03,16010,Black Hoodie,M,1
+10052,2,C-221,2026-11-03,15500,Red Jeans,M,1

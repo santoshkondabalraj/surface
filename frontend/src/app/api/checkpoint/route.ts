@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { mcpFetch } from "@/lib/mcp-auth";
 
 const MCP_SERVER_URL = process.env.MCP_SERVER_URL || "http://localhost:8001";
 
@@ -7,7 +8,7 @@ export async function POST(request: NextRequest) {
     const { action, session_id, checkpoint_id } = await request.json();
 
     if (action === "list") {
-      const response = await fetch(`${MCP_SERVER_URL}/api/checkpoints/list`, {
+      const response = await mcpFetch(`${MCP_SERVER_URL}/api/checkpoints/list`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session_id }),
@@ -25,7 +26,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "get_latest") {
-      const response = await fetch(`${MCP_SERVER_URL}/api/checkpoints/latest`, {
+      const response = await mcpFetch(`${MCP_SERVER_URL}/api/checkpoints/latest`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session_id }),
@@ -43,7 +44,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "get_by_id") {
-      const response = await fetch(`${MCP_SERVER_URL}/api/checkpoints/get`, {
+      const response = await mcpFetch(`${MCP_SERVER_URL}/api/checkpoints/get`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session_id, checkpoint_id }),

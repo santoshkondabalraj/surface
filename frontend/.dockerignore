@@ -1,0 +1,12 @@
+# Rebuilt inside the image
+node_modules
+.next
+tsconfig.tsbuildinfo
+
+# Secrets and local settings never go into the image
+.env
+.env.*
+
+# Kubernetes and docs are not needed to run the website
+aks-frontend.yaml
+*.md

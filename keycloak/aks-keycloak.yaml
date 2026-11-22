@@ -1,0 +1,170 @@
+# ============================================================================
+# KEYCLOAK AUTH SERVER ON AKS (TEST SETUP - NOT PRODUCTION)
+# ============================================================================
+# One Keycloak pod using its own built-in file database (KC_DB=dev-file), stored on an
+# Azure disk (PVC) so users, roles and clients survive pod restarts. No PostgreSQL.
+# Not for production: one pod only, no high availability. Move to PostgreSQL later
+# (export the realm, import it into the new setup).
+#
+# Prerequisites (same cluster add-ons as mcp_server/aks-ingress.yaml):
+#   1. ingress-nginx and cert-manager installed, ClusterIssuer letsencrypt-prod exists
+#   2. keycloakauthserver.duckdns.org points at the EXTERNAL-IP of ingress-nginx-controller
+#      (the same IP as orbiter-mcp.duckdns.org)
+#   3. Admin login secret (run once, use a strong password):
+#        kubectl create secret generic keycloak-admin -n orbiter \
+#          --from-literal=KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+#          --from-literal=KC_BOOTSTRAP_ADMIN_PASSWORD=<strong-password>
+#   4. Fill in the allow-list below (Ingress annotation)
+#
+# Deploy:  kubectl apply -f keycloak/aks-keycloak.yaml
+# Check:   kubectl get pods -n orbiter -l app=keycloak-auth-server
+#          kubectl logs -n orbiter deploy/keycloak-auth-server
+#          kubectl get certificate -n orbiter keycloak-auth-server-tls
+# Open:    https://keycloakauthserver.duckdns.org  (log in with the admin secret above)
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: keycloak-data-pvc
+  namespace: orbiter
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: managed-csi
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak-auth-server
+  namespace: orbiter
+  labels:
+    app: keycloak-auth-server
+spec:
+  # The file database can only be opened by one pod at a time
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: keycloak-auth-server
+  template:
+    metadata:
+      labels:
+        app: keycloak-auth-server
+    spec:
+      securityContext:
+        # Keycloak runs as user 1000; lets it write to the disk
+        fsGroup: 1000
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.8.1
+          args: ["start"]
+          env:
+            # Built-in file database in /opt/keycloak/data (on the PVC)
+            - name: KC_DB
+              value: dev-file
+            # Public address; tokens carry it as issuer, so the MCP server's KEYCLOAK_URL must match
+            - name: KC_HOSTNAME
+              value: https://keycloakauthserver.duckdns.org
+            # HTTPS ends at the ingress; Keycloak itself serves plain HTTP inside the cluster
+            - name: KC_HTTP_ENABLED
+              value: "true"
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
+            - name: KC_HEALTH_ENABLED
+              value: "true"
+          envFrom:
+            - secretRef:
+                name: keycloak-admin
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 9000
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: management
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: management
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 250m
+              memory: 768Mi
+            limits:
+              cpu: "1"
+              memory: 1536Mi
+          volumeMounts:
+            - name: keycloak-data
+              mountPath: /opt/keycloak/data
+      volumes:
+        - name: keycloak-data
+          persistentVolumeClaim:
+            claimName: keycloak-data-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak-auth-server-service
+  namespace: orbiter
+spec:
+  type: ClusterIP
+  selector:
+    app: keycloak-auth-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: keycloak-auth-server-ingress
+  namespace: orbiter
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    # IP allow-list: TURNED OFF. Keycloak is open to everyone; users log in with their own
+    # username and password. To restrict it again, uncomment the whitelist-source-range line
+    # below and re-apply this file.
+    # Who may reach Keycloak (comma-separated CIDRs). Must include: people who log in (their
+    # browsers), apps/Foundry that get tokens, and the MCP server itself.
+    # Same list as orbiter-mcp-ingress, plus:
+    #   14.97.145.222/32   admin laptop
+    #   48.202.204.225/32  AKS outbound IP
+    #   10.244.0.0/16      AKS pod network: the MCP pod reaches this public address from inside
+    #                      the cluster, so NGINX sees its pod IP (needed to fetch Keycloak's keys)
+    #   49.36.58.160/32    Foundry user's browser (login page)
+    #   20.62.210.48/32 ... 104.41.132.180/32  Azure Connectors (East US) service tag: Foundry's
+    #                      OAuth service swaps the login code for a token from these IPs
+    # nginx.ingress.kubernetes.io/whitelist-source-range: "14.97.145.222/32,48.202.204.225/32,69.253.164.249/32,106.222.232.185/32,110.235.224.21/32,40.71.11.64/28,40.78.227.32/28,40.79.154.64/28,104.211.88.192/30,104.211.88.196/30,104.211.88.56/30,104.211.89.48/30,104.211.92.4/30,104.211.95.48/30,20.198.0.108/30,20.198.0.72/30,20.198.0.8/30,20.198.0.96/30,40.80.89.112/30,40.80.89.132/30,40.80.89.136/30,40.80.89.64/30,104.211.216.236/30,104.211.216.80/30,104.211.218.152/30,104.211.218.32/30,104.211.218.48/30,104.211.218.92/30,104.211.222.120/30,104.211.222.28/30,20.219.104.140/30,20.219.104.180/30,20.219.104.236/30,20.219.104.244/30,10.244.0.0/16,49.36.58.160/32,20.62.210.48/32,20.88.153.176/28,20.88.153.192/27,40.71.11.80/28,40.71.15.160/27,40.71.193.203/32,40.71.249.139/32,40.71.249.205/32,40.114.40.132/32,52.151.217.66/32,52.151.217.109/32,52.151.220.217/32,52.151.221.119/32,52.151.221.184/32,104.41.132.180/32"
+    # Keycloak's login pages send large cookies/headers
+    nginx.ingress.kubernetes.io/proxy-buffer-size: "128k"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - keycloakauthserver.duckdns.org
+      secretName: keycloak-auth-server-tls
+  rules:
+    - host: keycloakauthserver.duckdns.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak-auth-server-service
+                port:
+                  number: 8080
